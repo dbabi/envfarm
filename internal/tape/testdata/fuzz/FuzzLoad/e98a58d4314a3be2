@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"interACtions\":[{\"keY\":\"8ee3517343ac1e6e5f3715bf29dc9b7a7fe1ee19a713784b34dc5cef6a1c0a97\",\"method\":\"GET\",\"pAth\":\"/a\"}]}")
