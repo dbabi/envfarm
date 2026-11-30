@@ -104,9 +104,10 @@ Mac only builds.
    ```sh
    limactl shell envfarm -- sudo sh -c 'apt-get update && apt-get install -y runc crun bzip2'
    ```
-   For gVisor, download `gvisor.tar.bz2` and `gvisor.tar.bz2.sha512` from a release directory such as
-   `https://storage.googleapis.com/gvisor/releases/release/20261123.2/aarch64/`, check the sum, unpack it to
-   `/usr/local/lib/gvisor` and link `/usr/local/lib/gvisor/runsc` into `/usr/local/bin`.
+   Then gVisor, pinned and checksum-verified (the same script CI runs):
+   ```sh
+   limactl shell envfarm -- sudo hack/install-gvisor.sh
+   ```
 3. Build envfarm and the snapshot (the Alpine 3.23.8 minirootfs, sha256-pinned, plus python3 from the Alpine
    repository):
    ```sh

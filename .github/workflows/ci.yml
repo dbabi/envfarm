@@ -31,31 +31,43 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with: {go-version-file: go.mod, cache-dependency-path: go.mod} # no go.sum: the module has no dependencies
-      - run: sudo apt-get update && sudo apt-get install -y runc crun
+      - run: sudo apt-get update && sudo apt-get install -y runc crun bzip2
+      - run: sudo hack/install-gvisor.sh # pinned, checksum-verified gVisor; runsc into /usr/local/bin
       - run: sudo hack/build-snapshot.sh
       - run: go test -c -o bin/runtime.test ./internal/runtime
       # a skip here means the runtime tests didn't run, which fails the step
-      - name: runtime tests as root (runc, crun)
+      - name: runtime tests as root (runc, crun, runsc)
         run: |
           cd internal/runtime
-          sudo ENVFARM_SNAPSHOT=/var/lib/envfarm/snapshots/fixtest/rootfs ENVFARM_RUNTIMES="runc crun" \
+          sudo ENVFARM_SNAPSHOT=/var/lib/envfarm/snapshots/fixtest/rootfs ENVFARM_RUNTIMES="runc crun runsc" \
             ../../bin/runtime.test -test.count=1 -test.v > ../../runtime-root.log 2>&1 || { cat ../../runtime-root.log; exit 1; }
           cat ../../runtime-root.log
           if grep -- '--- SKIP' ../../runtime-root.log; then echo 'runtime tests skipped' >&2; exit 1; fi
-      # Replays the committed tapes twice, on runc and on crun: every episode must end ok (a tape miss would end it
-      # tape-miss) and the two runs must give the same digest for every seed.
-      - name: replay 40 seeds on runc and crun, compare
+      # Replay the committed tapes. runc and crun must match the committed record's scored fields for every seed,
+      # exactly. runsc is checked for no divergence, not an exact match: gVisor's sentry and gofer count in the
+      # sandbox cgroup, so an episode near the 64 MiB budget can be OOM-killed on runsc but not on runc (a
+      # documented limit, issues #18 and #25). So runsc episodes must each be ok or oom and nothing else: a
+      # tape-miss or a different trajectory would mean the replay diverged, which is the real regression to catch.
+      - name: replay 40 seeds; runc and crun match the record, runsc does not diverge
         run: |
           go build -o bin/envfarm ./cmd/envfarm
-          sudo bin/envfarm run -runtime runc -mode replay -n 40 -out ci-runc
-          sudo bin/envfarm run -runtime crun -mode replay -n 40 -out ci-crun
-          test "$(grep -c '"outcome":"ok"' ci-runc/episodes.jsonl)" = 40
-          bin/envfarm compare ci-runc/episodes.jsonl ci-crun/episodes.jsonl
-          # the snapshot built here has its own digest, so check the scored fields against the committed record
           fields='[.seed,.outcome,.passed,.total,.steps,.trajectory_digest]'
+          # the snapshot built here has its own digest, so compare scored fields, not the whole result digest
           head -n 40 results/runs/record-runc/episodes.jsonl | jq -c "$fields" > ci-record.txt
-          jq -c "$fields" ci-runc/episodes.jsonl > ci-runc.txt
-          diff ci-record.txt ci-runc.txt
+          for rt in runc crun; do
+            sudo bin/envfarm run -runtime "$rt" -mode replay -n 40 -out "ci-$rt"
+            test "$(grep -c '"outcome":"ok"' "ci-$rt/episodes.jsonl")" = 40
+            jq -c "$fields" "ci-$rt/episodes.jsonl" > "ci-$rt.txt"
+            diff ci-record.txt "ci-$rt.txt"
+          done
+          sudo bin/envfarm run -runtime runsc -mode replay -n 40 -out ci-runsc
+          # Every runsc episode is ok or oom: a tape-miss, policy-error, cpu-budget or timeout would mean the
+          # replay diverged. oom is the accepted budget outcome under gVisor's memory overhead.
+          test "$(jq -r .outcome ci-runsc/episodes.jsonl | grep -cvE '^(ok|oom)$')" = 0
+          # and where runsc finished (ok), its scored fields match the record for that seed.
+          while IFS= read -r row; do
+            grep -qxF "$row" ci-record.txt || { echo "runsc ok episode diverged from the record: $row"; exit 1; }
+          done < <(jq -c 'select(.outcome=="ok")|[.seed,.outcome,.passed,.total,.steps,.trajectory_digest]' ci-runsc/episodes.jsonl)
   # the ruleset requires a check named test; this one passes only if every unit leg and the runtime job passed
   test:
     needs: [unit, runtimes]
