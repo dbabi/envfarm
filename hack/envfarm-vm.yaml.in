@@ -10,8 +10,16 @@ disk: 30GiB
 ssh:
   # Lima's ssh forward on 127.0.0.1; envfarm keeps its listeners in 18160-18169.
   localPort: 18160
+# The checkout is read-only in the VM: sandboxes there run hostile code on purpose, and the Mac runs the checkout's
+# Makefile, scripts and Go sources, so an escape must stop at the VM. Only results/ and the tapes, which the Mac only
+# reads, are writable. Virtualization.framework enforces it from the host: the guest shows "rw", but writes fail.
+# Lima warns that these mounts overlap; they work (results/host/vm-mounts.txt).
 mounts:
   - location: "@ENVFARM_DIR@"
+    writable: false
+  - location: "@ENVFARM_DIR@/results"
+    writable: true
+  - location: "@ENVFARM_DIR@/tasks/fixtest/tapes"
     writable: true
 containerd:
   system: false

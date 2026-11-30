@@ -67,8 +67,9 @@ for step in $steps; do
 		} > results/00-vm-probe.txt 2>&1
 		;;
 	record)
-		echo "record: deleting $TAPES and recording $N new tapes" >&2
-		rm -rf "$TAPES"
+		echo "record: deleting the tapes in $TAPES and recording $N new ones" >&2
+		# $TAPES is its own mount in the VM (hack/envfarm-vm.yaml.in), so empty it rather than remove it.
+		find "$TAPES" -mindepth 1 -delete
 		run record-runc -runtime runc -mode record
 		;;
 	replay)

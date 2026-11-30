@@ -4,7 +4,7 @@ Each entry gives the decision and the reason for it. Newest last.
 
 ## 1. Linux runs in one Lima VM (vz, 4 vCPU, 6 GiB); the Mac only builds
 The host has no Linux kernel. `hack/vm.sh up` makes one VM from `hack/envfarm-vm.yaml.in`, sized to share the Mac
-with other VMs: Ubuntu 26.04, `vmType: vz`, `nestedVirtualization: true`. It mounts only this directory, not `~`, so nothing in the VM can reach agentbox. Lima's
+with other VMs: Ubuntu 26.04, `vmType: vz`, `nestedVirtualization: true`. It mounts only this directory, not `~`, so nothing in the VM can reach agentbox. The checkout is read-only in the VM, with only `results/` and the tapes writable: sandboxes there run hostile code on purpose, and the Mac runs the checkout's Makefile, scripts and sources, so an escape must stop at the VM. Root in the VM can't write it, even after a remount, because Virtualization.framework enforces it (results/host/vm-mounts.txt). Lima's
 ssh forward is pinned to 127.0.0.1:18160, inside envfarm's port range. Go cross-compiles on the Mac
 (`make build`), and the binary runs as root in the VM, because overlay mounts and cgroup writes need root.
 `/dev/kvm` exists in the VM (results/00-vm-probe.txt). v0 can run gVisor on it (`-runtime runsc-kvm`), but on this
