@@ -1,9 +1,9 @@
 $ uname -srvm; ls -l /dev/kvm; nproc; free -m; cat /sys/fs/cgroup/cgroup.controllers; df -h /
 Linux 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:28:02 UTC 2026 aarch64
-crw-rw---- 1 root kvm 10, 232 Nov 30 01:53 /dev/kvm
+crw-rw---- 1 root kvm 10, 232 Nov 30 10:27 /dev/kvm
 4
                total        used        free      shared  buff/cache   available
-Mem:            5901         562        5011           1         486        5338
+Mem:            5901         478        5046           1         532        5423
 Swap:              0           0           0
 cpuset cpu io memory hugetlb pids rdma misc dmem
 Filesystem      Size  Used Avail Use% Mounted on

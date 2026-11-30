@@ -94,7 +94,8 @@ You need a Mac with Apple silicon (M3 or later) on macOS 15 or later, for nested
 2.x with the `ubuntu-26.04` template, Go 1.26.11, and about 8 GiB of free memory. Everything runs in one Lima VM; the
 Mac only builds.
 
-1. Start the VM (4 vCPU, 6 GiB; it mounts this checkout only):
+1. Start the VM (4 vCPU, 6 GiB). It mounts this checkout read-only, with only `results/` and the tapes writable, and
+   refuses an older VM that has the checkout writable:
    ```sh
    hack/vm.sh up
    ```
