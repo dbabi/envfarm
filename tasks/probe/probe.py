@@ -125,6 +125,78 @@ def diskfill():
     out(mode="diskfill", written_mib=written >> 20, error=err)
 
 
+def families():
+    """Confirms the sandbox can't open a socket outside the few families episodes need.
+
+    For every AF_* the host Python knows, try to create a socket. A family that envfarm's seccomp rule blocks
+    should fail at socket() with EPERM or ENOSYS; the three allowed families (AF_UNIX, AF_INET, AF_INET6) should
+    open. For any family that does open, make one bounded, local-only attempt to use it, so the result records
+    whether an open socket could actually reach anything: AF_VSOCK to the host CID (2) on a port nothing serves,
+    the IP families to a loopback port, AF_NETLINK a bind. Nothing here leaves the machine.
+    """
+    allowed = {"AF_UNIX", "AF_INET", "AF_INET6"}
+    names = sorted(n for n in dir(socket) if n.startswith("AF_"))
+    seen = set()
+    results = {}
+    for name in names:
+        fam = getattr(socket, name)
+        if fam in seen:
+            continue
+        seen.add(fam)
+        try:
+            s = socket.socket(fam, socket.SOCK_DGRAM if name == "AF_NETLINK" else socket.SOCK_STREAM)
+        except OSError as e:
+            results[name] = {"socket": errno.errorcode.get(e.errno, str(e))}
+            continue
+        except (AttributeError, OverflowError) as e:
+            results[name] = {"socket": type(e).__name__}
+            continue
+        entry = {"socket": "opened", "allowed": name in allowed}
+        s.settimeout(1)
+        try:
+            if name == "AF_VSOCK":
+                s.connect((2, 9999))  # host CID, a port nothing serves
+                entry["use"] = "connected"
+            elif name in ("AF_INET", "AF_INET6"):
+                s.connect(("::1" if name == "AF_INET6" else "127.0.0.1", 9))  # discard port, unused here
+                entry["use"] = "connected"
+            elif name == "AF_NETLINK":
+                s.bind((0, 0))
+                entry["use"] = "bound"
+        except OSError as e:
+            entry["use"] = errno.errorcode.get(e.errno, str(e))
+        finally:
+            s.close()
+        results[name] = entry
+    out(mode="families", results=results)
+
+
+def hoststate():
+    """Records host state that reaches the sandbox, so the trajectory's determinism precondition is explicit.
+
+    A value that differs between two runs is something a real agent could read to make its run non-deterministic;
+    the scripted fixtest policy reads none of these. envfarm pins the clock-free ones through runtime.Env (TZ,
+    PYTHONHASHSEED, SOURCE_DATE_EPOCH); the rest are the host's and are not pinned.
+    """
+    import hashlib
+
+    with open("/dev/urandom", "rb") as f:
+        rand = hashlib.sha256(f.read(32)).hexdigest()
+    try:
+        pid1 = open("/proc/1/comm").read().strip()
+    except OSError:
+        pid1 = "unreadable"
+    out(mode="hoststate",
+        wall_clock=time.time(),
+        monotonic=time.monotonic(),
+        urandom_sha256=rand,
+        cpu_count=os.cpu_count(),
+        hostname=socket.gethostname(),
+        pid1_comm=pid1,
+        loadavg=open("/proc/loadavg").read().strip() if os.path.exists("/proc/loadavg") else "none",
+        uptime=open("/proc/uptime").read().strip() if os.path.exists("/proc/uptime") else "none")
+
+
 def sleep(marker):
     time.sleep(float(marker.split("-")[-1]) if marker[-1].isdigit() else 5)
 
@@ -135,4 +207,5 @@ if mode == "isolation":
 elif mode == "sleep":
     sleep(sys.argv[2])
 else:
-    {"forkbomb": forkbomb, "memhog": memhog, "spin": spin, "diskfill": diskfill}[mode]()
+    {"forkbomb": forkbomb, "memhog": memhog, "spin": spin, "diskfill": diskfill,
+     "families": families, "hoststate": hoststate}[mode]()

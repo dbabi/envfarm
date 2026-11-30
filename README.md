@@ -28,7 +28,8 @@ seed and the result digest is identical, because the episode's only network is a
   backend can plug in later.
 - **Gives the episode no network.** Each sandbox has an empty network namespace. The only network path the probes
   found is a Unix socket where envfarm records calls to one fixed upstream, or replays them from a tape without
-  contacting anything. The probes try TCP; every other socket family is [#15](https://github.com/dbabi/envfarm/issues/15).
+  contacting anything. A seccomp rule refuses `socket()` outside AF_UNIX, AF_INET and AF_INET6, so AF_VSOCK, AF_NETLINK
+  and the rest can't open on runc, crun or gVisor ([results/probe/](results/probe/families-runc.txt)).
 - **Budgets in CPU time, not wall time.** On a loaded host wall time stretches, so wall-clock timeouts fire at
   different points on different runs. CPU time stretches much less, and the budget sits far above what an episode
   uses, so the outcome doesn't change with load.

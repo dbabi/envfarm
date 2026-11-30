@@ -1,4 +1,4 @@
-$ sudo ./bin/envfarm-linux-arm64 probe -runtime runsc
+$ sudo bin/envfarm-linux-arm64 probe -runtime runsc
 {
   "diskfill": {
     "exit": 0,
@@ -9,26 +9,169 @@ $ sudo ./bin/envfarm-linux-arm64 probe -runtime runsc
     },
     "timed_out": false,
     "usage": {
-      "CPU": 1115011000,
-      "PeakMemory": 32858112,
+      "CPU": 337001000,
+      "PeakMemory": 35336192,
       "OOMKills": 0,
-      "PeakPids": 20,
+      "PeakPids": 21,
       "DiskBytes": 16777216
     },
-    "wall_ms": 4445
+    "wall_ms": 1296
+  },
+  "families": {
+    "mode": "families",
+    "results": {
+      "AF_ALG": {
+        "socket": "EPERM"
+      },
+      "AF_APPLETALK": {
+        "socket": "EPERM"
+      },
+      "AF_ASH": {
+        "socket": "EPERM"
+      },
+      "AF_ATMPVC": {
+        "socket": "EPERM"
+      },
+      "AF_ATMSVC": {
+        "socket": "EPERM"
+      },
+      "AF_AX25": {
+        "socket": "EPERM"
+      },
+      "AF_BLUETOOTH": {
+        "socket": "EPERM"
+      },
+      "AF_BRIDGE": {
+        "socket": "EPERM"
+      },
+      "AF_CAN": {
+        "socket": "EPERM"
+      },
+      "AF_DECnet": {
+        "socket": "EPERM"
+      },
+      "AF_ECONET": {
+        "socket": "EPERM"
+      },
+      "AF_INET": {
+        "allowed": true,
+        "socket": "opened",
+        "use": "ECONNREFUSED"
+      },
+      "AF_INET6": {
+        "allowed": true,
+        "socket": "opened",
+        "use": "ECONNREFUSED"
+      },
+      "AF_IPX": {
+        "socket": "EPERM"
+      },
+      "AF_IRDA": {
+        "socket": "EPERM"
+      },
+      "AF_KEY": {
+        "socket": "EPERM"
+      },
+      "AF_LLC": {
+        "socket": "EPERM"
+      },
+      "AF_NETBEUI": {
+        "socket": "EPERM"
+      },
+      "AF_NETLINK": {
+        "socket": "EPERM"
+      },
+      "AF_NETROM": {
+        "socket": "EPERM"
+      },
+      "AF_PACKET": {
+        "socket": "EPERM"
+      },
+      "AF_PPPOX": {
+        "socket": "EPERM"
+      },
+      "AF_QIPCRTR": {
+        "socket": "EPERM"
+      },
+      "AF_RDS": {
+        "socket": "EPERM"
+      },
+      "AF_ROSE": {
+        "socket": "EPERM"
+      },
+      "AF_SECURITY": {
+        "socket": "EPERM"
+      },
+      "AF_SNA": {
+        "socket": "EPERM"
+      },
+      "AF_TIPC": {
+        "socket": "EPERM"
+      },
+      "AF_UNIX": {
+        "allowed": true,
+        "socket": "opened"
+      },
+      "AF_UNSPEC": {
+        "socket": "EPERM"
+      },
+      "AF_VSOCK": {
+        "socket": "EPERM"
+      },
+      "AF_WANPIPE": {
+        "socket": "EPERM"
+      },
+      "AF_X25": {
+        "socket": "EPERM"
+      }
+    }
   },
   "forkbomb": {
     "exit": 137,
     "output": "",
     "timed_out": false,
     "usage": {
-      "CPU": 851561000,
-      "PeakMemory": 67112960,
+      "CPU": 1320737000,
+      "PeakMemory": 67108864,
       "OOMKills": 1,
-      "PeakPids": 47,
+      "PeakPids": 52,
       "DiskBytes": 0
     },
-    "wall_ms": 3347
+    "wall_ms": 5216
+  },
+  "host_state": {
+    "run1": {
+      "cpu_count": 2,
+      "hostname": "envfarm",
+      "loadavg": "0.00 0.00 0.00 1/1 1",
+      "mode": "hoststate",
+      "monotonic": 0.801519543,
+      "pid1_comm": "python3",
+      "uptime": "0.80 0.00",
+      "urandom_sha256": "ccb98ff5ff9bd4182ff1b94b7acf26da1d959f6ffef29bbed5eefd539f0e8284",
+      "wall_clock": 1796066113.006266
+    },
+    "run2": {
+      "cpu_count": 2,
+      "hostname": "envfarm",
+      "loadavg": "0.00 0.00 0.00 1/1 1",
+      "mode": "hoststate",
+      "monotonic": 0.697930191,
+      "pid1_comm": "python3",
+      "uptime": "0.70 0.00",
+      "urandom_sha256": "76de794d210c871f9eb4477ccd9d0f5a7d6f451775959eb6eab80f1c5dde5c58",
+      "wall_clock": 1796066113.9601638
+    },
+    "same": {
+      "cpu_count": true,
+      "hostname": true,
+      "loadavg": true,
+      "monotonic": false,
+      "pid1_comm": true,
+      "uptime": false,
+      "urandom_sha256": false,
+      "wall_clock": false
+    }
   },
   "isolation": {
     "connect_host_listener_127.0.0.1:18162": "ECONNREFUSED",
@@ -54,18 +197,18 @@ $ sudo ./bin/envfarm-linux-arm64 probe -runtime runsc
   "memhog": {
     "exit": 137,
     "output": {
-      "allocated_mib": 48,
+      "allocated_mib": 32,
       "mode": "memhog"
     },
     "timed_out": false,
     "usage": {
-      "CPU": 736555000,
+      "CPU": 830999000,
       "PeakMemory": 67108864,
       "OOMKills": 1,
-      "PeakPids": 20,
+      "PeakPids": 21,
       "DiskBytes": 0
     },
-    "wall_ms": 2909
+    "wall_ms": 3304
   },
   "runtime": "runsc",
   "snapshot": "7669752b40f2b102aa1c31992821be9d6dc153b35080fa50cb5cc0ae6ee96872",
@@ -74,24 +217,24 @@ $ sudo ./bin/envfarm-linux-arm64 probe -runtime runsc
   "spin": {
     "exit": 0,
     "output": {
-      "cpu_s": 1.44,
-      "cpu_share": 0.48,
+      "cpu_s": 1.85,
+      "cpu_share": 0.62,
       "mode": "spin",
       "wall_s": 3
     },
     "timed_out": false,
     "usage": {
-      "CPU": 1551695000,
-      "PeakMemory": 15335424,
+      "CPU": 1044742000,
+      "PeakMemory": 17395712,
       "OOMKills": 0,
-      "PeakPids": 20,
+      "PeakPids": 21,
       "DiskBytes": 0
     },
-    "wall_ms": 6159
+    "wall_ms": 4122
   },
   "timeout": {
     "exit": 137,
     "timed_out": true,
-    "wall_ms": 1078
+    "wall_ms": 1094
   }
 }
