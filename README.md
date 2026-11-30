@@ -1,3 +1,5 @@
+<p align="center"><img src="mascot/banner.png" alt="envfarm banner: Kern, a pixel-art seedling in a wooden crate, next to the wordmark and the tagline reproducible sandboxes for agent episodes" width="640"></p>
+
 <p align="center">
   <a href="https://github.com/dbabi/envfarm/actions/workflows/ci.yml"><img src="https://github.com/dbabi/envfarm/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/dbabi/envfarm" alt="License: Apache-2.0"></a>
@@ -175,3 +177,7 @@ snapshot, seed and outcome, because how far it got depends on the host. Two limi
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE). The seccomp clone rules follow agentbox's task profile (Apache-2.0, same author).
+
+<p align="center"><img src="mascot/envfarm-mascot.png" alt="Kern, the envfarm mascot: a seedling peeking out of a wooden crate" width="128"></p>
+
+<p align="center">Kern is envfarm's mascot. Its <a href="mascot/README.md">style guide</a> has the story, the palette and the files.</p>
