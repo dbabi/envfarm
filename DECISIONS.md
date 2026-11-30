@@ -205,3 +205,14 @@ gives the alive/dead answer, so a manifest would add nothing. Measured on runc, 
 mid-run, leftovers drop from 16 sandboxes (32 mounts, 16 cgroups, 16 sockets) to 0, and a sweep during a live run
 skips its 16 locked sandboxes and that run still ends 200 of 200 (results/sweep/kill9.txt).
 
+## 20. Per-episode spans and the schematic trace
+Each episode records a span for every phase from fork to close, plus the policy exec's own spans, and two cold-start
+measures: runtime start (the `crun run` to the container running) and first line (launch to the policy's first
+trajectory byte). The spans and both measures stay out of the result digest, so timing never changes a result. They
+ride in `episodes.jsonl` as microsecond offsets from each episode's own start, not absolute wall times, because the
+absolute times would bloat the file and aren't needed: the breakdown a reader wants is within one episode. So
+`envfarm trace` reconstructs the cross-episode layout for Perfetto schematically (episodes in seed order, packed
+greedily onto a track freed at each start), while every span stays exact relative to its episode. The span-coverage
+unit test asserts the top-level spans cover at least 90% of an episode under the fake runtime, where an episode is
+microseconds and fixed bookkeeping (usage reads, tape, outcome) is a few percent; on the VM's millisecond execs the
+same bookkeeping is under 1%, so the spans cover the episode (results/startup/cold.md).

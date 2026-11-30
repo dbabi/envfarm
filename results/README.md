@@ -17,6 +17,7 @@ sentry and gofer) but not the `runc run`/`crun run` process outside it (see shim
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live-runc-1 | runc | live | 200 | 0 | 16 | 20.8 | 577 | 0.782 | 1558 / 2365 | 0.7 | 315 | 16.6 / 17.7 | 0.34 | ok=200 |
 | live-runc-2 | runc | live | 200 | 0 | 16 | 16.6 | 724 | 0.814 | 1289 / 2183 | 0.6 | 253 | 16.6 / 17.8 | 0.34 | ok=200 |
+| parallel-crun-200 | crun | replay | 200 | 200 | 200 | 16.3 | 737 | 0.814 | 14397 / 15956 | 36.6 | 248 | 16.4 / 16.7 | 0.34 | ok=200 |
 | parallel-crun-all | crun | replay | 200 | 200 | 200 | 16.3 | 737 | 0.814 | 13661 / 16177 | 204.3 | 255 | 16.4 / 16.7 | 0.34 | ok=200 |
 | record-runc | runc | record | 200 | 0 | 16 | 27.2 | 441 | 0.814 | 1980 / 2959 | 0.9 | 395 | 16.6 / 19.3 | 0.34 | ok=200 |
 | rep-crun-1 | crun | replay | 200 | 0 | 16 | 57.4 | 209 | 0.814 | 4313 / 7493 | 1.8 | 790 | 16.5 / 17.0 | 0.34 | ok=200 |
@@ -29,6 +30,7 @@ sentry and gofer) but not the `runc run`/`crun run` process outside it (see shim
 | rep-runsc-2 | runsc | replay | 200 | 0 | 16 | 143.4 | 84 | 0.814 | 10556 / 18240 | 1.2 | 2233 | 28.0 / 29.5 | 0.34 | ok=200 |
 | rep-runsc-3 | runsc | replay | 200 | 0 | 16 | 400.0 | 30 | 0.814 | 19068 / 117208 | 2.0 | 5317 | 28.1 / 29.5 | 0.34 | ok=200 |
 | replay-crun | crun | replay | 200 | 0 | 16 | 17.0 | 705 | 0.814 | 1230 / 2167 | 0.8 | 280 | 16.5 / 16.8 | 0.34 | ok=200 |
+| replay-crun-16 | crun | replay | 200 | 16 | 16 | 12.1 | 995 | 0.814 | 905 / 1497 | 0.7 | 202 | 16.5 / 16.8 | 0.34 | ok=200 |
 | replay-runc-1 | runc | replay | 200 | 0 | 16 | 24.7 | 485 | 0.814 | 1793 / 2769 | 1.1 | 367 | 16.6 / 18.0 | 0.34 | ok=200 |
 | replay-runc-2 | runc | replay | 200 | 0 | 16 | 26.6 | 452 | 0.814 | 1941 / 3013 | 1.0 | 388 | 16.6 / 20.0 | 0.34 | ok=200 |
 | replay-runsc | runsc | replay | 200 | 0 | 16 | 114.1 | 105 | 0.814 | 8062 / 12461 | 1.1 | 1905 | 28.0 / 29.4 | 0.34 | ok=200 |
@@ -51,6 +53,8 @@ sentry and gofer) but not the `runc run`/`crun run` process outside it (see shim
 - `snapshot-packages.txt`: the Alpine packages in the snapshot.
 - `host-load.txt`: the Mac's load averages before and after the bench.
 - `live-nondeterminism.txt`: two live runs (no tape) compared.
+- `trace/`: per-phase spans of a 16-slot and a 200-at-once crun replay, as Perfetto traces (`envfarm trace`).
+- `startup/cold.md`: the cold-start breakdown read from those two runs: fork, runtime start and first trajectory line.
 - `probe/`: isolation and budget probes per runtime (`envfarm probe`).
 - `shim/`: memory of the runtime processes outside the sandbox cgroups.
 - `vm-test.txt`: the real-runtime tests, run as root in the VM (`make vm-test`).

@@ -50,6 +50,8 @@ func main() {
 		err = cmdDigest(os.Args[2:])
 	case "probe":
 		err = cmdProbe(ctx, os.Args[2:])
+	case "trace":
+		err = cmdTrace(os.Args[2:])
 	case "sweep":
 		err = cmdSweep(os.Args[2:])
 	case "table":
@@ -64,7 +66,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: envfarm run|compare|digest|probe|sweep|table [flags]")
+	fmt.Fprintln(os.Stderr, "usage: envfarm run|compare|digest|probe|sweep|trace|table [flags]")
 	os.Exit(2)
 }
 
