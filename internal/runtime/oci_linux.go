@@ -42,12 +42,41 @@ func (sb *ociSandbox) ForkSpans() []Span { return sb.forkSpans }
 // span records a step from t0 to now under name.
 func span(name string, t0 time.Time) Span { return Span{Name: name, Start: t0, End: time.Now()} }
 
+// ensureDirs makes envfarm's base, sandbox and state directories private (0700) and, as root, root-owned, so that if
+// a sandbox's isolation fails, a host process running as the sandbox's uid still reaches none of them. Idempotent and
+// cheap, so Fork calls it each time: the chmod also tightens a directory an older run left looser.
+func (o *OCI) ensureDirs() error {
+	base := filepath.Dir(o.WorkDir) // .../sandboxes -> base
+	for _, d := range []string{base, filepath.Dir(o.StateDir), o.StateDir, o.WorkDir} {
+		if err := os.MkdirAll(d, 0o700); err != nil {
+			return infra(err)
+		}
+		if os.Geteuid() == 0 {
+			if err := os.Lchown(d, 0, 0); err != nil {
+				return infra(err)
+			}
+		}
+		if err := os.Chmod(d, 0o700); err != nil {
+			return infra(err)
+		}
+	}
+	return nil
+}
+
 // Fork implements Runtime: an overlay of the snapshot and a cgroup with the limits.
 func (o *OCI) Fork(ctx context.Context, snap snapshot.Snapshot, id string, lim Limits) (Sandbox, error) {
 	if strings.ContainsAny(id, "/ \x00") || id == "" || id == "." || id == ".." {
 		return nil, fmt.Errorf("sandbox id %q", id)
 	}
 	dir := filepath.Join(o.WorkDir, id)
+	// The overlay options are a comma-separated list of key=path; ',' or ':' in a path would end an option or split a
+	// lowerdir, so a path holding either can't be mounted safely.
+	if strings.ContainsAny(snap.RootFS, ",:") || strings.ContainsAny(dir, ",:") {
+		return nil, infra(fmt.Errorf("path has ',' or ':': snapshot %q, sandbox %q", snap.RootFS, dir))
+	}
+	if err := o.ensureDirs(); err != nil {
+		return nil, err
+	}
 	sb := &ociSandbox{o: o, lim: lim, id: id, dir: dir, merged: filepath.Join(dir, "merged"), cgRel: o.CgroupParent + "/" + id}
 	layer := filepath.Join(dir, "layer")
 	for _, d := range []string{"layer", "merged", "bundles"} {
@@ -73,7 +102,7 @@ func (o *OCI) Fork(ctx context.Context, snap snapshot.Snapshot, id string, lim L
 	sb.forkSpans = append(sb.forkSpans, span("fork:tmpfs", t))
 	t = time.Now()
 	opts := fmt.Sprintf("lowerdir=%s,upperdir=%s,workdir=%s", snap.RootFS, filepath.Join(layer, "upper"), filepath.Join(layer, "work"))
-	if err := syscall.Mount("overlay", sb.merged, "overlay", syscall.MS_NODEV, opts); err != nil {
+	if err := syscall.Mount("overlay", sb.merged, "overlay", syscall.MS_NODEV|syscall.MS_NOSUID, opts); err != nil {
 		sb.Close()
 		return nil, infra(fmt.Errorf("overlay mount: %w", err))
 	}

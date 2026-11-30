@@ -55,6 +55,9 @@ sentry and gofer) but not the `runc run`/`crun run` process outside it (see shim
 - `live-nondeterminism.txt`: two live runs (no tape) compared.
 - `trace/`: per-phase spans of a 16-slot and a 200-at-once crun replay, as Perfetto traces (`envfarm trace`).
 - `startup/cold.md`: the cold-start breakdown read from those two runs: fork, runtime start and first trajectory line.
+- `host/`: `reach.txt` is the host-side probe (`hack/host-reach.sh`): during a live run, a process as uid 10000 is
+  refused the snapshot, another sandbox's layer, every episode's socket, the sandbox cgroups and the runtime state,
+  and root (the control) reaches each. `vm-mounts.txt` shows the VM's read-only checkout mount.
 - `probe/`: isolation and budget probes per runtime (`envfarm probe`).
 - `shim/`: memory of the runtime processes outside the sandbox cgroups.
 - `vm-test.txt`: the real-runtime tests, run as root in the VM (`make vm-test`).

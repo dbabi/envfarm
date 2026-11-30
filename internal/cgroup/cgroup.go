@@ -72,7 +72,12 @@ func (m Manager) Create(rel string, lim Limits) (string, error) {
 			return "", err
 		}
 		dir = filepath.Join(dir, p)
-		if err := os.Mkdir(dir, 0o755); err != nil && !errors.Is(err, os.ErrExist) {
+		// 0700 so a host process running as a sandbox's uid can't read another sandbox's counters. We run as root, so
+		// the runtime (also root) still manages its child groups. Chmod tightens a group left looser by an older run.
+		if err := os.Mkdir(dir, 0o700); err != nil && !errors.Is(err, os.ErrExist) {
+			return "", err
+		}
+		if err := os.Chmod(dir, 0o700); err != nil {
 			return "", err
 		}
 	}

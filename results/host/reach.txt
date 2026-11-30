@@ -1,0 +1,105 @@
+During a live run of 16 crun episodes, a host process as uid 10000 tries each target; root is the control.
+PASS means uid 10000 was refused (rc!=0) and root succeeded (rc=0).
+
+== snapshot rootfs
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach read /var/lib/envfarm/snapshots/fixtest/rootfs/etc/os-release
+  rc=1  envfarm: open /var/lib/envfarm/snapshots/fixtest/rootfs/etc/os-release: permission denied
+$ ./bin/envfarm-linux-arm64 reach read /var/lib/envfarm/snapshots/fixtest/rootfs/etc/os-release   # control, root
+  rc=0
+== another sandbox's upper layer
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach read /var/lib/envfarm/sandboxes/r37c2ef815cd8a28f-1-1/layer/upper
+  rc=1  envfarm: open /var/lib/envfarm/sandboxes/r37c2ef815cd8a28f-1-1/layer/upper: permission denied
+$ ./bin/envfarm-linux-arm64 reach read /var/lib/envfarm/sandboxes/r37c2ef815cd8a28f-1-1/layer/upper   # control, root
+  rc=0
+== runtime state
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach read /var/lib/envfarm/state/crun
+  rc=1  envfarm: open /var/lib/envfarm/state/crun: permission denied
+$ ./bin/envfarm-linux-arm64 reach read /var/lib/envfarm/state/crun   # control, root
+  rc=0
+== sandbox cgroup file
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach read /sys/fs/cgroup/envfarm/r37c2ef815cd8a28f-1-1/memory.current
+  rc=1  envfarm: open /sys/fs/cgroup/envfarm/r37c2ef815cd8a28f-1-1/memory.current: permission denied
+$ ./bin/envfarm-linux-arm64 reach read /sys/fs/cgroup/envfarm/r37c2ef815cd8a28f-1-1/memory.current   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-1-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-1-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-1-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-10-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-10-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-10-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-11-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-11-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-11-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-12-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-12-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-12-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-13-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-13-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-13-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-14-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-14-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-14-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-15-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-15-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-15-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-16-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-16-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-16-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-2-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-2-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-2-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-3-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-3-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-3-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-4-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-4-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-4-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-5-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-5-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-5-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-6-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-6-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-6-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-7-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-7-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-7-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-8-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-8-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-8-1/model.sock   # control, root
+  rc=0
+== episode socket
+$ setpriv --reuid 10000 --regid 10000 --clear-groups ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-9-1/model.sock
+  rc=1  envfarm: dial unix /run/envfarm/s/r37c2ef815cd8a28f-9-1/model.sock: connect: permission denied
+$ ./bin/envfarm-linux-arm64 reach connect /run/envfarm/s/r37c2ef815cd8a28f-9-1/model.sock   # control, root
+  rc=0
+probed 16 live episode sockets
+RESULT: every target refused uid 10000 and allowed root

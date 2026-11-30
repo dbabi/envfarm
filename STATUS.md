@@ -13,6 +13,10 @@ Early alpha, v0. Updated 2026-11-30.
 - **Per-phase timing and traces.** Each episode records a span per phase (setup, fork, policy exec, digest, grade,
   close) and the policy's runtime-start and first-line times. `envfarm trace` writes a Perfetto trace; the cold-start
   breakdown at 16 and 200 episodes at once is in `results/startup/cold.md`.
+- **A failed isolation layer still reaches nothing on the host.** envfarm's base, sandbox, state, cgroup and socket
+  directories are 0700 root-owned, so a host process running as a sandbox's uid (10000) is refused the snapshot,
+  another sandbox's layer, every episode's socket, the sandbox cgroups and the runtime state; as root each succeeds
+  (`results/host/reach.txt`). The overlay is mounted nosuid, and a snapshot or work path with `,` or `:` is refused.
 - **Isolation and budgets** on runc, crun and runsc (`results/probe/`): loopback-only network, 1 visible pid, no
   cross-sandbox files, an unchanged snapshot, unshare and setuid EPERM. Memory OOM-kills at 64 MiB, CPU is held to
   0.25, disk gets ENOSPC at 16 MiB, and the timeout kills at 1.0 s. A fork bomb gets EAGAIN after 31 forks, at the
