@@ -25,6 +25,7 @@ import (
 	"envfarm/internal/episode"
 	"envfarm/internal/fakemodel"
 	"envfarm/internal/report"
+	"envfarm/internal/runlock"
 	"envfarm/internal/runtime"
 	"envfarm/internal/sched"
 	"envfarm/internal/snapshot"
@@ -49,6 +50,8 @@ func main() {
 		err = cmdDigest(os.Args[2:])
 	case "probe":
 		err = cmdProbe(ctx, os.Args[2:])
+	case "sweep":
+		err = cmdSweep(os.Args[2:])
 	case "table":
 		err = cmdTable(os.Args[2:])
 	default:
@@ -61,12 +64,31 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: envfarm run|compare|digest|probe|table [flags]")
+	fmt.Fprintln(os.Stderr, "usage: envfarm run|compare|digest|probe|sweep|table [flags]")
 	os.Exit(2)
 }
 
 // modelAddr is the stand-in model's listener. It binds 127.0.0.1 only, inside envfarm's port range (18160-18169).
 const modelAddr = "127.0.0.1:18161"
+
+// runsDir holds one lock per live run or probe; sweepSockDir holds each episode's socket directory.
+const runsDir = "/run/envfarm/runs"
+const sweepSockDir = "/run/envfarm/s"
+
+// sweepThenLock cleans dead runs' leftovers, then takes token's run lock for the rest of the process. The caller
+// defers the returned Release.
+func sweepThenLock(rt *runtime.OCI, token string) (*runlock.Lock, error) {
+	if c, err := rt.Sweep(runsDir, sweepSockDir); err != nil {
+		fmt.Fprintf(os.Stderr, "sweep: %v\n", err)
+	} else if (c != runtime.SweepCounts{}) {
+		fmt.Fprintf(os.Stderr, "swept %+v\n", c)
+	}
+	lock, err := runlock.Acquire(runsDir, token)
+	if err != nil {
+		return nil, fmt.Errorf("run lock: %w", err)
+	}
+	return lock, nil
+}
 
 func cmdRun(ctx context.Context, args []string) error {
 	fs := flag.NewFlagSet("run", flag.ExitOnError)
@@ -100,6 +122,12 @@ func cmdRun(ctx context.Context, args []string) error {
 	if err != nil {
 		return err
 	}
+	token := runlock.Token("r")
+	lock, err := sweepThenLock(rt, token)
+	if err != nil {
+		return err
+	}
+	defer lock.Release()
 	if *tapes == "" {
 		*tapes = filepath.Join(task.Dir, "tapes")
 	}
@@ -107,7 +135,7 @@ func cmdRun(ctx context.Context, args []string) error {
 		return err
 	}
 	rn := &episode.Runner{Runtime: rt, Task: task, Snapshot: snap, Mode: episode.Mode(*mode), TapeDir: *tapes,
-		SockDir: "/run/envfarm/s", RunID: fmt.Sprintf("r%x", time.Now().UnixNano()&0xffffff)}
+		SockDir: sweepSockDir, RunID: token}
 	if rn.Mode != episode.Replay {
 		model, err := fakemodel.Load(filepath.Join(task.Dir, "model.json"))
 		if err != nil {

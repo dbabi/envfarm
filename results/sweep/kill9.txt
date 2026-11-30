@@ -1,0 +1,20 @@
+$ sudo sh (SIGKILL a 200-episode run ~8s in, count leftovers, envfarm sweep, recount; then a sweep during a live run); in the envfarm VM
+# cgroups column counts /sys/fs/cgroup/envfarm entries matching ^[rp][0-9a-f]; the 2 that remain after a sweep are the rdma.* control files (r-d-m-a), not sandbox groups.
+
+== runc ==
+before sweep: mounts=32 sandboxes=16 cgroups=18 sockets=16
+swept: 16 sandboxes, 16 cgroups, 0 runtime-state, 16 sockets; 0 skipped (locked)
+after sweep:  mounts=0 sandboxes=0 cgroups=2 sockets=0
+== crun ==
+before sweep: mounts=32 sandboxes=16 cgroups=18 sockets=16
+swept: 16 sandboxes, 16 cgroups, 0 runtime-state, 16 sockets; 0 skipped (locked)
+after sweep:  mounts=0 sandboxes=0 cgroups=2 sockets=0
+== runsc ==
+before sweep: mounts=32 sandboxes=16 cgroups=18 sockets=16
+swept: 16 sandboxes, 16 cgroups, 0 runtime-state, 16 sockets; 0 skipped (locked)
+after sweep:  mounts=0 sandboxes=0 cgroups=2 sockets=0
+== live-run safety (crun) ==
+during live run, sweep from another runtime:
+swept: 0 sandboxes, 0 cgroups, 0 runtime-state, 0 sockets; 16 skipped (locked)
+live run exit=0
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
