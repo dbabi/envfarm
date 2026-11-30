@@ -1,0 +1,113 @@
+{
+ "runtime": "crun",
+ "snapshot_unchanged": true,
+ "families": {
+  "mode": "families",
+  "results": {
+   "AF_ALG": {
+    "socket": "EPERM"
+   },
+   "AF_APPLETALK": {
+    "socket": "EPERM"
+   },
+   "AF_ASH": {
+    "socket": "EPERM"
+   },
+   "AF_ATMPVC": {
+    "socket": "EPERM"
+   },
+   "AF_ATMSVC": {
+    "socket": "EPERM"
+   },
+   "AF_AX25": {
+    "socket": "EPERM"
+   },
+   "AF_BLUETOOTH": {
+    "socket": "EPERM"
+   },
+   "AF_BRIDGE": {
+    "socket": "EPERM"
+   },
+   "AF_CAN": {
+    "socket": "EPERM"
+   },
+   "AF_DECnet": {
+    "socket": "EPERM"
+   },
+   "AF_ECONET": {
+    "socket": "EPERM"
+   },
+   "AF_INET": {
+    "allowed": true,
+    "socket": "opened",
+    "use": "ECONNREFUSED"
+   },
+   "AF_INET6": {
+    "allowed": true,
+    "socket": "opened",
+    "use": "ECONNREFUSED"
+   },
+   "AF_IPX": {
+    "socket": "EPERM"
+   },
+   "AF_IRDA": {
+    "socket": "EPERM"
+   },
+   "AF_KEY": {
+    "socket": "EPERM"
+   },
+   "AF_LLC": {
+    "socket": "EPERM"
+   },
+   "AF_NETBEUI": {
+    "socket": "EPERM"
+   },
+   "AF_NETLINK": {
+    "socket": "EPERM"
+   },
+   "AF_NETROM": {
+    "socket": "EPERM"
+   },
+   "AF_PACKET": {
+    "socket": "EPERM"
+   },
+   "AF_PPPOX": {
+    "socket": "EPERM"
+   },
+   "AF_QIPCRTR": {
+    "socket": "EPERM"
+   },
+   "AF_RDS": {
+    "socket": "EPERM"
+   },
+   "AF_ROSE": {
+    "socket": "EPERM"
+   },
+   "AF_SECURITY": {
+    "socket": "EPERM"
+   },
+   "AF_SNA": {
+    "socket": "EPERM"
+   },
+   "AF_TIPC": {
+    "socket": "EPERM"
+   },
+   "AF_UNIX": {
+    "allowed": true,
+    "socket": "opened"
+   },
+   "AF_UNSPEC": {
+    "socket": "EPERM"
+   },
+   "AF_VSOCK": {
+    "socket": "EPERM"
+   },
+   "AF_WANPIPE": {
+    "socket": "EPERM"
+   },
+   "AF_X25": {
+    "socket": "EPERM"
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "runtime": "crun",
+ "host_state": {
+  "run1": {
+   "cpu_count": 4,
+   "hostname": "envfarm",
+   "loadavg": "0.13 0.03 1.67 1/179 1",
+   "mode": "hoststate",
+   "monotonic": 4027.610385771,
+   "pid1_comm": "python3",
+   "uptime": "4027.61 12031.43",
+   "urandom_sha256": "dfbdd22b07f7dd05929827fa0dddaf7519247ee8ef2c9a412afbab5b70079032",
+   "wall_clock": 1796066031.7766187
+  },
+  "run2": {
+   "cpu_count": 4,
+   "hostname": "envfarm",
+   "loadavg": "0.13 0.03 1.67 2/180 1",
+   "mode": "hoststate",
+   "monotonic": 4027.637151665,
+   "pid1_comm": "python3",
+   "uptime": "4027.63 12031.50",
+   "urandom_sha256": "c90518b5b9477b2fa92ad2608ff8490034a340e212b38609a43feaafed6afee7",
+   "wall_clock": 1796066031.8033843
+  },
+  "same": {
+   "cpu_count": true,
+   "hostname": true,
+   "loadavg": false,
+   "monotonic": false,
+   "pid1_comm": true,
+   "uptime": false,
+   "urandom_sha256": false,
+   "wall_clock": false
+  }
+ }
+}

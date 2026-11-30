@@ -22,7 +22,12 @@ func cmdProbe(ctx context.Context, args []string) error {
 	snapDir := fs.String("snapshot", "/var/lib/envfarm/snapshots/fixtest/rootfs", "snapshot root filesystem")
 	rtName := fs.String("runtime", "runc", "runtime")
 	base := fs.String("base", "/var/lib/envfarm", "runtime state and sandboxes")
+	probeDir := fs.String("probe-dir", "tasks/probe", "directory holding probe.py, bind-mounted read-only")
 	fs.Parse(args)
+	probeAbs, err := filepath.Abs(*probeDir)
+	if err != nil {
+		return err
+	}
 	snap, err := snapshot.Open(*snapDir)
 	if err != nil {
 		return err
@@ -49,9 +54,12 @@ func cmdProbe(ctx context.Context, args []string) error {
 			c.Close()
 		}
 	}()
-	py := func(a ...string) []string { return append([]string{"python3", "/opt/envfarm/probe.py"}, a...) }
+	// Run probe.py from a read-only bind mount of its task directory, not the copy baked into the snapshot, so a
+	// new probe mode doesn't change the snapshot's digest (that one regeneration is issue #9).
+	py := func(a ...string) []string { return append([]string{"python3", "/opt/envfarm-probe/probe.py"}, a...) }
 	proc := func(timeout time.Duration, out *runtime.Capped, a ...string) runtime.Process {
-		return runtime.Process{Args: py(a...), Cwd: "/work", UID: 10000, GID: 10000, Env: runtime.Env(), Timeout: timeout, Stdout: out, Stderr: out}
+		return runtime.Process{Args: py(a...), Cwd: "/work", UID: 10000, GID: 10000, Env: runtime.Env(), Timeout: timeout,
+			Mounts: []runtime.Mount{{Source: probeAbs, Target: "/opt/envfarm-probe", ReadOnly: true}}, Stdout: out, Stderr: out}
 	}
 
 	// Isolation: A holds a secret and runs a marker process while B looks.
@@ -106,6 +114,37 @@ func cmdProbe(ctx context.Context, args []string) error {
 		sb.Close()
 	}
 
+	// Socket families: every family but AF_UNIX, AF_INET and AF_INET6 must be refused at socket().
+	fsb, err := rt.Fork(ctx, snap, id+"families", lim)
+	if err != nil {
+		return err
+	}
+	fout := &runtime.Capped{Max: 64 << 10}
+	if _, err := fsb.Exec(ctx, proc(20*time.Second, fout, "families")); err != nil {
+		fsb.Close()
+		return err
+	}
+	fsb.Close()
+	report["families"] = lastJSON(fout.Bytes())
+
+	// Host state: run twice and mark each source same or different, so the trajectory's determinism precondition is
+	// on the record.
+	var hs [2]any
+	for i := range hs {
+		hsb, err := rt.Fork(ctx, snap, fmt.Sprintf("%shoststate%d", id, i), lim)
+		if err != nil {
+			return err
+		}
+		o := &runtime.Capped{Max: 64 << 10}
+		if _, err := hsb.Exec(ctx, proc(20*time.Second, o, "hoststate")); err != nil {
+			hsb.Close()
+			return err
+		}
+		hsb.Close()
+		hs[i] = lastJSON(o.Bytes())
+	}
+	report["host_state"] = map[string]any{"run1": hs[0], "run2": hs[1], "same": diffHostState(hs[0], hs[1])}
+
 	// Timeout: a process that would sleep 60 s gets 1 s.
 	sb, err := rt.Fork(ctx, snap, id+"timeout", lim)
 	if err != nil {
@@ -132,6 +171,21 @@ func cmdProbe(ctx context.Context, args []string) error {
 
 // probeAddr is the host listener the isolation probe tries to reach: 127.0.0.1, inside envfarm's port range.
 const probeAddr = "127.0.0.1:18162"
+
+// diffHostState reports, per key, whether two host-state probe runs read the same value. A key that differs is a
+// source a non-deterministic policy could read.
+func diffHostState(a, b any) map[string]bool {
+	am, _ := a.(map[string]any)
+	bm, _ := b.(map[string]any)
+	same := map[string]bool{}
+	for k, av := range am {
+		if k == "mode" {
+			continue
+		}
+		same[k] = bm != nil && fmt.Sprint(av) == fmt.Sprint(bm[k])
+	}
+	return same
+}
 
 func lastJSON(b []byte) any {
 	lines := strings.Split(strings.TrimSpace(string(b)), "\n")

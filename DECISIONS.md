@@ -141,7 +141,18 @@ behind. Both signals now cancel the run's context, so each running episode close
 step of that is bounded (about 30 s worst case with a wedged runtime). A second signal exits at once. SIGKILL, a
 second signal or a crashed VM still leaves debris; a startup sweep is issue [#5](https://github.com/dbabi/envfarm/issues/5).
 
-## 16. A pre-publish review, and what it changed
+## 16. Seccomp refuses socket families outside AF_UNIX, AF_INET and AF_INET6
+The profile is default-allow, and `socket()` had no rule: an episode could open AF_VSOCK (the vz VM has a vsock
+device), AF_NETLINK or AF_PACKET. One rule now refuses `socket()` and `socketpair()` for every family but the three
+episodes use. It is one EPERM rule per blocked family value, each a single masked-eq on the low 32 bits
+((domain & 0xffffffff) == family), not one rule with several `!=` comparators: this libseccomp ORs comparators on the
+same argument instead of ANDing them, so a combined "!= each allowed" rule refused every family, AF_UNIX included.
+The mask catches the int-truncation trick (socket(0x100000028) is AF_VSOCK). Measured on runc, crun and runsc: only
+AF_UNIX, AF_INET and AF_INET6 open, AF_INET reaches only loopback, and replays stay 200 of 200
+(results/probe/families-*.txt, results/determinism.txt). The probe runs probe.py from a read-only bind mount of
+tasks/probe, not the copy baked into the snapshot, so a new probe mode leaves the snapshot digest alone until #9.
+
+## 17. A pre-publish review, and what it changed
 Before the first push, five reviewers read the code, the isolation, the docs, the CI and what would be published, and
 three independent verifiers checked each finding; 63 of 69 held up. The ones that changed the design:
 - **The grader was steerable.** It ran with HOME in the policy's /work and with the repo first on sys.path, so a

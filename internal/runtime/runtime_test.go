@@ -107,6 +107,40 @@ func TestSeccompDeniesEscapePrimitives(t *testing.T) {
 	}
 }
 
+func TestSeccompSocketFamilies(t *testing.T) {
+	// Collect the (masked) family values the socket rules refuse. Each rule is one masked-eq comparator on arg 0's
+	// low 32 bits, so the profile refuses family (domain & 0xffffffff) == value.
+	blocked := map[uint64]bool{}
+	for _, r := range seccompProfile().Syscalls {
+		if !slices.Contains(r.Names, "socket") {
+			continue
+		}
+		if !slices.Contains(r.Names, "socketpair") {
+			t.Error("socketpair not covered with socket")
+		}
+		if r.Action != "SCMP_ACT_ERRNO" || len(r.Args) != 1 {
+			t.Fatalf("socket rule %+v", r)
+		}
+		a := r.Args[0]
+		if a.Index != 0 || a.Op != "SCMP_CMP_MASKED_EQ" || a.Value != 0xffffffff {
+			t.Fatalf("socket arg %+v is not a low-32-bit family match", a)
+		}
+		blocked[a.ValueTwo] = true
+	}
+	// refused mirrors the kernel: the family is domain's low 32 bits.
+	refused := func(domain uint64) bool { return blocked[domain&0xffffffff] }
+	for _, b := range []uint64{0, 16, 17, 38, 40, 44, 0x100000028} { // incl. AF_VSOCK and its high-bits form
+		if !refused(b) {
+			t.Errorf("family %#x not refused", b)
+		}
+	}
+	for _, allow := range []uint64{1, 2, 10} {
+		if refused(allow) {
+			t.Errorf("family %d refused", allow)
+		}
+	}
+}
+
 func TestEnvOverrides(t *testing.T) {
 	env := Env("TZ=Asia/Tokyo", "EF_SEED=7")
 	if !slices.Contains(env, "TZ=Asia/Tokyo") || slices.Contains(env, "TZ=UTC") || !slices.Contains(env, "EF_SEED=7") {
