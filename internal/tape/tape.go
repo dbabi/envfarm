@@ -118,7 +118,12 @@ func Canonical(body []byte) []byte {
 	var v any
 	dec := json.NewDecoder(bytes.NewReader(body))
 	dec.UseNumber()
-	if err := dec.Decode(&v); err != nil || dec.More() {
+	if err := dec.Decode(&v); err != nil {
+		return body
+	}
+	// The whole body must be this one value: only whitespace may follow. dec.More() isn't enough; after decoding
+	// the "0" in "0}0" it reports no more, so without this "0}0" would canonicalise to "0" and collide with "0".
+	if _, err := dec.Token(); err != io.EOF {
 		return body
 	}
 	out, err := json.Marshal(v)
@@ -144,6 +149,12 @@ func Load(path string) (*Tape, error) {
 	var t Tape
 	if err := json.Unmarshal(b, &t); err != nil {
 		return nil, fmt.Errorf("tape %s: %w", path, err)
+	}
+	for i, it := range t.Interactions {
+		// A status outside the HTTP range would make writeResponse call WriteHeader with an invalid code.
+		if it.Status < 100 || it.Status > 599 {
+			return nil, fmt.Errorf("tape %s: interaction %d has status %d, not an HTTP status", path, i, it.Status)
+		}
 	}
 	return &t, nil
 }
@@ -243,9 +254,13 @@ func (rec *Recorder) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	rec.mu.Unlock()
 
 	it := Interaction{Key: key, Occurrence: occ, Method: r.Method, Path: target, Request: body}
-	u := url.URL{Scheme: base.Scheme, Host: base.Host, Path: r.URL.Path, RawPath: r.URL.RawPath, RawQuery: r.URL.RawQuery}
-	req, err := http.NewRequestWithContext(r.Context(), r.Method, u.String(), bytes.NewReader(body))
+	// Forward the exact target the tape keyed and recorded, so the path on the wire, on the tape and in the key all
+	// match. Copy r.URL's path and query fields onto the upstream request rather than re-parsing target: the tape
+	// built target from r.URL.RequestURI(), and only an identical url.URL yields the same RequestURI(). Re-parsing
+	// would diverge on an empty query ("/x?") or a stray "#", which the two URL parsers read differently.
+	req, err := http.NewRequestWithContext(r.Context(), r.Method, base.Scheme+"://"+base.Host, bytes.NewReader(body))
 	if err == nil {
+		req.URL.Path, req.URL.RawPath, req.URL.RawQuery, req.URL.ForceQuery = r.URL.Path, r.URL.RawPath, r.URL.RawQuery, r.URL.ForceQuery
 		req.Header.Set("Content-Type", r.Header.Get("Content-Type"))
 		var resp *http.Response
 		if resp, err = rec.Upstream.RoundTrip(req); err == nil {
@@ -409,6 +424,11 @@ func writeResponse(w http.ResponseWriter, it Interaction) {
 	if it.ContentType != "" {
 		w.Header().Set("Content-Type", it.ContentType)
 	}
-	w.WriteHeader(it.Status)
+	status := it.Status
+	if status < 100 || status > 599 {
+		// Load rejects such a tape; guard here too so no code path can panic WriteHeader on a bad status.
+		status = http.StatusInternalServerError
+	}
+	w.WriteHeader(status)
 	w.Write(it.Response)
 }
