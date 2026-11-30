@@ -231,3 +231,23 @@ The overlay is mounted nosuid, so a setuid file in a snapshot can't escalate. A 
 or ':' is refused: the overlay mount options are a comma-separated list of key=path and ':' separates lowerdirs, so
 such a path could inject an option. Measured: during a live run of 16 episodes, uid 10000 is refused every target and
 root reaches each (results/host/reach.txt); replays still match the record on 200 of 200 (results/determinism.txt).
+
+## 22. Bounds on what one episode can cost the host
+The tape server already caps concurrent exchanges at 16 (a connection past the cap waits for a slot, so no answer
+turns on timing); PR 2 closes the rest. A request the server rejects before metering it (an oversized body, a
+non-origin-form target) now counts one interaction against the tape limit, so a flood of bad requests ends in
+tape-full like any other rather than running until the CPU budget; the recorder and replayer charge it identically,
+so a given policy still refuses at the same request on both sides. tape.LoadLimited refuses a file larger than the
+episode's own tape limits allow (the metered bytes, times three for base64 and JSON overhead), before unmarshalling
+it, so neither can a planted tape exhaust memory nor can the recorder write a tape its own replay would refuse; the
+cap is derived from the limits rather than a fixed MaxTape so a task with a large Limits still round-trips. The
+layer tmpfs gets nr_inodes = DiskBytes/512, so a policy can't exhaust inode and dentry memory with many empty files,
+which the byte cap alone wouldn't stop (measured: ENOSPC at 32759 files on runc and crun; gVisor's gofer is slow
+enough that the 20 s probe times out first, results/probe/). The workspace digest caps depth at 64 and the path
+count at twice that inode allotment, so an in-budget workspace never digests as unreadable; past either cap the
+digest is the result 'unreadable: too many paths', not a runtime failure, since the policy controls its workspace.
+Recording refuses to overwrite an existing tape without -force, checked before the episode runs so a collision
+fails fast, so a rerun can't silently replace the record the other results were measured against. The tape server
+has no read-header or idle timeout: any wall-clock deadline is a host clock the policy could see fire in one run and
+not the next; a stuck connection instead holds one of the 16 in-flight slots until the policy Exec ends, when
+srv.Close() tears it down.

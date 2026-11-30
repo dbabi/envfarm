@@ -125,6 +125,22 @@ def diskfill():
     out(mode="diskfill", written_mib=written >> 20, error=err)
 
 
+def inodefill():
+    # Empty files consume inodes but ~no bytes, so this hits the tmpfs nr_inodes cap (ENOSPC), which the byte cap
+    # alone would not stop. Capped at 1M attempts so a missing inode cap can't take the host down.
+    made = 0
+    err = None
+    try:
+        os.mkdir("/work/many")
+        while made < 1 << 20:
+            with open("/work/many/f%d" % made, "wb"):
+                pass
+            made += 1
+    except OSError as e:
+        err = errno.errorcode.get(e.errno, str(e))
+    out(mode="inodefill", files_created=made, error=err)
+
+
 def families():
     """Confirms the sandbox can't open a socket outside the few families episodes need.
 
@@ -208,4 +224,4 @@ elif mode == "sleep":
     sleep(sys.argv[2])
 else:
     {"forkbomb": forkbomb, "memhog": memhog, "spin": spin, "diskfill": diskfill,
-     "families": families, "hoststate": hoststate}[mode]()
+     "inodefill": inodefill, "families": families, "hoststate": hoststate}[mode]()

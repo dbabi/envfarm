@@ -85,10 +85,14 @@ func (o *OCI) Fork(ctx context.Context, snap snapshot.Snapshot, id string, lim L
 		}
 	}
 	// The writable layer is a tmpfs of DiskBytes: writes past the cap fail with ENOSPC, and the pages are charged
-	// to the memory cgroup of the process that wrote them, so disk counts against the memory budget too.
+	// to the memory cgroup of the process that wrote them, so disk counts against the memory budget too. nr_inodes
+	// caps the file count so a policy can't exhaust inode/dentry memory with many empty files, which the byte cap
+	// alone wouldn't stop: one inode per 512 bytes of the budget (32 Ki for a 16 MiB layer), at least one.
 	t := time.Now()
 	if lim.DiskBytes > 0 {
-		if err := syscall.Mount("tmpfs", layer, "tmpfs", syscall.MS_NODEV|syscall.MS_NOSUID, fmt.Sprintf("size=%d,mode=0755", lim.DiskBytes)); err != nil {
+		nrInodes := max(lim.DiskBytes/512, 1)
+		opts := fmt.Sprintf("size=%d,nr_inodes=%d,mode=0755", lim.DiskBytes, nrInodes)
+		if err := syscall.Mount("tmpfs", layer, "tmpfs", syscall.MS_NODEV|syscall.MS_NOSUID, opts); err != nil {
 			os.RemoveAll(dir)
 			return nil, infra(fmt.Errorf("layer tmpfs: %w", err))
 		}

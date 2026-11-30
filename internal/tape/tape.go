@@ -30,6 +30,10 @@ import (
 // without bound.
 const MaxBody = 1 << 20
 
+// MaxTape caps a tape file, so Load of a planted or corrupt tape can't exhaust memory. A tape's bodies are already
+// bounded by one episode's Limits.Bytes; this is generous headroom over that plus base64 and JSON overhead.
+const MaxTape = 64 << 20
+
 // Limits caps one episode's traffic. A request past either limit is refused with FullStatus and sets Full.
 type Limits struct {
 	Interactions int
@@ -63,6 +67,16 @@ func (m *meter) admit(size int64) bool {
 	m.n++
 	m.bytes += size
 	return true
+}
+
+// chargeRejected counts one rejected request (a bad body or target) against the meter under mu, so a flood of them
+// still ends the episode in tape-full rather than running unbounded. It reports whether the episode is now full. The
+// recorder and replayer both call it, so a given policy refuses at the same request on both sides.
+func chargeRejected(mu *sync.Mutex, m *meter, lim Limits) bool {
+	mu.Lock()
+	defer mu.Unlock()
+	m.lim = lim
+	return !m.admit(0)
 }
 
 func writeFull(w http.ResponseWriter) {
@@ -141,10 +155,25 @@ func (t *Tape) Digest() string {
 }
 
 // Load reads a tape written by Save.
-func Load(path string) (*Tape, error) {
-	b, err := os.ReadFile(path)
+func Load(path string) (*Tape, error) { return LoadLimited(path, MaxTape) }
+
+// LoadLimited is Load with an explicit byte cap (<=0 uses MaxTape). A caller that recorded with a large Limits reads
+// the tape back with a matching cap, so the recorder can't write a tape its own Load then refuses.
+func LoadLimited(path string, maxBytes int64) (*Tape, error) {
+	if maxBytes <= 0 {
+		maxBytes = MaxTape
+	}
+	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
+	}
+	defer f.Close()
+	b, err := io.ReadAll(io.LimitReader(f, maxBytes+1))
+	if err != nil {
+		return nil, err
+	}
+	if int64(len(b)) > maxBytes {
+		return nil, fmt.Errorf("tape %s: over %d bytes", path, maxBytes)
 	}
 	var t Tape
 	if err := json.Unmarshal(b, &t); err != nil {
@@ -220,13 +249,21 @@ func (rec *Recorder) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	body, err := readBody(r.Body)
 	if err != nil {
 		noDate(w)
-		http.Error(w, err.Error(), http.StatusRequestEntityTooLarge)
+		if chargeRejected(&rec.mu, &rec.meter, rec.Limits) {
+			writeFull(w)
+		} else {
+			http.Error(w, err.Error(), http.StatusRequestEntityTooLarge)
+		}
 		return
 	}
 	target, err := originForm(r.URL)
 	if err != nil {
 		noDate(w)
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		if chargeRejected(&rec.mu, &rec.meter, rec.Limits) {
+			writeFull(w)
+		} else {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+		}
 		return
 	}
 	base, err := url.Parse(rec.Target)
@@ -356,13 +393,21 @@ func (rp *Replayer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	body, err := readBody(r.Body)
 	if err != nil {
 		noDate(w)
-		http.Error(w, err.Error(), http.StatusRequestEntityTooLarge)
+		if chargeRejected(&rp.mu, &rp.meter, rp.Limits) {
+			writeFull(w)
+		} else {
+			http.Error(w, err.Error(), http.StatusRequestEntityTooLarge)
+		}
 		return
 	}
 	target, err := originForm(r.URL)
 	if err != nil {
 		noDate(w)
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		if chargeRejected(&rp.mu, &rp.meter, rp.Limits) {
+			writeFull(w)
+		} else {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+		}
 		return
 	}
 	key := Key(r.Method, target, body)

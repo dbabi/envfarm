@@ -65,6 +65,9 @@ type Runner struct {
 	MaxOutput int
 	// TapeLimits caps each episode's traffic; zero means tape.DefaultLimits.
 	TapeLimits tape.Limits
+	// Force lets a record run overwrite an existing tape; without it, recording a seed that already has a tape is an
+	// error, so a rerun can't silently replace the record the other results were measured against.
+	Force bool
 }
 
 // Usage is what an episode consumed.
@@ -162,7 +165,7 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 	)
 	switch rn.Mode {
 	case Replay:
-		t, err := tape.Load(rn.TapePath(seed))
+		t, err := tape.LoadLimited(rn.TapePath(seed), maxTapeBytes(rn.TapeLimits))
 		if err != nil {
 			return nil, fmt.Errorf("replay seed %d: %w", seed, err)
 		}
@@ -171,6 +174,14 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 		replayer.Limits = rn.TapeLimits
 		handler = replayer
 	case Record, Live:
+		// Fail before running a whole episode if recording would overwrite a tape the caller didn't force.
+		if rn.Mode == Record && !rn.Force {
+			if _, err := os.Stat(rn.TapePath(seed)); err == nil {
+				return nil, fmt.Errorf("tape %s exists; pass -force to overwrite", rn.TapePath(seed))
+			} else if !errors.Is(err, os.ErrNotExist) {
+				return nil, err
+			}
+		}
 		recorder = &tape.Recorder{Upstream: rn.Upstream, Target: rn.Target, Limits: rn.TapeLimits}
 		handler = recorder
 	default:
@@ -192,9 +203,11 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 		return nil, err
 	}
 	// The server is the episode's whole network. MaxHeaderBytes bounds what one connection makes the host hold
-	// before the tape's own limits apply, and the general OPTIONS * handler would answer with the host's Date.
-	srv := &http.Server{Handler: handler, ReadHeaderTimeout: 5 * time.Second, MaxHeaderBytes: 8 << 10,
-		DisableGeneralOptionsHandler: true}
+	// before the tape's own limits apply, and the general OPTIONS * handler would answer with the host's Date. No
+	// read-header or idle timeout: any wall-clock deadline is a host clock the policy could see fire in one run and
+	// not the next. A stuck connection instead holds one of the handler's 16 in-flight slots until the policy Exec
+	// ends, when srv.Close() tears every connection down; MaxHeaderBytes bounds what it can buffer meanwhile.
+	srv := &http.Server{Handler: handler, MaxHeaderBytes: 8 << 10, DisableGeneralOptionsHandler: true}
 	go srv.Serve(ln)
 	defer srv.Close()
 
@@ -275,7 +288,7 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 	graderFailed := false
 	if !budgetOutcome(res.Outcome) {
 		td := time.Now()
-		res.WorkspaceDigest, err = workspaceDigest(filepath.Join(sb.Root(), "work", "repo"))
+		res.WorkspaceDigest, err = workspaceDigest(filepath.Join(sb.Root(), "work", "repo"), rn.Task.RuntimeLimits().DiskBytes)
 		if err != nil {
 			return nil, err
 		}
@@ -439,12 +452,39 @@ func (rn *Runner) ownBySandbox(path string, mode os.FileMode) error {
 	return nil
 }
 
+// maxWorkspaceDepth bounds the directory nesting the workspace digest walks, independent of the file count (which
+// the tmpfs inode cap already bounds). Past it the digest is a result, not a failure.
+const maxWorkspaceDepth = 64
+
+// maxTapeBytes is how large a tape LoadLimited accepts for these limits: the metered body bytes, times three for
+// base64 and JSON overhead, plus per-interaction slack, so the recorder never writes a tape its own replay refuses.
+func maxTapeBytes(lim tape.Limits) int64 {
+	if lim == (tape.Limits{}) {
+		lim = tape.DefaultLimits
+	}
+	return 3*lim.Bytes + int64(lim.Interactions)*1024 + 1<<20
+}
+
+// workspacePaths bounds how many paths the workspace digest walks. It stays above the tmpfs inode cap
+// (DiskBytes/512 in the runtime), so an in-budget workspace never digests as unreadable: DiskBytes/256 is twice the
+// inode allotment, with a floor for a sandbox that set no disk cap.
+func workspacePaths(diskBytes int64) int {
+	if n := diskBytes/256 + 4096; n > 50000 {
+		return int(n)
+	}
+	return 50000
+}
+
 // workspaceDigest digests the workspace. A workspace the policy made undigestible (removed, nested past PATH_MAX,
-// a symlink loop at the root) is part of the episode's result, not a runtime failure: retrying would replay it.
-func workspaceDigest(dir string) (string, error) {
-	d, err := snapshot.Digest(dir)
+// a symlink loop at the root, or more paths or depth than the caps) is part of the episode's result, not a runtime
+// failure: retrying would replay it.
+func workspaceDigest(dir string, diskBytes int64) (string, error) {
+	d, err := snapshot.DigestLimited(dir, workspacePaths(diskBytes), maxWorkspaceDepth)
 	if err == nil {
 		return d, nil
+	}
+	if errors.Is(err, snapshot.ErrTooManyPaths) {
+		return "unreadable: too many paths", nil
 	}
 	for _, e := range []syscall.Errno{syscall.ENOENT, syscall.ENAMETOOLONG, syscall.ELOOP, syscall.ENOTDIR} {
 		if errors.Is(err, e) {

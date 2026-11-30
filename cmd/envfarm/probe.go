@@ -104,7 +104,7 @@ func cmdProbe(ctx context.Context, args []string) error {
 	}
 
 	// Budgets: one fresh sandbox per probe.
-	for _, mode := range []string{"forkbomb", "memhog", "spin", "diskfill"} {
+	for _, mode := range []string{"forkbomb", "memhog", "spin", "diskfill", "inodefill"} {
 		sb, err := rt.Fork(ctx, snap, id+"-"+mode, lim)
 		if err != nil {
 			return err

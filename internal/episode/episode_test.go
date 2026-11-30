@@ -454,3 +454,16 @@ func TestSpansCoverEpisode(t *testing.T) {
 		t.Fatalf("no first-line time: %v", r.FirstLineMs)
 	}
 }
+
+func TestRecordRefusesToOverwriteWithoutForce(t *testing.T) {
+	f := newFixture(t)
+	run(t, f.runner(t, Record), 5) // writes the tape for seed 5
+	if _, err := f.runner(t, Record).Run(context.Background(), 5, 1); err == nil {
+		t.Fatal("record overwrote an existing tape without -force")
+	}
+	rn := f.runner(t, Record)
+	rn.Force = true
+	if _, err := rn.Run(context.Background(), 5, 1); err != nil {
+		t.Fatalf("record with -force: %v", err)
+	}
+}

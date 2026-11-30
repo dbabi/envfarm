@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -291,5 +292,68 @@ func TestConcurrentIdenticalRequestsNumberLikeTheReplayer(t *testing.T) {
 	}
 	if rp.Unused() != 0 {
 		t.Fatal(rp.Unused())
+	}
+}
+
+func TestLoadRefusesOversizedTape(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "big.json")
+	f, err := os.Create(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A sparse file one byte over MaxTape: Load must refuse it on size, before trying to unmarshal.
+	if err := f.Truncate(MaxTape + 1); err != nil {
+		t.Fatal(err)
+	}
+	f.Close()
+	if _, err := Load(p); err == nil {
+		t.Fatal("Load accepted a tape over MaxTape")
+	}
+}
+
+func TestFloodOfBadRequestsEndsTapeFull(t *testing.T) {
+	srv, _ := upstream(t)
+	lim := Limits{Interactions: 3, Bytes: 1 << 20}
+	big := strings.Repeat("a", MaxBody+1) // each request's body is over MaxBody, so readBody rejects it
+	// Both sides refuse at the same request: three rejected requests count, the fourth is tape-full.
+	for _, h := range []http.Handler{
+		&Recorder{Upstream: http.DefaultTransport, Target: srv.URL, Limits: lim},
+		NewReplayer(&Tape{}),
+	} {
+		if rp, ok := h.(*Replayer); ok {
+			rp.Limits = lim
+		}
+		for i := range 3 {
+			if code, _ := do(t, h, "POST", "/x", big); code != http.StatusRequestEntityTooLarge {
+				t.Fatalf("%T request %d: got %d, want 413", h, i, code)
+			}
+		}
+		if code, _ := do(t, h, "POST", "/x", big); code != FullStatus {
+			t.Fatalf("%T: fourth bad request got %d, want %d (tape-full)", h, code, FullStatus)
+		}
+	}
+}
+
+func TestManyConcurrentRequestsAreHeldNotRefused(t *testing.T) {
+	srv, _ := upstream(t)
+	rec := &Recorder{Upstream: http.DefaultTransport, Target: srv.URL, Limits: Limits{Interactions: 1000, Bytes: 1 << 30}}
+	// Far more than MaxInFlight at once: each must be served (held for a slot), never refused for concurrency.
+	const n = 100
+	codes := make([]int, n)
+	var wg sync.WaitGroup
+	for i := range n {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			rr := httptest.NewRecorder()
+			rec.ServeHTTP(rr, httptest.NewRequest("POST", fmt.Sprintf("/x%d", i), strings.NewReader("body")))
+			codes[i] = rr.Code
+		}()
+	}
+	wg.Wait()
+	for i, c := range codes {
+		if c != http.StatusOK {
+			t.Fatalf("request %d got %d, want 200 (held past the cap, not refused)", i, c)
+		}
 	}
 }
