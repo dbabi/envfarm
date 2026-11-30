@@ -1,0 +1,18 @@
+gVisor (runsc) in CI.
+
+The CI runtimes job (.github/workflows/ci.yml) installs a pinned, checksum-verified gVisor with
+hack/install-gvisor.sh and runs, on runc, crun AND runsc:
+  1. the root runtime tests (ENVFARM_RUNTIMES="runc crun runsc");
+  2. a 40-seed replay. runc and crun must match the committed record's scored fields exactly. runsc must not
+     diverge: every episode is ok or oom, and every ok episode matches the record. gVisor's sentry and gofer count
+     in the sandbox cgroup, so an episode near the 64 MiB budget can be OOM-killed on runsc but not on runc (a
+     documented limit, issues #18 and #25); that is why the runsc check accepts oom but still rejects a tape-miss
+     or a changed trajectory.
+
+Observed across two runs on PR #39 (both green):
+- run 46509338350: runsc 40 of 40 ok.
+- run 46510055280: runsc ok=39 oom=1 (peak mem 64.0 MiB, at the cap), under a more loaded runner. runc and crun
+  were 40 of 40 ok in both. The one oom episode did not diverge.
+
+The root runtime tests passed on runsc in both runs (TestOCIForkExecClose/runsc PASS, no --- SKIP). See
+results/ci/run-46509338350-runtimes.log; GitHub deletes the full Actions log after 90 days.

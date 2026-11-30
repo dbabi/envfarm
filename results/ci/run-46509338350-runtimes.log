@@ -1,0 +1,46 @@
+runtimes	Run sudo hack/install-gvisor.sh	﻿2026-11-30T20:46:14.7580180Z ##[group]Run sudo hack/install-gvisor.sh
+runtimes	Run sudo hack/install-gvisor.sh	2026-11-30T20:46:14.7580553Z ^[[36;1msudo hack/install-gvisor.sh^[[0m
+runtimes	Run sudo hack/install-gvisor.sh	2026-11-30T20:46:14.7602199Z shell: /usr/bin/bash -e {0}
+runtimes	Run sudo hack/install-gvisor.sh	2026-11-30T20:46:14.7602442Z env:
+runtimes	Run sudo hack/install-gvisor.sh	2026-11-30T20:46:14.7602611Z   GOTOOLCHAIN: local
+runtimes	Run sudo hack/install-gvisor.sh	2026-11-30T20:46:14.7602801Z ##[endgroup]
+runtimes	Run sudo hack/install-gvisor.sh	2026-11-30T20:46:15.7527142Z /tmp/envfarm-gvisor.842by3/gvisor.tar.bz2: OK
+runtimes	Run sudo hack/install-gvisor.sh	2026-11-30T20:46:22.2863931Z runsc release-20261123.2 in /usr/local/lib/gvisor, linked from /usr/local/bin/runsc
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T20:46:32.7115022Z --- PASS: TestOCIForkExecClose (1.71s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T20:46:32.7115386Z     --- PASS: TestOCIForkExecClose/runc (0.54s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T20:46:32.7115736Z     --- PASS: TestOCIForkExecClose/crun (0.41s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T20:46:32.7116091Z     --- PASS: TestOCIForkExecClose/runsc (0.71s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T20:46:32.7116680Z --- PASS: TestOCIMissingBinaryIsInfra (2.08s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T20:46:32.7117243Z --- PASS: TestOCIBadRootfsIsInfra (0.09s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T20:46:32.7118755Z --- PASS: TestSeccompDeniesEscapePrimitives (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T20:46:32.7119362Z --- PASS: TestSeccompSocketFamilies (0.00s)
+runtimes	replay 40 seeds on runc, crun and runsc, compare	﻿2026-11-30T20:46:32.7167746Z ##[group]Run go build -o bin/envfarm ./cmd/envfarm
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7168816Z ^[[36;1mgo build -o bin/envfarm ./cmd/envfarm^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7169244Z ^[[36;1mfields='[.seed,.outcome,.passed,.total,.steps,.trajectory_digest]'^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7169815Z ^[[36;1m# the snapshot built here has its own digest, so compare scored fields, not the whole result digest^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7170424Z ^[[36;1mhead -n 40 results/runs/record-runc/episodes.jsonl | jq -c "$fields" > ci-record.txt^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7170852Z ^[[36;1mfor rt in runc crun runsc; do^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7171201Z ^[[36;1m  sudo bin/envfarm run -runtime "$rt" -mode replay -n 40 -out "ci-$rt"^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7171636Z ^[[36;1m  test "$(grep -c '"outcome":"ok"' "ci-$rt/episodes.jsonl")" = 40^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7172020Z ^[[36;1m  jq -c "$fields" "ci-$rt/episodes.jsonl" > "ci-$rt.txt"^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7172346Z ^[[36;1m  diff ci-record.txt "ci-$rt.txt"^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7172590Z ^[[36;1mdone^[[0m
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7194867Z shell: /usr/bin/bash -e {0}
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7195110Z env:
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7195276Z   GOTOOLCHAIN: local
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:32.7195472Z ##[endgroup]
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:34.4151134Z snapshot /var/lib/envfarm/snapshots/fixtest/rootfs (digest 14885cb04060, 57 ms)
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:39.8533932Z 40/40 done
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:39.8534801Z | runtime | mode | episodes | slots | peak running | wall s | episodes/min | mean score | episode p50 / p95 ms | fork p50 ms | CPU ms/episode (mean) | peak mem MiB p50 / max | disk KiB p50 | outcomes |
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:39.8535600Z |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:39.8536032Z | runc | replay | 40 | 0 | 16 | 5.4 | 441 | 0.853 | 1648 / 2339 | 1.5 | 376 | 16.6 / 17.3 | 0.34 | ok=40 |
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:39.9295143Z snapshot /var/lib/envfarm/snapshots/fixtest/rootfs (digest 14885cb04060, 57 ms)
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:44.9535246Z 40/40 done
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:44.9536290Z | runtime | mode | episodes | slots | peak running | wall s | episodes/min | mean score | episode p50 / p95 ms | fork p50 ms | CPU ms/episode (mean) | peak mem MiB p50 / max | disk KiB p50 | outcomes |
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:44.9537287Z |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:44.9538408Z | crun | replay | 40 | 0 | 16 | 5.0 | 478 | 0.853 | 1398 / 2286 | 1.5 | 362 | 16.4 / 16.9 | 0.34 | ok=40 |
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:46:45.0312151Z snapshot /var/lib/envfarm/snapshots/fixtest/rootfs (digest 14885cb04060, 58 ms)
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:47:12.9303953Z 40/40 done
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:47:12.9310173Z | runtime | mode | episodes | slots | peak running | wall s | episodes/min | mean score | episode p50 / p95 ms | fork p50 ms | CPU ms/episode (mean) | peak mem MiB p50 / max | disk KiB p50 | outcomes |
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:47:12.9319333Z |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+runtimes	replay 40 seeds on runc, crun and runsc, compare	2026-11-30T20:47:12.9319958Z | runsc | replay | 40 | 0 | 16 | 27.9 | 86 | 0.853 | 8575 / 13608 | 3.3 | 2011 | 59.7 / 63.9 | 0.34 | ok=40 |
