@@ -1,0 +1,17 @@
+$ findmnt -n -o TARGET,FSTYPE,OPTIONS -T <path>   (in the VM; virtiofs shows rw, the host enforces read-only)
+/Volumes/workplace/envfarm virtiofs rw,relatime
+/Volumes/workplace/envfarm/results virtiofs rw,relatime
+/Volumes/workplace/envfarm/tasks/fixtest/tapes virtiofs rw,relatime
+
+$ sudo touch <path>/envfarm-rwtest   (as root in the VM)
+Makefile.d: write refused
+.git: write refused
+hack: write refused
+internal/runtime: write refused
+results: write ok
+tasks/fixtest/tapes: write ok
+
+$ sudo sh -c "echo x >> Makefile"   (append to a tracked file)
+  sh: 1: cannot create Makefile: Permission denied
+$ sudo mount -o remount,rw /Volumes/workplace/envfarm && sudo touch Makefile.remount-test
+  touch: cannot touch 'Makefile.remount-test': Permission denied

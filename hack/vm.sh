@@ -17,6 +17,16 @@ up)
 		fi
 	fi
 	if limactl list -q 2>/dev/null | grep -qx "$NAME"; then
+		# A VM keeps the mounts it was created with. Refuse one that still has the checkout writable.
+		mounts=$(limactl list "$NAME" --format '{{range .Config.Mounts}}{{.Location}}:{{.Writable}} {{end}}')
+		case " $mounts " in
+		*" $HERE:false "*) ;;
+		*)
+			echo "VM $NAME mounts $HERE writable (mounts: $mounts). Fix it, with the VM stopped:" >&2
+			echo "  limactl edit $NAME --mount-only '$HERE,$HERE/results:w,$HERE/tasks/fixtest/tapes:w'" >&2
+			exit 1
+			;;
+		esac
 		limactl start "$NAME"
 		exit
 	fi
