@@ -49,6 +49,18 @@ const (
 	cloneNewMask = 0x7e020000
 )
 
+// The socket families an episode may open: AF_UNIX (the tape), AF_INET and AF_INET6 (loopback). Every other family,
+// AF_VSOCK and AF_NETLINK and AF_PACKET included, is refused at socket() and socketpair().
+//
+// One EPERM rule per blocked family value, not a single "!= each allowed" rule: this libseccomp ORs several
+// comparators on one argument instead of ANDing them, so a combined rule blocks everything, AF_UNIX included. Each
+// rule has one masked-eq comparator on the low 32 bits ((domain & 0xffffffff) == family), as the kernel reads the
+// family as an int, so socket(0x100000028) (low bits AF_VSOCK) is refused too. familyMax covers every AF_* the
+// kernel has today with headroom; a family above it would not be blocked (the probe would catch that).
+var allowedFamilies = map[uint64]bool{1: true, 2: true, 10: true}
+
+const familyMax = 63
+
 func seccompProfile() *ociSeccomp {
 	eperm, enosys := errnoEPERM, errnoENOSYS
 	p := &ociSeccomp{
@@ -66,6 +78,15 @@ func seccompProfile() *ociSeccomp {
 			p.Syscalls = append(p.Syscalls, ociSyscall{Names: []string{"clone"}, Action: "SCMP_ACT_ERRNO", ErrnoRet: &eperm,
 				Args: []ociSecArg{{Index: 0, Value: f, ValueTwo: f, Op: "SCMP_CMP_MASKED_EQ"}}})
 		}
+	}
+	// Refuse socket() and socketpair() for every family but the allowed three. Argument 0 is the family for both
+	// calls, on arm64 and amd64.
+	for fam := uint64(0); fam <= familyMax; fam++ {
+		if allowedFamilies[fam] {
+			continue
+		}
+		p.Syscalls = append(p.Syscalls, ociSyscall{Names: []string{"socket", "socketpair"}, Action: "SCMP_ACT_ERRNO", ErrnoRet: &eperm,
+			Args: []ociSecArg{{Index: 0, Value: 0xffffffff, ValueTwo: fam, Op: "SCMP_CMP_MASKED_EQ"}}})
 	}
 	return p
 }

@@ -1,0 +1,4 @@
+$ for rt in runc crun runsc: envfarm run -n 200 -mode replay, compared with the record, with the socket-family rule active
+runc:  same 200 of 200
+crun:  same 200 of 200
+runsc: same 200 of 200 (run on a quiet host; under heavy load gVisor episodes can be starved, issue #10)
