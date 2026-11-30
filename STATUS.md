@@ -10,6 +10,9 @@ Early alpha, v0. Updated 2026-11-30.
   at 4 to 200 episodes at once (`results/determinism.txt`). Two live runs, with no tape, differ on 200 of 200
   (`results/live-nondeterminism.txt`).
 - **Throughput and per-episode cost table:** `results/README.md`.
+- **Per-phase timing and traces.** Each episode records a span per phase (setup, fork, policy exec, digest, grade,
+  close) and the policy's runtime-start and first-line times. `envfarm trace` writes a Perfetto trace; the cold-start
+  breakdown at 16 and 200 episodes at once is in `results/startup/cold.md`.
 - **Isolation and budgets** on runc, crun and runsc (`results/probe/`): loopback-only network, 1 visible pid, no
   cross-sandbox files, an unchanged snapshot, unshare and setuid EPERM. Memory OOM-kills at 64 MiB, CPU is held to
   0.25, disk gets ENOSPC at 16 MiB, and the timeout kills at 1.0 s. A fork bomb gets EAGAIN after 31 forks, at the

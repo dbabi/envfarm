@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"syscall"
 	"time"
@@ -84,6 +85,14 @@ type Phases struct {
 	Total  float64 `json:"total_ms"`
 }
 
+// TraceSpan is one step of an episode, as microsecond offsets from the episode's start, for `envfarm trace`. Not in
+// the result digest.
+type TraceSpan struct {
+	Name  string `json:"name"`
+	TsUS  int64  `json:"ts_us"`
+	DurUS int64  `json:"dur_us"`
+}
+
 // Result is one scored episode. The fields above Digest are deterministic for a given (task, snapshot, seed, tape);
 // the ones below describe this particular run.
 type Result struct {
@@ -101,15 +110,18 @@ type Result struct {
 	TapeDigest       string  `json:"tape_digest"`
 	Digest           string  `json:"digest"`
 
-	Runtime    string `json:"runtime"`
-	Mode       Mode   `json:"mode"`
-	Attempt    int    `json:"attempt"`
-	TapeHits   int    `json:"tape_hits"`
-	TapeMisses int    `json:"tape_misses"`
-	Usage      Usage  `json:"usage"`
-	Phases     Phases `json:"phases"`
-	Trajectory string `json:"trajectory,omitempty"`
-	Error      string `json:"error,omitempty"`
+	Runtime        string      `json:"runtime"`
+	Mode           Mode        `json:"mode"`
+	Attempt        int         `json:"attempt"`
+	TapeHits       int         `json:"tape_hits"`
+	TapeMisses     int         `json:"tape_misses"`
+	Usage          Usage       `json:"usage"`
+	Phases         Phases      `json:"phases"`
+	FirstLineMs    float64     `json:"first_line_ms"`    // policy spawn to its first trajectory byte
+	RuntimeStartMs float64     `json:"runtime_start_ms"` // policy exec: runtime spawn to the container running
+	Spans          []TraceSpan `json:"spans,omitempty"`
+	Trajectory     string      `json:"trajectory,omitempty"`
+	Error          string      `json:"error,omitempty"`
 }
 
 // budgetOutcome reports whether an outcome means a budget stopped the episode. Where the kill lands varies with the
@@ -186,12 +198,17 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 	go srv.Serve(ln)
 	defer srv.Close()
 
+	var rspans []runtime.Span // absolute; converted to offsets at the end
 	t0 := time.Now()
 	sb, err := rn.Runtime.Fork(ctx, rn.Snapshot, id, rn.Task.RuntimeLimits())
 	if err != nil {
 		return nil, err
 	}
-	res.Phases.Fork = ms(time.Since(t0))
+	forkEnd := time.Now()
+	res.Phases.Fork = ms(forkEnd.Sub(t0))
+	rspans = append(rspans, runtime.Span{Name: "setup", Start: start, End: t0})
+	rspans = append(rspans, runtime.Span{Name: "fork", Start: t0, End: forkEnd})
+	rspans = append(rspans, sb.ForkSpans()...)
 	closed := false
 	closeSB := func() error {
 		if closed {
@@ -201,6 +218,7 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 		t := time.Now()
 		err := sb.Close()
 		res.Phases.Close = ms(time.Since(t))
+		rspans = append(rspans, runtime.Span{Name: "close", Start: t, End: time.Now()})
 		return err
 	}
 	defer closeSB()
@@ -223,7 +241,14 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 	if err := interrupted(ctx, err); err != nil {
 		return nil, err
 	}
-	res.Phases.Policy = ms(time.Since(t1))
+	policyEnd := time.Now()
+	res.Phases.Policy = ms(policyEnd.Sub(t1))
+	rspans = append(rspans, runtime.Span{Name: "exec:policy", Start: t1, End: policyEnd})
+	rspans = appendExecSpans(rspans, "policy", pexit.Spans)
+	if !pexit.FirstByte.IsZero() {
+		res.FirstLineMs = ms(pexit.FirstByte.Sub(t1))
+	}
+	res.RuntimeStartMs = spanMs(pexit.Spans, "exec:spawn")
 	res.PolicyExit = pexit.Code
 	traj := out.Bytes()
 	res.Trajectory = string(traj)
@@ -249,10 +274,12 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 
 	graderFailed := false
 	if !budgetOutcome(res.Outcome) {
+		td := time.Now()
 		res.WorkspaceDigest, err = workspaceDigest(filepath.Join(sb.Root(), "work", "repo"))
 		if err != nil {
 			return nil, err
 		}
+		rspans = append(rspans, runtime.Span{Name: "digest", Start: td, End: time.Now()})
 		t2 := time.Now()
 		gout := &runtime.Tail{Max: 64 << 10}
 		gexit, err := sb.Exec(ctx, runtime.Process{
@@ -268,7 +295,10 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 		if err := interrupted(ctx, err); err != nil {
 			return nil, err
 		}
-		res.Phases.Grade = ms(time.Since(t2))
+		gradeEnd := time.Now()
+		res.Phases.Grade = ms(gradeEnd.Sub(t2))
+		rspans = append(rspans, runtime.Span{Name: "exec:grade", Start: t2, End: gradeEnd})
+		rspans = appendExecSpans(rspans, "grade", gexit.Spans)
 		if g, err := parseGrade(gout.Bytes()); err == nil && !gexit.TimedOut && !gexit.CPUExceeded {
 			res.Passed, res.Total = g.Passed, g.Total
 			if g.Total > 0 {
@@ -315,8 +345,40 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 		return nil, fmt.Errorf("%w: close: %v", runtime.ErrInfra, err)
 	}
 	res.Phases.Total = ms(time.Since(start))
+	res.Spans = toTraceSpans(start, rspans)
 	res.Digest = res.ComputeDigest()
 	return res, nil
+}
+
+// appendExecSpans adds an exec's internal spans under a prefix (policy / grade).
+func appendExecSpans(dst []runtime.Span, prefix string, spans []runtime.Span) []runtime.Span {
+	for _, s := range spans {
+		dst = append(dst, runtime.Span{Name: prefix + ":" + s.Name, Start: s.Start, End: s.End})
+	}
+	return dst
+}
+
+// spanMs returns the duration in ms of the first span named name, or 0.
+func spanMs(spans []runtime.Span, name string) float64 {
+	for _, s := range spans {
+		if s.Name == name {
+			return ms(s.End.Sub(s.Start))
+		}
+	}
+	return 0
+}
+
+// toTraceSpans converts absolute spans to microsecond offsets from start, sorted by start, dropping zero-time ones.
+func toTraceSpans(start time.Time, spans []runtime.Span) []TraceSpan {
+	var out []TraceSpan
+	for _, s := range spans {
+		if s.Start.IsZero() || s.End.IsZero() || s.End.Before(s.Start) {
+			continue
+		}
+		out = append(out, TraceSpan{Name: s.Name, TsUS: s.Start.Sub(start).Microseconds(), DurUS: s.End.Sub(s.Start).Microseconds()})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].TsUS < out[j].TsUS })
+	return out
 }
 
 // interrupted turns an Exec error into Run's error, preferring the run's own cancellation when ctx has ended.

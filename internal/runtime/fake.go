@@ -71,6 +71,9 @@ type fakeSandbox struct {
 
 func (s *fakeSandbox) Root() string { return s.root }
 
+// ForkSpans: the fake does no real fork work, so it reports none.
+func (s *fakeSandbox) ForkSpans() []Span { return nil }
+
 func (s *fakeSandbox) Exec(ctx context.Context, p Process) (Exit, error) {
 	if len(p.Args) == 0 {
 		return Exit{}, errors.New("no args")
@@ -106,7 +109,8 @@ func (s *fakeSandbox) Exec(ctx context.Context, p Process) (Exit, error) {
 	}
 	start := time.Now()
 	code, err := prog(cpuCtx, s.root, p)
-	wall := time.Since(start)
+	end := time.Now()
+	wall := end.Sub(start)
 	s.cpu.Add(int64(wall))
 	if parent.Err() != nil {
 		return Exit{}, context.Cause(parent)
@@ -120,7 +124,8 @@ func (s *fakeSandbox) Exec(ctx context.Context, p Process) (Exit, error) {
 	if err != nil {
 		return Exit{}, infra(err)
 	}
-	return Exit{Code: code, Wall: wall}, nil
+	// One run span and a first byte at the start, enough for the trace and the span-coverage test.
+	return Exit{Code: code, Wall: wall, FirstByte: start, Spans: []Span{{Name: "exec:run", Start: start, End: end}}}, nil
 }
 
 func (s *fakeSandbox) Usage() (Usage, error) {

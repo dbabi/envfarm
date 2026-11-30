@@ -52,6 +52,12 @@ type Process struct {
 	Stderr io.Writer
 }
 
+// Span is one timed step, for tracing. Start and End are absolute; the episode turns them into offsets.
+type Span struct {
+	Name       string
+	Start, End time.Time
+}
+
 // Exit is how a process ended. A timeout or an OOM kill is an Exit, not an error: it is the episode's result.
 type Exit struct {
 	Code     int
@@ -59,6 +65,10 @@ type Exit struct {
 	// CPUExceeded means the process was killed for going over CPULimit.
 	CPUExceeded bool
 	Wall        time.Duration
+	// Spans breaks the exec into steps (spawn, run, delete). FirstByte is when the process first wrote stdout, zero
+	// if it wrote nothing. Both are for tracing, not the result digest.
+	Spans     []Span
+	FirstByte time.Time
 }
 
 // Usage is what a sandbox consumed over its life so far.
@@ -78,6 +88,8 @@ type Sandbox interface {
 	Exec(ctx context.Context, p Process) (Exit, error)
 	// Root is the host path of the sandbox's filesystem, for reading results and placing files between Execs.
 	Root() string
+	// ForkSpans returns the steps Fork took (tmpfs, overlay, cgroup), for tracing.
+	ForkSpans() []Span
 	// Usage reads the sandbox's counters.
 	Usage() (Usage, error)
 	// Close kills anything left and removes the sandbox.

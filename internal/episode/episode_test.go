@@ -420,3 +420,36 @@ func TestLoadTask(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// topLevelSpans are the phase spans (not the exec-internal ones prefixed policy:/grade:).
+var topLevelSpans = map[string]bool{"setup": true, "fork": true, "exec:policy": true, "digest": true, "exec:grade": true, "close": true}
+
+func TestSpansCoverEpisode(t *testing.T) {
+	f := newFixture(t)
+	f.model.Candidates = f.model.Candidates[:1] // the good patch, so the episode runs all phases
+	r := run(t, f.runner(t, Live), 3)
+	if len(r.Spans) == 0 {
+		t.Fatal("no spans")
+	}
+	var covered float64
+	last := int64(-1)
+	for _, s := range r.Spans {
+		if s.TsUS < last {
+			t.Fatalf("spans not sorted by start: %+v", r.Spans)
+		}
+		last = s.TsUS
+		if topLevelSpans[s.Name] {
+			covered += float64(s.DurUS)
+		}
+	}
+	// The top-level spans (setup..close) are contiguous, so they cover almost all of the episode's total. With the
+	// fake runtime an episode is microseconds, so fixed bookkeeping (usage reads, tape, outcome) is a few percent;
+	// against the VM's millisecond execs it is under 1% and coverage is >=99% (results/startup/, results/trace/).
+	total := r.Phases.Total * 1000 // µs
+	if covered < 0.9*total {
+		t.Fatalf("top-level spans cover %.0f of %.0f us (%.1f%%)", covered, total, 100*covered/total)
+	}
+	if r.FirstLineMs <= 0 {
+		t.Fatalf("no first-line time: %v", r.FirstLineMs)
+	}
+}

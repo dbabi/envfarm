@@ -32,9 +32,15 @@ type ociSandbox struct {
 	cgPath string // absolute
 	cgRel  string
 
-	mu    sync.Mutex
-	execs int
+	mu        sync.Mutex
+	execs     int
+	forkSpans []Span
 }
+
+func (sb *ociSandbox) ForkSpans() []Span { return sb.forkSpans }
+
+// span records a step from t0 to now under name.
+func span(name string, t0 time.Time) Span { return Span{Name: name, Start: t0, End: time.Now()} }
 
 // Fork implements Runtime: an overlay of the snapshot and a cgroup with the limits.
 func (o *OCI) Fork(ctx context.Context, snap snapshot.Snapshot, id string, lim Limits) (Sandbox, error) {
@@ -51,6 +57,7 @@ func (o *OCI) Fork(ctx context.Context, snap snapshot.Snapshot, id string, lim L
 	}
 	// The writable layer is a tmpfs of DiskBytes: writes past the cap fail with ENOSPC, and the pages are charged
 	// to the memory cgroup of the process that wrote them, so disk counts against the memory budget too.
+	t := time.Now()
 	if lim.DiskBytes > 0 {
 		if err := syscall.Mount("tmpfs", layer, "tmpfs", syscall.MS_NODEV|syscall.MS_NOSUID, fmt.Sprintf("size=%d,mode=0755", lim.DiskBytes)); err != nil {
 			os.RemoveAll(dir)
@@ -63,11 +70,15 @@ func (o *OCI) Fork(ctx context.Context, snap snapshot.Snapshot, id string, lim L
 			return nil, infra(err)
 		}
 	}
+	sb.forkSpans = append(sb.forkSpans, span("fork:tmpfs", t))
+	t = time.Now()
 	opts := fmt.Sprintf("lowerdir=%s,upperdir=%s,workdir=%s", snap.RootFS, filepath.Join(layer, "upper"), filepath.Join(layer, "work"))
 	if err := syscall.Mount("overlay", sb.merged, "overlay", syscall.MS_NODEV, opts); err != nil {
 		sb.Close()
 		return nil, infra(fmt.Errorf("overlay mount: %w", err))
 	}
+	sb.forkSpans = append(sb.forkSpans, span("fork:overlay", t))
+	t = time.Now()
 	var err error
 	cl := cgroupLimits(lim)
 	if o.GuestPids && cl.Pids > 0 {
@@ -82,6 +93,7 @@ func (o *OCI) Fork(ctx context.Context, snap snapshot.Snapshot, id string, lim L
 		sb.Close()
 		return nil, infra(err)
 	}
+	sb.forkSpans = append(sb.forkSpans, span("fork:cgroup", t))
 	return sb, nil
 }
 
@@ -119,7 +131,8 @@ func (sb *ociSandbox) Exec(ctx context.Context, p Process) (Exit, error) {
 	args := append(append([]string{}, sb.o.Flags...), "--root", sb.o.StateDir, "run", "--bundle", bundle, "--pid-file", pidFile, cid)
 	cmd := exec.Command(sb.o.Binary, args...)
 	cmd.Dir = bundle
-	cmd.Stdout = p.Stdout
+	stdout := &stamp{w: p.Stdout}
+	cmd.Stdout = stdout
 	var rtErr bytes.Buffer
 	cmd.Stderr = &tee{a: p.Stderr, b: &capped{buf: &rtErr, max: 8 << 10}}
 	// The pid namespace dies with its init, so nothing should hold the pipes after the runtime exits; WaitDelay
@@ -139,6 +152,26 @@ func (sb *ociSandbox) Exec(ctx context.Context, p Process) (Exit, error) {
 	if err := cmd.Start(); err != nil {
 		return Exit{}, infra(err)
 	}
+	// Stamp when the container's pid file appears: the boundary between the runtime spawning and the process
+	// running. Stop polling when the process exits.
+	pidReadyCh := make(chan time.Time, 1)
+	pollDone := make(chan struct{})
+	go func() {
+		for {
+			if _, err := os.Stat(pidFile); err == nil {
+				select {
+				case pidReadyCh <- time.Now():
+				default:
+				}
+				return
+			}
+			select {
+			case <-pollDone:
+				return
+			case <-time.After(time.Millisecond):
+			}
+		}
+	}()
 	waited := make(chan error, 1)
 	go func() { waited <- cmd.Wait() }()
 	var (
@@ -173,9 +206,23 @@ wait:
 			}
 		}
 	}
-	wall := time.Since(start)
+	ended := time.Now()
+	wall := ended.Sub(start)
+	close(pollDone)
+	var pidReady time.Time
+	select {
+	case pidReady = <-pidReadyCh:
+	default:
+		pidReady = ended // the container never started
+	}
 	// runc run deletes the container itself; this cleans up after a kill or a runtime crash.
+	delStart := time.Now()
 	sb.runtimeCmd(runtimeCmdTimeout, "delete", "--force", cid)
+	spans := []Span{
+		{Name: "exec:spawn", Start: start, End: pidReady},
+		{Name: "exec:run", Start: pidReady, End: ended},
+		{Name: "exec:delete", Start: delStart, End: time.Now()},
+	}
 	if reason == "cancel" {
 		return Exit{}, context.Cause(parent)
 	}
@@ -202,7 +249,8 @@ wait:
 			return Exit{}, infra(werr)
 		}
 	}
-	return Exit{Code: code, TimedOut: reason == "timeout", CPUExceeded: reason == "cpu", Wall: wall}, nil
+	return Exit{Code: code, TimedOut: reason == "timeout", CPUExceeded: reason == "cpu", Wall: wall,
+		Spans: spans, FirstByte: stdout.First()}, nil
 }
 
 // runtimeCmdTimeout bounds every runtime subcommand envfarm runs besides `run`: a wedged runtime must not wedge Exec.
@@ -302,4 +350,33 @@ func (t *tee) Write(p []byte) (int, error) {
 		t.a.Write(p)
 	}
 	return t.b.Write(p)
+}
+
+// stamp forwards writes to w (nil discards) and records when the first non-empty write arrived, for first-byte
+// timing. Safe for the single writer goroutine exec.Cmd uses.
+type stamp struct {
+	w     io.Writer
+	mu    sync.Mutex
+	first time.Time
+}
+
+func (s *stamp) Write(p []byte) (int, error) {
+	if len(p) > 0 {
+		s.mu.Lock()
+		if s.first.IsZero() {
+			s.first = time.Now()
+		}
+		s.mu.Unlock()
+	}
+	if s.w != nil {
+		return s.w.Write(p)
+	}
+	return len(p), nil
+}
+
+// First returns when the first byte was written, zero if nothing was.
+func (s *stamp) First() time.Time {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.first
 }

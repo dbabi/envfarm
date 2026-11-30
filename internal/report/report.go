@@ -63,6 +63,8 @@ type Summary struct {
 	CPUMs          Dist           `json:"cpu_ms"`
 	PeakMemMiB     Dist           `json:"peak_mem_mib"`
 	DiskKiB        Dist           `json:"disk_kib"`
+	FirstLineMs    Dist           `json:"first_line_ms"`    // policy spawn to its first trajectory byte
+	RuntimeStartMs Dist           `json:"runtime_start_ms"` // policy exec: runtime spawn to the container running
 	// CPUSecondsPerEpisode is mean CPU time: the cost that bounds density on a CPU-bound host.
 	CPUSecondsPerEpisode float64 `json:"cpu_s_per_episode"`
 }
@@ -70,7 +72,7 @@ type Summary struct {
 // Summarize builds a Summary.
 func Summarize(rs []*episode.Result, failed int, wallSeconds float64) Summary {
 	s := Summary{Episodes: len(rs), Failed: failed, WallSeconds: wallSeconds, Outcomes: map[string]int{}}
-	var total, fork, pol, grade, cls, cpu, mem, disk []float64
+	var total, fork, pol, grade, cls, cpu, mem, disk, firstLine, rtStart []float64
 	var score float64
 	for _, r := range rs {
 		s.Runtime, s.Mode = r.Runtime, string(r.Mode)
@@ -87,6 +89,12 @@ func Summarize(rs []*episode.Result, failed int, wallSeconds float64) Summary {
 		cpu = append(cpu, float64(r.Usage.CPUMillis))
 		mem = append(mem, float64(r.Usage.PeakMemBytes)/(1<<20))
 		disk = append(disk, float64(r.Usage.DiskBytes)/1024)
+		if r.FirstLineMs > 0 {
+			firstLine = append(firstLine, r.FirstLineMs)
+		}
+		if r.RuntimeStartMs > 0 {
+			rtStart = append(rtStart, r.RuntimeStartMs)
+		}
 	}
 	if len(rs) > 0 {
 		s.MeanScore = score / float64(len(rs))
@@ -96,6 +104,7 @@ func Summarize(rs []*episode.Result, failed int, wallSeconds float64) Summary {
 	}
 	s.TotalMs, s.ForkMs, s.PolicyMs, s.GradeMs, s.CloseMs = NewDist(total), NewDist(fork), NewDist(pol), NewDist(grade), NewDist(cls)
 	s.CPUMs, s.PeakMemMiB, s.DiskKiB = NewDist(cpu), NewDist(mem), NewDist(disk)
+	s.FirstLineMs, s.RuntimeStartMs = NewDist(firstLine), NewDist(rtStart)
 	s.CPUSecondsPerEpisode = s.CPUMs.Mean / 1000
 	return s
 }
