@@ -183,3 +183,10 @@ directory and a few more, fixed above. Everything under results/ was then regene
 runc 200-at-once OOM and the KVM runs, which are marked as from an earlier commit. The repository starts from one
 squashed commit.
 
+
+## 18. CI ran only on manual dispatch for the repo's first minutes
+When the repo was new, `push` and `pull_request` events started no CI run, only `workflow_dispatch` did. There was
+no workflow or setting to fix: `ci.yml` registered at 2026-11-30T14:48:31Z, and the only push and the mascot PR
+happened in those same minutes, before GitHub Actions began creating runs for this repo. Every event since has
+triggered CI on its own. `push` runs fire only for `main` (`on.push.branches: [main]`), so pushing a feature branch
+makes no push run by design; the `pull_request` trigger gates PRs. Evidence: results/ci/triggers.txt.
