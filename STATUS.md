@@ -19,25 +19,21 @@ Early alpha, v0. Updated 2026-11-30.
   each forge a perfect score against the grader as it was before the review, and score the honest 5 of 9 now
   (`results/grader-forge.txt`). Code the policy writes into stats.py itself still runs in the grader (#4).
 - **Tests:** unit tests for the scheduler, tape (record/replay), episode runner, cgroup, snapshot, report and fake
-  model; `go vet`, `go test -race`, gofmt, staticcheck (darwin and linux), shellcheck and govulncheck are clean. The
+  model; `go vet`, `go test -race`, gofmt, staticcheck (darwin/arm64 and linux/arm64), shellcheck and govulncheck
+  are clean (`results/lint.txt`; CI runs staticcheck for linux/amd64 only). The
   real-runtime tests pass as root in the VM on runc, crun and runsc (`results/vm-test.txt`).
 
 ## Next
 
-Each item is a GitHub issue.
+The plan is [docs/ROADMAP.md](docs/ROADMAP.md): five milestones and 32 issues. The first milestone,
+[M1 Gates and true claims](https://github.com/dbabi/envfarm/milestone/1), comes first:
 
-1. [#2](https://github.com/dbabi/envfarm/issues/2): count each runtime's own process memory in admission. Measured:
-   about 26 MiB per runc process and 2.4 MiB per crun process (`results/shim/`). Or start the runtime inside the
-   sandbox cgroup, so 200 runc sandboxes don't run the VM out of memory.
-2. [#1](https://github.com/dbabi/envfarm/issues/1): a Firecracker backend behind the same `runtime.Runtime`
-   interface, and restore-to-first-exec measured against the overlay fork.
-3. [#3](https://github.com/dbabi/envfarm/issues/3): a seccomp allowlist and user namespaces with idmapped mounts.
-4. [#4](https://github.com/dbabi/envfarm/issues/4): a grader whose score the policy's code can't forge.
-5. [#10](https://github.com/dbabi/envfarm/issues/10): CPU budgets that the host's vCPU steal can't inflate. Under a
-   host load average near 60, one gVisor episode was charged 25.5 of its 30 CPU-seconds.
-6. [#5](https://github.com/dbabi/envfarm/issues/5), [#6](https://github.com/dbabi/envfarm/issues/6),
-   [#9](https://github.com/dbabi/envfarm/issues/9): a sweep of leftovers after a killed run, several hosts, and a
-   framed snapshot digest.
+1. [#12](https://github.com/dbabi/envfarm/issues/12): make CI start on push and pull_request (only manual runs start it today), and fix the doc claims that
+   go past their evidence.
+2. [#13](https://github.com/dbabi/envfarm/issues/13): mount the checkout read-only in the VM before any attack code runs there.
+3. [#15](https://github.com/dbabi/envfarm/issues/15), [#4](https://github.com/dbabi/envfarm/issues/4), [#16](https://github.com/dbabi/envfarm/issues/16): probe every socket family, score in a sandbox that never sees the policy's
+   files, and shrink what a sandbox can reach on the host.
+4. [#14](https://github.com/dbabi/envfarm/issues/14), [#17](https://github.com/dbabi/envfarm/issues/17): run every runtime suite on gVisor in CI, and fuzz the parsers a sandbox can reach.
 
 ## Blocked
 

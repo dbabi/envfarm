@@ -1,0 +1,1320 @@
+$ gh run view 46443281622 -R dbabi/envfarm --log
+runtimes	UNKNOWN STEP	﻿2026-11-30T14:49:45.3657810Z Current runner version: '2.338.2'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3690865Z ##[group]Runner Image Provisioner
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3691899Z Hosted Compute Agent
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3692724Z Version: 20261111.635
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3693389Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3694154Z Build Date: 2026-11-11T01:49:01Z
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3695529Z Worker ID: {bdcf455f-e7cf-48f0-b8cd-96499aeeeb46}
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3696296Z Region: westcentralus
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3696978Z Cloud: Azure
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3697619Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3699867Z ##[group]Operating System
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3700805Z Ubuntu
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3701359Z 26.04.1
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3701960Z LTS
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3702534Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3703163Z ##[group]Runner Image
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3703871Z Image: ubuntu-26.04-arm
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3704905Z Version: 20261122.195.1
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3706488Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26-arm64/20261122.195/images/ubuntu/Ubuntu2604-Arm64-Readme.md
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3708309Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26-arm64%2F20261122.195
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3709419Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3710651Z ##[group]GITHUB_TOKEN Permissions
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3713995Z Contents: read
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3715572Z Metadata: read
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3716252Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3719320Z Secret source: Actions
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3720561Z Cache mode: write
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.3721646Z Prepare workflow directory
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.4146473Z Prepare all required actions
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.4201560Z Getting action download info
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.7143886Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+runtimes	UNKNOWN STEP	2026-11-30T14:49:45.8317869Z Download action repository 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.5226033Z Complete job name: runtimes
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6266608Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6268201Z with:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6268876Z   persist-credentials: false
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6269722Z   repository: dbabi/envfarm
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6273720Z   token: ***
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6274666Z   ssh-strict: true
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6275257Z   ssh-user: git
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6275823Z   clean: true
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6276516Z   sparse-checkout-cone-mode: true
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6277182Z   fetch-depth: 1
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6277785Z   fetch-tags: false
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6278456Z   show-progress: true
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6279020Z   lfs: false
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6279715Z   submodules: false
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6280325Z   set-safe-directory: true
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6281004Z   allow-unsafe-pr-checkout: false
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.6282350Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7230674Z Syncing repository: dbabi/envfarm
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7233118Z ##[group]Getting Git version info
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7234577Z Working directory is '/home/runner/work/envfarm/envfarm'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7236249Z [command]/usr/bin/git version
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7236932Z git version 2.56.1
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7239287Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7245887Z Temporarily overriding HOME='/home/runner/work/_temp/0c94c581-2be6-406a-bc6d-d3843d64cc3f' before making global git config changes
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7247341Z Adding repository directory to the temporary git global config as a safe directory
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7248743Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/envfarm/envfarm
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7273755Z Deleting the contents of '/home/runner/work/envfarm/envfarm'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7277358Z ##[group]Determining repository object format
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7283898Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7296413Z ##[group]Initializing the repository
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7297564Z [command]/usr/bin/git init /home/runner/work/envfarm/envfarm
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7395731Z hint: Using 'master' as the name for the initial branch. This default branch name
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7397483Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7399291Z hint: to use in all of your new repositories, which will suppress this warning,
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7400424Z hint: call:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7401292Z hint:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7402221Z hint: 	git config --global init.defaultBranch <name>
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7403225Z hint:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7406044Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7407413Z hint: 'development'. The just-created branch can be renamed via this command:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7408750Z hint:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7409621Z hint: 	git branch -m <name>
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7410610Z hint:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7411650Z hint: Disable this message with "git config set advice.defaultBranchName false"
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7413846Z Initialized empty Git repository in /home/runner/work/envfarm/envfarm/.git/
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7417088Z [command]/usr/bin/git remote add origin https://github.com/dbabi/envfarm
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7482294Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7483418Z ##[group]Disabling automatic garbage collection
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7484854Z [command]/usr/bin/git config --local gc.auto 0
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7527658Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7529117Z ##[group]Setting up auth
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7530075Z Removing SSH command configuration
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7533299Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.7575146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8002912Z Removing HTTP extra header
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8007844Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8038364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8293409Z Removing includeIf entries pointing to credentials config files
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8297439Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8330399Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8593368Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8632850Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/envfarm/envfarm/.git.path /home/runner/work/_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8666705Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8699984Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8736074Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8769463Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8770555Z ##[group]Fetching the repository
+runtimes	UNKNOWN STEP	2026-11-30T14:49:46.8775479Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +220623bcd97130fdc959cbab709bedc5d30ef297:refs/remotes/origin/main
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4283197Z From https://github.com/dbabi/envfarm
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4285778Z  * [new ref]         220623bcd97130fdc959cbab709bedc5d30ef297 -> origin/main
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4292286Z [command]/usr/bin/git branch --list --remote origin/main
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4319724Z   origin/main
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4328674Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4356631Z 220623bcd97130fdc959cbab709bedc5d30ef297
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4361380Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4363072Z ##[group]Determining the checkout info
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4364951Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4367180Z [command]/usr/bin/git sparse-checkout disable
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4418444Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4455518Z ##[group]Checking out the ref
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4456879Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4692311Z Switched to a new branch 'main'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4693488Z branch 'main' set up to track 'origin/main'.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4699746Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4745126Z [command]/usr/bin/git log -1 --format=%H
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4769953Z 220623bcd97130fdc959cbab709bedc5d30ef297
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4779725Z ##[group]Removing auth
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4780598Z Removing SSH command configuration
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4783830Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.4813717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5076254Z Removing HTTP extra header
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5078424Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5107728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5377770Z Removing includeIf entries pointing to credentials config files
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5379607Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5403676Z includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5405185Z includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5406545Z includeif.gitdir:/github/workspace/.git.path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5407688Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5412592Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5438587Z /home/runner/work/_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5449451Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f569974f\-d1dd\-42f8\-9fc8\-dbe3d0e89fac\.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5487615Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5510182Z /home/runner/work/_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5521321Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f569974f\-d1dd\-42f8\-9fc8\-dbe3d0e89fac\.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5557096Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5580034Z /github/runner_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5592777Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f569974f\-d1dd\-42f8\-9fc8\-dbe3d0e89fac\.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5630674Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5653688Z /github/runner_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5668588Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f569974f\-d1dd\-42f8\-9fc8\-dbe3d0e89fac\.config
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5698707Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5957765Z Removing credentials config '/home/runner/work/_temp/git-credentials-f569974f-d1dd-42f8-9fc8-dbe3d0e89fac.config'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.5968520Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.6291978Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.6293128Z with:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.6293892Z   go-version-file: go.mod
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.6295166Z   cache-dependency-path: go.mod
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.6295968Z   check-latest: false
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.6300417Z   token: ***
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.6301104Z   cache: true
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.6301821Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.7254310Z ##[group]Installed version
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.7255630Z Setup go version spec 1.26.11
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.7261358Z Found in cache @ /opt/hostedtoolcache/go/1.26.11/arm64
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.7262468Z Added go to the path
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.7263746Z Successfully set up Go version 1.26.11
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.7265935Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.9673500Z [command]/opt/hostedtoolcache/go/1.26.11/arm64/bin/go env GOMODCACHE
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.9703930Z [command]/opt/hostedtoolcache/go/1.26.11/arm64/bin/go env GOCACHE
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.9727466Z /home/runner/go/pkg/mod
+runtimes	UNKNOWN STEP	2026-11-30T14:49:47.9741747Z /home/runner/.cache/go-build
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.1984309Z Cache is not found
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2010047Z go version go1.26.11 linux/arm64
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2011037Z 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2012196Z ##[group]go env
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2064788Z AR='ar'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2066044Z CC='gcc'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2067108Z CGO_CFLAGS='-O2 -g'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2068214Z CGO_CPPFLAGS=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2069244Z CGO_CXXFLAGS='-O2 -g'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2070297Z CGO_ENABLED='1'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2071470Z CGO_FFLAGS='-O2 -g'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2072521Z CGO_LDFLAGS='-O2 -g'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2073587Z CXX='g++'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2074718Z GCCGO='gccgo'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2075696Z GO111MODULE=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2076738Z GOARCH='arm64'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2077942Z GOARM64='v8.0'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2079094Z GOAUTH='netrc'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2080213Z GOBIN=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2081226Z GOCACHE='/home/runner/.cache/go-build'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2082629Z GOCACHEPROG=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2083615Z GODEBUG=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2085075Z GOENV='/home/runner/.config/go/env'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2086452Z GOEXE=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2087424Z GOEXPERIMENT=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2088422Z GOFIPS140='off'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2089411Z GOFLAGS=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2091818Z GOGCCFLAGS='-fPIC -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3426446609=/tmp/go-build -gno-record-gcc-switches'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2094673Z GOHOSTARCH='arm64'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2095623Z GOHOSTOS='linux'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2096589Z GOINSECURE=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2097649Z GOMOD='/home/runner/work/envfarm/envfarm/go.mod'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2098924Z GOMODCACHE='/home/runner/go/pkg/mod'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2100079Z GONOPROXY=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2100940Z GONOSUMDB=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2101766Z GOOS='linux'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2102751Z GOPATH='/home/runner/go'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2103799Z GOPRIVATE=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2105100Z GOPROXY='https://proxy.golang.org,direct'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2106441Z GOROOT='/opt/hostedtoolcache/go/1.26.11/arm64'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2107653Z GOSUMDB='sum.golang.org'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2108789Z GOTELEMETRY='local'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2109860Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2112005Z GOTMPDIR=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2112906Z GOTOOLCHAIN='local'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2114285Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.11/arm64/pkg/tool/linux_arm64'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2116220Z GOVCS=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2117077Z GOVERSION='go1.26.11'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2118056Z GOWORK=''
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2118970Z PKG_CONFIG='pkg-config'
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2119542Z 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2120784Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2256749Z ##[group]Run sudo apt-get update && sudo apt-get install -y runc crun
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2258703Z ^[[36;1msudo apt-get update && sudo apt-get install -y runc crun^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2303573Z shell: /usr/bin/bash -e {0}
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2304951Z env:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2305778Z   GOTOOLCHAIN: local
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.2306697Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3075776Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3483850Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3583857Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3665969Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3675036Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3812275Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main arm64 Packages [967 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3948738Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [205 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3974604Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe arm64 Packages [389 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.3993092Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [127 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4037526Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted arm64 Packages [855 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4050644Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [132 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4074148Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-security/main arm64 Packages [809 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4119385Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [165 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4150116Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe arm64 Packages [216 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4176983Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [74.4 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4346335Z Get:18 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4444082Z Get:19 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [178 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4499460Z Get:20 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [192 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4588641Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted arm64 Packages [830 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:48.4627019Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [128 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:51.0865997Z Fetched 5683 kB in 0s (13.0 MB/s)
+runtimes	UNKNOWN STEP	2026-11-30T14:49:51.8038923Z Reading package lists...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:51.8356124Z Reading package lists...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.0735080Z Building dependency tree...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.0740417Z Reading state information...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.1147467Z crun is already the newest version (1.21-1ubuntu3).
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.1148494Z crun set to manually installed.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.1962988Z Solving dependencies...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4410373Z The following packages will be REMOVED:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4421256Z   containerd.io docker-ce
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4430525Z The following NEW packages will be installed:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4431151Z   runc
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4651107Z 0 upgraded, 1 newly installed, 2 to remove and 41 not upgraded.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4651811Z Need to get 8898 kB of archives.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4859850Z After this operation, 146 MB disk space will be freed.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4861817Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.4862638Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/main arm64 runc arm64 1.4.0-0ubuntu1 [8898 kB]
+runtimes	UNKNOWN STEP	2026-11-30T14:49:52.9999271Z Fetched 8898 kB in 0s (44.7 MB/s)
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0386500Z (Reading database ... 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0387231Z (Reading database ... 5%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0388351Z (Reading database ... 10%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0388855Z (Reading database ... 15%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0389177Z (Reading database ... 20%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0389464Z (Reading database ... 25%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0390728Z (Reading database ... 30%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0391047Z (Reading database ... 35%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0391496Z (Reading database ... 40%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0391797Z (Reading database ... 45%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.0392062Z (Reading database ... 50%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.1363820Z (Reading database ... 55%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.2973044Z (Reading database ... 60%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.4839664Z (Reading database ... 65%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.6433659Z (Reading database ... 70%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.6866061Z (Reading database ... 75%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.7388297Z (Reading database ... 80%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:53.8983382Z (Reading database ... 85%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:54.0935079Z (Reading database ... 90%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:54.2489989Z (Reading database ... 95%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:54.2490745Z (Reading database ... 100%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:54.2491187Z (Reading database ... 176319 files and directories currently installed.)
+runtimes	UNKNOWN STEP	2026-11-30T14:49:54.2528869Z Removing docker-ce (5:29.4.2-2~ubuntu.26.04~resolute) ...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:54.5703619Z Removing containerd.io (2.4.2-4~ubuntu.26.04~resolute) ...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0002490Z Selecting previously unselected package runc.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0035222Z (Reading database ... 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0035953Z (Reading database ... 5%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0036278Z (Reading database ... 10%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0036594Z (Reading database ... 15%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0041343Z (Reading database ... 20%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0042367Z (Reading database ... 25%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0042793Z (Reading database ... 30%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0043082Z (Reading database ... 35%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0043365Z (Reading database ... 40%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0043724Z (Reading database ... 45%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0043993Z (Reading database ... 50%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0149405Z (Reading database ... 55%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0175591Z (Reading database ... 60%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0189416Z (Reading database ... 65%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0222455Z (Reading database ... 70%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0241321Z (Reading database ... 75%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0259627Z (Reading database ... 80%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0367937Z (Reading database ... 85%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0407321Z (Reading database ... 90%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0481752Z (Reading database ... 95%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0482077Z (Reading database ... 100%
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0482609Z (Reading database ... 176299 files and directories currently installed.)
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0524296Z Preparing to unpack .../runc_1.4.0-0ubuntu1_arm64.deb ...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.0538733Z Unpacking runc (1.4.0-0ubuntu1) ...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.2501351Z Setting up runc (1.4.0-0ubuntu1) ...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.2538795Z Processing triggers for man-db (2.13.1-1build1) ...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:55.2568039Z Not building database; man-db/auto-update is not 'true'.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3682849Z 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3683820Z Running kernel seems to be up-to-date.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3684774Z 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3684936Z Restarting services...
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3757481Z 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3757871Z Service restarts being deferred:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3760618Z  systemctl restart hosted-compute-agent.service
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3761105Z 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3761366Z No containers need to be restarted.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3761660Z 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3762144Z No user sessions are running outdated binaries.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3762375Z 
+runtimes	UNKNOWN STEP	2026-11-30T14:49:57.3762770Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+runtimes	UNKNOWN STEP	2026-11-30T14:49:58.5878034Z ##[group]Run sudo hack/build-snapshot.sh
+runtimes	UNKNOWN STEP	2026-11-30T14:49:58.5878525Z ^[[36;1msudo hack/build-snapshot.sh^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:49:58.5913960Z shell: /usr/bin/bash -e {0}
+runtimes	UNKNOWN STEP	2026-11-30T14:49:58.5914300Z env:
+runtimes	UNKNOWN STEP	2026-11-30T14:49:58.5915516Z   GOTOOLCHAIN: local
+runtimes	UNKNOWN STEP	2026-11-30T14:49:58.5915816Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:50:00.2573125Z /var/lib/envfarm/cache/alpine-minirootfs-3.23.8-aarch64.tar.gz.tmp: OK
+runtimes	UNKNOWN STEP	2026-11-30T14:50:00.2641470Z /var/lib/envfarm/cache/alpine-minirootfs-3.23.8-aarch64.tar.gz: OK
+runtimes	UNKNOWN STEP	2026-11-30T14:50:59.9273167Z snapshot /var/lib/envfarm/snapshots/fixtest/rootfs
+runtimes	UNKNOWN STEP	2026-11-30T14:50:59.9355411Z 55M	/var/lib/envfarm/snapshots/fixtest/rootfs
+runtimes	UNKNOWN STEP	2026-11-30T14:50:59.9418584Z ##[group]Run go test -c -o bin/runtime.test ./internal/runtime
+runtimes	UNKNOWN STEP	2026-11-30T14:50:59.9419304Z ^[[36;1mgo test -c -o bin/runtime.test ./internal/runtime^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:50:59.9447840Z shell: /usr/bin/bash -e {0}
+runtimes	UNKNOWN STEP	2026-11-30T14:50:59.9448334Z env:
+runtimes	UNKNOWN STEP	2026-11-30T14:50:59.9448578Z   GOTOOLCHAIN: local
+runtimes	UNKNOWN STEP	2026-11-30T14:50:59.9448894Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5754028Z ##[group]Run cd internal/runtime
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5754861Z ^[[36;1mcd internal/runtime^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5755389Z ^[[36;1msudo ENVFARM_SNAPSHOT=/var/lib/envfarm/snapshots/fixtest/rootfs ENVFARM_RUNTIMES="runc crun" \^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5756183Z ^[[36;1m  ../../bin/runtime.test -test.count=1 -test.v > ../../runtime-root.log 2>&1 || { cat ../../runtime-root.log; exit 1; }^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5756829Z ^[[36;1mcat ../../runtime-root.log^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5757297Z ^[[36;1mif grep -- '--- SKIP' ../../runtime-root.log; then echo 'runtime tests skipped' >&2; exit 1; fi^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5789681Z shell: /usr/bin/bash -e {0}
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5790136Z env:
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5790386Z   GOTOOLCHAIN: local
+runtimes	UNKNOWN STEP	2026-11-30T14:51:09.5790639Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0145197Z === RUN   TestOCIForkExecClose
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0146060Z === RUN   TestOCIForkExecClose/runc
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0146604Z === RUN   TestOCIForkExecClose/crun
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0154096Z --- PASS: TestOCIForkExecClose (0.94s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0154875Z     --- PASS: TestOCIForkExecClose/runc (0.49s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0155396Z     --- PASS: TestOCIForkExecClose/crun (0.39s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0155770Z === RUN   TestOCIMissingBinaryIsInfra
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0156193Z --- PASS: TestOCIMissingBinaryIsInfra (0.35s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0156587Z === RUN   TestOCIBadRootfsIsInfra
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0156909Z --- PASS: TestOCIBadRootfsIsInfra (0.10s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0157230Z === RUN   TestSpecIsLockedDown
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0157598Z --- PASS: TestSpecIsLockedDown (0.00s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0157969Z === RUN   TestSeccompDeniesEscapePrimitives
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0158375Z --- PASS: TestSeccompDeniesEscapePrimitives (0.00s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0158760Z === RUN   TestEnvOverrides
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0159025Z --- PASS: TestEnvOverrides (0.00s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0159358Z === RUN   TestNew
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0159623Z --- PASS: TestNew (0.00s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0159932Z === RUN   TestCapped
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0160212Z --- PASS: TestCapped (0.00s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0160495Z === RUN   TestTailKeepsTheEnd
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0160825Z --- PASS: TestTailKeepsTheEnd (0.00s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0161171Z === RUN   TestInfraErrorsAreMarked
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0161478Z --- PASS: TestInfraErrorsAreMarked (0.00s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0161888Z === RUN   TestFakeForkIsolatesCopies
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0162410Z --- PASS: TestFakeForkIsolatesCopies (0.03s)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0162735Z PASS
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0211094Z ##[group]Run go build -o bin/envfarm ./cmd/envfarm
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0211622Z ^[[36;1mgo build -o bin/envfarm ./cmd/envfarm^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0212236Z ^[[36;1msudo bin/envfarm run -runtime runc -mode replay -n 40 -out ci-runc^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0212799Z ^[[36;1msudo bin/envfarm run -runtime crun -mode replay -n 40 -out ci-crun^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0213337Z ^[[36;1mtest "$(grep -c '"outcome":"ok"' ci-runc/episodes.jsonl)" = 40^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0214168Z ^[[36;1mbin/envfarm compare ci-runc/episodes.jsonl ci-crun/episodes.jsonl^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0215480Z ^[[36;1m# the snapshot built here has its own digest, so check the scored fields against the committed record^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0216261Z ^[[36;1mfields='[.seed,.outcome,.passed,.total,.steps,.trajectory_digest]'^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0216869Z ^[[36;1mhead -n 40 results/runs/record-runc/episodes.jsonl | jq -c "$fields" > ci-record.txt^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0217539Z ^[[36;1mjq -c "$fields" ci-runc/episodes.jsonl > ci-runc.txt^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0217921Z ^[[36;1mdiff ci-record.txt ci-runc.txt^[[0m
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0240449Z shell: /usr/bin/bash -e {0}
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0240893Z env:
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0241140Z   GOTOOLCHAIN: local
+runtimes	UNKNOWN STEP	2026-11-30T14:51:11.0241386Z ##[endgroup]
+runtimes	UNKNOWN STEP	2026-11-30T14:51:17.5887383Z snapshot /var/lib/envfarm/snapshots/fixtest/rootfs (digest 05a2dd6521a2, 58 ms)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:23.1509720Z 40/40 done
+runtimes	UNKNOWN STEP	2026-11-30T14:51:23.1511019Z | runtime | mode | episodes | slots | peak running | wall s | episodes/min | mean score | episode p50 / p95 ms | fork p50 ms | CPU ms/episode (mean) | peak mem MiB p50 / max | disk KiB p50 | outcomes |
+runtimes	UNKNOWN STEP	2026-11-30T14:51:23.1511926Z |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+runtimes	UNKNOWN STEP	2026-11-30T14:51:23.1512477Z | runc | replay | 40 | 0 | 16 | 5.6 | 431 | 0.853 | 1656 / 2540 | 4.6 | 388 | 16.6 / 17.7 | 0.34 | ok=40 |
+runtimes	UNKNOWN STEP	2026-11-30T14:51:23.2220500Z snapshot /var/lib/envfarm/snapshots/fixtest/rootfs (digest 05a2dd6521a2, 58 ms)
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.1294952Z 40/40 done
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.1295924Z | runtime | mode | episodes | slots | peak running | wall s | episodes/min | mean score | episode p50 / p95 ms | fork p50 ms | CPU ms/episode (mean) | peak mem MiB p50 / max | disk KiB p50 | outcomes |
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.1296737Z |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.1297327Z | crun | replay | 40 | 0 | 16 | 4.9 | 489 | 0.853 | 1388 / 2303 | 1.8 | 356 | 16.5 / 16.7 | 0.34 | ok=40 |
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.1398237Z {"common":40,"same":40,"different":null,"only_a":0,"only_b":0}
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.1634039Z Post job cleanup.
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.2615068Z [command]/opt/hostedtoolcache/go/1.26.11/arm64/bin/go env GOMODCACHE
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.2644751Z [command]/opt/hostedtoolcache/go/1.26.11/arm64/bin/go env GOCACHE
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.2688565Z /home/runner/go/pkg/mod
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.2700725Z /home/runner/.cache/go-build
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.2899461Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/envfarm/envfarm --files-from manifest.txt --use-compress-program zstdmt
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.7020568Z Failed to save: Unable to reserve cache with key setup-go-Linux-arm64-ubuntu26-arm64-go-1.26.11-729b1c3129a8570cba028e9639aad55e0c0cd6cd46a9258082c5f192768db725, another job may be creating this cache.
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.7213351Z Post job cleanup.
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.7976950Z [command]/usr/bin/git version
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8017187Z git version 2.56.1
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8051678Z Temporarily overriding HOME='/home/runner/work/_temp/0bf80387-d8df-47dd-b1e9-236f39f7fa44' before making global git config changes
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8052743Z Adding repository directory to the temporary git global config as a safe directory
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8056516Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/envfarm/envfarm
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8093555Z Removing SSH command configuration
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8101203Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8140002Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8476986Z Removing HTTP extra header
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8477962Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8567579Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8863032Z Removing includeIf entries pointing to credentials config files
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8869530Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.8906481Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+runtimes	UNKNOWN STEP	2026-11-30T14:51:28.9345984Z Cleaning up orphan processes
+lint	UNKNOWN STEP	﻿2026-11-30T14:49:42.2392009Z Current runner version: '2.338.2'
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2419811Z ##[group]Runner Image Provisioner
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2420690Z Hosted Compute Agent
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2421262Z Version: 20261111.635
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2421887Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2422559Z Build Date: 2026-11-11T01:49:01Z
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2423522Z Worker ID: {11c6ae4e-f1a4-4ce5-9b8f-dd2d53874ad4}
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2424227Z Region: us-east-1
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2424717Z Cloud: AWS
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2425252Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2426616Z ##[group]Operating System
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2427233Z Ubuntu
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2427734Z 26.04.1
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2428461Z LTS
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2429028Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2429564Z ##[group]Runner Image
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2430176Z Image: ubuntu-26.04
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2430762Z Version: 20261122.9.1
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2432063Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2433604Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2434664Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2435807Z ##[group]GITHUB_TOKEN Permissions
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2438456Z Contents: read
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2439093Z Metadata: read
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2439677Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2442144Z Secret source: Actions
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2443016Z Cache mode: write
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2443700Z Prepare workflow directory
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2783693Z Prepare all required actions
+lint	UNKNOWN STEP	2026-11-30T14:49:42.2824482Z Getting action download info
+lint	UNKNOWN STEP	2026-11-30T14:49:42.4258150Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+lint	UNKNOWN STEP	2026-11-30T14:49:43.6283909Z Download action repository 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8164480Z Complete job name: lint
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8831363Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8832247Z with:
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8832755Z   persist-credentials: false
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8833243Z   repository: dbabi/envfarm
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8836701Z   token: ***
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8837169Z   ssh-strict: true
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8837606Z   ssh-user: git
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8838407Z   clean: true
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8838902Z   sparse-checkout-cone-mode: true
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8839380Z   fetch-depth: 1
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8839820Z   fetch-tags: false
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8840261Z   show-progress: true
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8840705Z   lfs: false
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8841126Z   submodules: false
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8841559Z   set-safe-directory: true
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8842041Z   allow-unsafe-pr-checkout: false
+lint	UNKNOWN STEP	2026-11-30T14:49:43.8842741Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7910889Z Syncing repository: dbabi/envfarm
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7912625Z ##[group]Getting Git version info
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7913546Z Working directory is '/home/runner/work/envfarm/envfarm'
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7914211Z [command]/usr/bin/git version
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7914563Z git version 2.56.1
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7915701Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7920513Z Temporarily overriding HOME='/home/runner/work/_temp/cbf5fe0e-c3e3-4643-b112-85773691f783' before making global git config changes
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7921219Z Adding repository directory to the temporary git global config as a safe directory
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7922079Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/envfarm/envfarm
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7989537Z Deleting the contents of '/home/runner/work/envfarm/envfarm'
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7991316Z ##[group]Determining repository object format
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7992328Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7993010Z ##[group]Initializing the repository
+lint	UNKNOWN STEP	2026-11-30T14:49:47.7995515Z [command]/usr/bin/git init /home/runner/work/envfarm/envfarm
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8874376Z hint: Using 'master' as the name for the initial branch. This default branch name
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8875472Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8876136Z hint: to use in all of your new repositories, which will suppress this warning,
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8876718Z hint: call:
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8877026Z hint:
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8877389Z hint: 	git config --global init.defaultBranch <name>
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8877729Z hint:
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8878068Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8878869Z hint: 'development'. The just-created branch can be renamed via this command:
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8879485Z hint:
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8879789Z hint: 	git branch -m <name>
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8880066Z hint:
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8880445Z hint: Disable this message with "git config set advice.defaultBranchName false"
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8900008Z Initialized empty Git repository in /home/runner/work/envfarm/envfarm/.git/
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8909911Z [command]/usr/bin/git remote add origin https://github.com/dbabi/envfarm
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8975310Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8976045Z ##[group]Disabling automatic garbage collection
+lint	UNKNOWN STEP	2026-11-30T14:49:47.8978285Z [command]/usr/bin/git config --local gc.auto 0
+lint	UNKNOWN STEP	2026-11-30T14:49:47.9002056Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:47.9002733Z ##[group]Setting up auth
+lint	UNKNOWN STEP	2026-11-30T14:49:47.9003130Z Removing SSH command configuration
+lint	UNKNOWN STEP	2026-11-30T14:49:47.9006125Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint	UNKNOWN STEP	2026-11-30T14:49:47.9031907Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint	UNKNOWN STEP	2026-11-30T14:49:48.3550006Z Removing HTTP extra header
+lint	UNKNOWN STEP	2026-11-30T14:49:48.3555244Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint	UNKNOWN STEP	2026-11-30T14:49:48.3583324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint	UNKNOWN STEP	2026-11-30T14:49:48.3768767Z Removing includeIf entries pointing to credentials config files
+lint	UNKNOWN STEP	2026-11-30T14:49:48.3773537Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint	UNKNOWN STEP	2026-11-30T14:49:48.3804181Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint	UNKNOWN STEP	2026-11-30T14:49:48.3983817Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+lint	UNKNOWN STEP	2026-11-30T14:49:48.4011126Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/envfarm/envfarm/.git.path /home/runner/work/_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.4033303Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.4061332Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.4081187Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.4099968Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:48.4100367Z ##[group]Fetching the repository
+lint	UNKNOWN STEP	2026-11-30T14:49:48.4104181Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +220623bcd97130fdc959cbab709bedc5d30ef297:refs/remotes/origin/main
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7254494Z From https://github.com/dbabi/envfarm
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7254990Z  * [new ref]         220623bcd97130fdc959cbab709bedc5d30ef297 -> origin/main
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7263116Z [command]/usr/bin/git branch --list --remote origin/main
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7284731Z   origin/main
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7290828Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7309957Z 220623bcd97130fdc959cbab709bedc5d30ef297
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7311622Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7312112Z ##[group]Determining the checkout info
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7312677Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7315543Z [command]/usr/bin/git sparse-checkout disable
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7364762Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7387238Z ##[group]Checking out the ref
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7389970Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7622939Z Switched to a new branch 'main'
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7635690Z branch 'main' set up to track 'origin/main'.
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7640943Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7685185Z [command]/usr/bin/git log -1 --format=%H
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7704846Z 220623bcd97130fdc959cbab709bedc5d30ef297
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7711135Z ##[group]Removing auth
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7711527Z Removing SSH command configuration
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7713631Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7735648Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7926501Z Removing HTTP extra header
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7929472Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint	UNKNOWN STEP	2026-11-30T14:49:48.7950427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8129647Z Removing includeIf entries pointing to credentials config files
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8130948Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8148619Z includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8149075Z includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8149447Z includeif.gitdir:/github/workspace/.git.path
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8149908Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8154368Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8170924Z /home/runner/work/_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8177331Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a2a72d76\-7524\-416c\-9071\-f7e7c13d813a\.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8200945Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8217730Z /home/runner/work/_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8228577Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a2a72d76\-7524\-416c\-9071\-f7e7c13d813a\.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8251460Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8268719Z /github/runner_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8273320Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a2a72d76\-7524\-416c\-9071\-f7e7c13d813a\.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8295539Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8310040Z /github/runner_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8315530Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a2a72d76\-7524\-416c\-9071\-f7e7c13d813a\.config
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8336491Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8508723Z Removing credentials config '/home/runner/work/_temp/git-credentials-a2a72d76-7524-416c-9071-f7e7c13d813a.config'
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8517670Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8706021Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8706378Z with:
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8706583Z   go-version-file: go.mod
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8706875Z   cache-dependency-path: .github/workflows/ci.yml
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8707184Z   check-latest: false
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8709412Z   token: ***
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8709626Z   cache: true
+lint	UNKNOWN STEP	2026-11-30T14:49:48.8709819Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:48.9571249Z ##[group]Installed version
+lint	UNKNOWN STEP	2026-11-30T14:49:48.9571719Z Setup go version spec 1.26.11
+lint	UNKNOWN STEP	2026-11-30T14:49:49.0285548Z Found in cache @ /opt/hostedtoolcache/go/1.26.11/x64
+lint	UNKNOWN STEP	2026-11-30T14:49:49.0286309Z Added go to the path
+lint	UNKNOWN STEP	2026-11-30T14:49:49.0287013Z Successfully set up Go version 1.26.11
+lint	UNKNOWN STEP	2026-11-30T14:49:49.0287829Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.0268941Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOMODCACHE
+lint	UNKNOWN STEP	2026-11-30T14:49:51.0295784Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOCACHE
+lint	UNKNOWN STEP	2026-11-30T14:49:51.0315998Z /home/runner/go/pkg/mod
+lint	UNKNOWN STEP	2026-11-30T14:49:51.0329598Z /home/runner/.cache/go-build
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1491260Z Cache is not found
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1510048Z go version go1.26.11 linux/amd64
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1510346Z 
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1510685Z ##[group]go env
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1562150Z AR='ar'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1562669Z CC='gcc'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1562928Z CGO_CFLAGS='-O2 -g'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1563327Z CGO_CPPFLAGS=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1563601Z CGO_CXXFLAGS='-O2 -g'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1563914Z CGO_ENABLED='1'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1564161Z CGO_FFLAGS='-O2 -g'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1564458Z CGO_LDFLAGS='-O2 -g'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1564702Z CXX='g++'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1564907Z GCCGO='gccgo'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1565106Z GO111MODULE=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1565338Z GOAMD64='v1'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1565590Z GOARCH='amd64'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1565806Z GOAUTH='netrc'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1566007Z GOBIN=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1566228Z GOCACHE='/home/runner/.cache/go-build'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1566551Z GOCACHEPROG=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1566763Z GODEBUG=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1567000Z GOENV='/home/runner/.config/go/env'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1567268Z GOEXE=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1567472Z GOEXPERIMENT=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1567707Z GOFIPS140='off'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1567956Z GOFLAGS=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1568790Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3752937489=/tmp/go-build -gno-record-gcc-switches'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1569356Z GOHOSTARCH='amd64'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1569580Z GOHOSTOS='linux'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1569852Z GOINSECURE=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1570103Z GOMOD='/home/runner/work/envfarm/envfarm/go.mod'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1570396Z GOMODCACHE='/home/runner/go/pkg/mod'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1570671Z GONOPROXY=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1570877Z GONOSUMDB=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1571137Z GOOS='linux'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1571358Z GOPATH='/home/runner/go'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1571655Z GOPRIVATE=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1571947Z GOPROXY='https://proxy.golang.org,direct'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1572260Z GOROOT='/opt/hostedtoolcache/go/1.26.11/x64'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1572547Z GOSUMDB='sum.golang.org'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1572817Z GOTELEMETRY='local'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1573087Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1573392Z GOTMPDIR=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1573835Z GOTOOLCHAIN='local'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1574167Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.11/x64/pkg/tool/linux_amd64'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1574503Z GOVCS=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1574717Z GOVERSION='go1.26.11'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1574957Z GOWORK=''
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1575176Z PKG_CONFIG='pkg-config'
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1575352Z 
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1575672Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1670520Z ##[group]Run sudo apt-get update && sudo apt-get install -y shellcheck
+lint	UNKNOWN STEP	2026-11-30T14:49:51.1671039Z ^[[36;1msudo apt-get update && sudo apt-get install -y shellcheck^[[0m
+lint	UNKNOWN STEP	2026-11-30T14:49:51.4544622Z shell: /usr/bin/bash -e {0}
+lint	UNKNOWN STEP	2026-11-30T14:49:51.4544947Z env:
+lint	UNKNOWN STEP	2026-11-30T14:49:51.4545247Z   GOTOOLCHAIN: local
+lint	UNKNOWN STEP	2026-11-30T14:49:51.4545488Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.5274212Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.5500980Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+lint	UNKNOWN STEP	2026-11-30T14:49:51.5505882Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.6002770Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.6015720Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.6367178Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.6874639Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [192 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.6894362Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [928 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7089319Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [205 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7109671Z Get:20 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [178 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7143749Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [402 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7199495Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [127 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7253140Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [640 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7345838Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [132 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7377884Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [765 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7468424Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [165 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7515258Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [229 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7562300Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [74.4 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7606255Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [618 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:51.7684653Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [128 kB]
+lint	UNKNOWN STEP	2026-11-30T14:49:59.3700092Z Fetched 5199 kB in 0s (11.1 MB/s)
+lint	UNKNOWN STEP	2026-11-30T14:49:59.9920570Z Reading package lists...
+lint	UNKNOWN STEP	2026-11-30T14:50:00.0193833Z Reading package lists...
+lint	UNKNOWN STEP	2026-11-30T14:50:00.1695592Z Building dependency tree...
+lint	UNKNOWN STEP	2026-11-30T14:50:00.1700629Z Reading state information...
+lint	UNKNOWN STEP	2026-11-30T14:50:00.2003775Z shellcheck is already the newest version (0.11.0-2).
+lint	UNKNOWN STEP	2026-11-30T14:50:00.2450085Z Solving dependencies...
+lint	UNKNOWN STEP	2026-11-30T14:50:00.3962215Z 0 upgraded, 0 newly installed, 0 to remove and 34 not upgraded.
+lint	UNKNOWN STEP	2026-11-30T14:50:00.4007667Z ##[group]Run test -z "$(gofmt -l . | tee /dev/stderr)"
+lint	UNKNOWN STEP	2026-11-30T14:50:00.4008069Z ^[[36;1mtest -z "$(gofmt -l . | tee /dev/stderr)"^[[0m
+lint	UNKNOWN STEP	2026-11-30T14:50:00.4038889Z shell: /usr/bin/bash -e {0}
+lint	UNKNOWN STEP	2026-11-30T14:50:00.4039167Z env:
+lint	UNKNOWN STEP	2026-11-30T14:50:00.4039386Z   GOTOOLCHAIN: local
+lint	UNKNOWN STEP	2026-11-30T14:50:00.4039771Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:50:00.5933737Z ##[group]Run go vet ./...
+lint	UNKNOWN STEP	2026-11-30T14:50:00.5934019Z ^[[36;1mgo vet ./...^[[0m
+lint	UNKNOWN STEP	2026-11-30T14:50:00.5965502Z shell: /usr/bin/bash -e {0}
+lint	UNKNOWN STEP	2026-11-30T14:50:00.5965797Z env:
+lint	UNKNOWN STEP	2026-11-30T14:50:00.5966077Z   GOTOOLCHAIN: local
+lint	UNKNOWN STEP	2026-11-30T14:50:00.5966307Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:50:14.7486456Z ##[group]Run GOOS=darwin GOARCH=arm64 go vet ./...
+lint	UNKNOWN STEP	2026-11-30T14:50:14.7486824Z ^[[36;1mGOOS=darwin GOARCH=arm64 go vet ./...^[[0m
+lint	UNKNOWN STEP	2026-11-30T14:50:14.7518550Z shell: /usr/bin/bash -e {0}
+lint	UNKNOWN STEP	2026-11-30T14:50:14.7518944Z env:
+lint	UNKNOWN STEP	2026-11-30T14:50:14.7519174Z   GOTOOLCHAIN: local
+lint	UNKNOWN STEP	2026-11-30T14:50:14.7519445Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:50:24.4096854Z ##[group]Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+lint	UNKNOWN STEP	2026-11-30T14:50:24.4097315Z ^[[36;1mgo run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...^[[0m
+lint	UNKNOWN STEP	2026-11-30T14:50:24.4126984Z shell: /usr/bin/bash -e {0}
+lint	UNKNOWN STEP	2026-11-30T14:50:24.4127273Z env:
+lint	UNKNOWN STEP	2026-11-30T14:50:24.4127501Z   GOTOOLCHAIN: local
+lint	UNKNOWN STEP	2026-11-30T14:50:24.4127762Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:50:24.4614807Z go: downloading honnef.co/go/tools v0.8.2
+lint	UNKNOWN STEP	2026-11-30T14:50:24.6528442Z go: downloading golang.org/x/tools v0.51.0
+lint	UNKNOWN STEP	2026-11-30T14:50:24.8757041Z go: downloading golang.org/x/exp/typeparams v0.0.0-20231108232855-2478ac86f678
+lint	UNKNOWN STEP	2026-11-30T14:50:24.8976818Z go: downloading github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c
+lint	UNKNOWN STEP	2026-11-30T14:50:24.9030090Z go: downloading golang.org/x/exp v0.0.0-20231110203233-9a3e6036ecaa
+lint	UNKNOWN STEP	2026-11-30T14:50:24.9809307Z go: downloading golang.org/x/sync v0.23.0
+lint	UNKNOWN STEP	2026-11-30T14:50:25.0109973Z go: downloading golang.org/x/mod v0.41.0
+lint	UNKNOWN STEP	2026-11-30T14:50:36.3802861Z ##[group]Run shellcheck hack/*.sh
+lint	UNKNOWN STEP	2026-11-30T14:50:36.3803221Z ^[[36;1mshellcheck hack/*.sh^[[0m
+lint	UNKNOWN STEP	2026-11-30T14:50:36.3834752Z shell: /usr/bin/bash -e {0}
+lint	UNKNOWN STEP	2026-11-30T14:50:36.3835059Z env:
+lint	UNKNOWN STEP	2026-11-30T14:50:36.3835337Z   GOTOOLCHAIN: local
+lint	UNKNOWN STEP	2026-11-30T14:50:36.3835604Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:50:36.8999914Z ##[group]Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+lint	UNKNOWN STEP	2026-11-30T14:50:36.9000398Z ^[[36;1mgo run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...^[[0m
+lint	UNKNOWN STEP	2026-11-30T14:50:36.9030418Z shell: /usr/bin/bash -e {0}
+lint	UNKNOWN STEP	2026-11-30T14:50:36.9030745Z env:
+lint	UNKNOWN STEP	2026-11-30T14:50:36.9030978Z   GOTOOLCHAIN: local
+lint	UNKNOWN STEP	2026-11-30T14:50:36.9031209Z ##[endgroup]
+lint	UNKNOWN STEP	2026-11-30T14:50:36.9364372Z go: downloading golang.org/x/vuln v1.10.0
+lint	UNKNOWN STEP	2026-11-30T14:50:37.0376021Z go: downloading golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb
+lint	UNKNOWN STEP	2026-11-30T14:50:37.0408082Z go: downloading golang.org/x/mod v0.43.0
+lint	UNKNOWN STEP	2026-11-30T14:50:37.0409058Z go: downloading golang.org/x/tools v0.53.0
+lint	UNKNOWN STEP	2026-11-30T14:50:37.1421376Z go: downloading golang.org/x/sync v0.25.0
+lint	UNKNOWN STEP	2026-11-30T14:50:40.9512206Z No vulnerabilities found.
+lint	UNKNOWN STEP	2026-11-30T14:50:40.9929153Z Post job cleanup.
+lint	UNKNOWN STEP	2026-11-30T14:50:41.0829992Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOMODCACHE
+lint	UNKNOWN STEP	2026-11-30T14:50:41.0900271Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOCACHE
+lint	UNKNOWN STEP	2026-11-30T14:50:41.0929937Z /home/runner/go/pkg/mod
+lint	UNKNOWN STEP	2026-11-30T14:50:41.0941919Z /home/runner/.cache/go-build
+lint	UNKNOWN STEP	2026-11-30T14:50:41.1852837Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/envfarm/envfarm --files-from manifest.txt --use-compress-program zstdmt
+lint	UNKNOWN STEP	2026-11-30T14:50:43.1861059Z Sent 89194496 of 109755360 (81.3%), 85.1 MBs/sec
+lint	UNKNOWN STEP	2026-11-30T14:50:43.6595017Z Sent 109755360 of 109755360 (100.0%), 70.9 MBs/sec
+lint	UNKNOWN STEP	2026-11-30T14:50:43.7480677Z Cache saved with the key: setup-go-Linux-x64-ubuntu26-go-1.26.11-8eeb502fa2c5604d28b233808a99c4c277ee59919240e6b73e4025b91c5bec0e
+lint	UNKNOWN STEP	2026-11-30T14:50:43.7599536Z Post job cleanup.
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8252624Z [command]/usr/bin/git version
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8286867Z git version 2.56.1
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8312551Z Temporarily overriding HOME='/home/runner/work/_temp/083def65-82f8-47a8-b7cb-e3c3e35f62b4' before making global git config changes
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8313639Z Adding repository directory to the temporary git global config as a safe directory
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8316939Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/envfarm/envfarm
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8340261Z Removing SSH command configuration
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8344747Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8368651Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8553701Z Removing HTTP extra header
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8557659Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8591723Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8770680Z Removing includeIf entries pointing to credentials config files
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8775766Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+lint	UNKNOWN STEP	2026-11-30T14:50:43.8809303Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+lint	UNKNOWN STEP	2026-11-30T14:50:43.9130677Z Cleaning up orphan processes
+unit (ubuntu-26.04)	UNKNOWN STEP	﻿2026-11-30T14:49:42.7113608Z Current runner version: '2.338.2'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7137696Z ##[group]Runner Image Provisioner
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7138585Z Hosted Compute Agent
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7139136Z Version: 20261111.635
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7139788Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7140490Z Build Date: 2026-11-11T01:49:01Z
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7141172Z Worker ID: {a71c5058-0c2c-4531-8ed9-3fc47be75905}
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7141890Z Region: westus3
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7142415Z Cloud: Azure
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7142943Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7144541Z ##[group]Operating System
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7145254Z Ubuntu
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7145799Z 26.04.1
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7146370Z LTS
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7146881Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7147416Z ##[group]Runner Image
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7147961Z Image: ubuntu-26.04
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7148558Z Version: 20261122.9.1
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7149753Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7151250Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7152223Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7153566Z ##[group]GITHUB_TOKEN Permissions
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7155580Z Contents: read
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7156177Z Metadata: read
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7156715Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7158773Z Secret source: Actions
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7159631Z Cache mode: write
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7160757Z Prepare workflow directory
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7492689Z Prepare all required actions
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:42.7545908Z Getting action download info
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.0499812Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.1532250Z Download action repository 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9022580Z Complete job name: unit (ubuntu-26.04)
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9874309Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9875566Z with:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9876252Z   persist-credentials: false
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9876922Z   repository: dbabi/envfarm
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9881611Z   token: ***
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9882181Z   ssh-strict: true
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9882770Z   ssh-user: git
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9883644Z   clean: true
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9884247Z   sparse-checkout-cone-mode: true
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9884918Z   fetch-depth: 1
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9885496Z   fetch-tags: false
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9886104Z   show-progress: true
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9886694Z   lfs: false
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9887287Z   submodules: false
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9887883Z   set-safe-directory: true
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9888542Z   allow-unsafe-pr-checkout: false
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:43.9889431Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2378526Z Syncing repository: dbabi/envfarm
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2381720Z ##[group]Getting Git version info
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2383686Z Working directory is '/home/runner/work/envfarm/envfarm'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2385788Z [command]/usr/bin/git version
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2386763Z git version 2.56.1
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2400648Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2410094Z Temporarily overriding HOME='/home/runner/work/_temp/d39834f7-46ca-41e5-ae4b-c9f18a42edd1' before making global git config changes
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2412442Z Adding repository directory to the temporary git global config as a safe directory
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2417880Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/envfarm/envfarm
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2484932Z Deleting the contents of '/home/runner/work/envfarm/envfarm'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2488192Z ##[group]Determining repository object format
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2490558Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2492514Z ##[group]Initializing the repository
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2494786Z [command]/usr/bin/git init /home/runner/work/envfarm/envfarm
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2582513Z hint: Using 'master' as the name for the initial branch. This default branch name
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2585063Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2587444Z hint: to use in all of your new repositories, which will suppress this warning,
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2589208Z hint: call:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2590335Z hint:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2591599Z hint: 	git config --global init.defaultBranch <name>
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2593173Z hint:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2594702Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2596614Z hint: 'development'. The just-created branch can be renamed via this command:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2598116Z hint:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2599277Z hint: 	git branch -m <name>
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2600869Z hint:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2602652Z hint: Disable this message with "git config set advice.defaultBranchName false"
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2605324Z Initialized empty Git repository in /home/runner/work/envfarm/envfarm/.git/
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2609578Z [command]/usr/bin/git remote add origin https://github.com/dbabi/envfarm
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2651171Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2652496Z ##[group]Disabling automatic garbage collection
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2654080Z [command]/usr/bin/git config --local gc.auto 0
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2688228Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2690350Z ##[group]Setting up auth
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2691557Z Removing SSH command configuration
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2693107Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.2740451Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3151040Z Removing HTTP extra header
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3165791Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3228384Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3459196Z Removing includeIf entries pointing to credentials config files
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3462132Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3496868Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3725260Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3760827Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/envfarm/envfarm/.git.path /home/runner/work/_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3791428Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3850828Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3862495Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3891375Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3892369Z ##[group]Fetching the repository
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:44.3900484Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +220623bcd97130fdc959cbab709bedc5d30ef297:refs/remotes/origin/main
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1061673Z From https://github.com/dbabi/envfarm
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1064028Z  * [new ref]         220623bcd97130fdc959cbab709bedc5d30ef297 -> origin/main
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1072281Z [command]/usr/bin/git branch --list --remote origin/main
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1099621Z   origin/main
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1107559Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1129960Z 220623bcd97130fdc959cbab709bedc5d30ef297
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1133916Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1135682Z ##[group]Determining the checkout info
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1137560Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1138632Z [command]/usr/bin/git sparse-checkout disable
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1275666Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1306900Z ##[group]Checking out the ref
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1310991Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1579964Z Switched to a new branch 'main'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1584729Z branch 'main' set up to track 'origin/main'.
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1593358Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1637668Z [command]/usr/bin/git log -1 --format=%H
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1661162Z 220623bcd97130fdc959cbab709bedc5d30ef297
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1669696Z ##[group]Removing auth
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1670562Z Removing SSH command configuration
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1673728Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1703528Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1937055Z Removing HTTP extra header
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1941535Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.1971791Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2203761Z Removing includeIf entries pointing to credentials config files
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2207333Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2239657Z includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2241639Z includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2243387Z includeif.gitdir:/github/workspace/.git.path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2244581Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2248374Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2268914Z /home/runner/work/_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2279917Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-922617e1\-b35b\-4372\-9e6f\-c18f8ee48b10\.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2311422Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2333415Z /home/runner/work/_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2342131Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-922617e1\-b35b\-4372\-9e6f\-c18f8ee48b10\.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2379175Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2400187Z /github/runner_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2409529Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-922617e1\-b35b\-4372\-9e6f\-c18f8ee48b10\.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2438266Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2457066Z /github/runner_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2474769Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-922617e1\-b35b\-4372\-9e6f\-c18f8ee48b10\.config
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2499645Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2729398Z Removing credentials config '/home/runner/work/_temp/git-credentials-922617e1-b35b-4372-9e6f-c18f8ee48b10.config'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.2738649Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.3042874Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.3044269Z with:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.3044893Z   go-version-file: go.mod
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.3045628Z   cache-dependency-path: go.mod
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.3046407Z   check-latest: false
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.3055295Z   token: ***
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.3055878Z   cache: true
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.3056479Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.4234571Z ##[group]Installed version
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.4235511Z Setup go version spec 1.26.11
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.4241982Z Found in cache @ /opt/hostedtoolcache/go/1.26.11/x64
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.4243446Z Added go to the path
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.4244432Z Successfully set up Go version 1.26.11
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:45.4252851Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.4249099Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOMODCACHE
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.4281700Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOCACHE
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.4309913Z /home/runner/go/pkg/mod
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.4332117Z /home/runner/.cache/go-build
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6710693Z Cache is not found
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6737244Z go version go1.26.11 linux/amd64
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6737611Z 
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6738071Z ##[group]go env
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6805406Z AR='ar'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6806183Z CC='gcc'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6806670Z CGO_CFLAGS='-O2 -g'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6807052Z CGO_CPPFLAGS=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6807386Z CGO_CXXFLAGS='-O2 -g'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6807776Z CGO_ENABLED='1'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6808111Z CGO_FFLAGS='-O2 -g'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6808463Z CGO_LDFLAGS='-O2 -g'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6808768Z CXX='g++'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6809071Z GCCGO='gccgo'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6809400Z GO111MODULE=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6809727Z GOAMD64='v1'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6810020Z GOARCH='amd64'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6810354Z GOAUTH='netrc'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6810667Z GOBIN=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6811046Z GOCACHE='/home/runner/.cache/go-build'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6811422Z GOCACHEPROG=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6811755Z GODEBUG=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6812073Z GOENV='/home/runner/.config/go/env'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6812429Z GOEXE=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6812777Z GOEXPERIMENT=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6813370Z GOFIPS140='off'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6813677Z GOFLAGS=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6814560Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3114032737=/tmp/go-build -gno-record-gcc-switches'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6815314Z GOHOSTARCH='amd64'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6815664Z GOHOSTOS='linux'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6815989Z GOINSECURE=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6816367Z GOMOD='/home/runner/work/envfarm/envfarm/go.mod'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6816807Z GOMODCACHE='/home/runner/go/pkg/mod'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6817156Z GONOPROXY=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6817444Z GONOSUMDB=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6817863Z GOOS='linux'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6818185Z GOPATH='/home/runner/go'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6818568Z GOPRIVATE=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6819169Z GOPROXY='https://proxy.golang.org,direct'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6819670Z GOROOT='/opt/hostedtoolcache/go/1.26.11/x64'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6820203Z GOSUMDB='sum.golang.org'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6820579Z GOTELEMETRY='local'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6821002Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6821393Z GOTMPDIR=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6822139Z GOTOOLCHAIN='local'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6822642Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.11/x64/pkg/tool/linux_amd64'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6823478Z GOVCS=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6823888Z GOVERSION='go1.26.11'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6824287Z GOWORK=''
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6824781Z PKG_CONFIG='pkg-config'
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6825084Z 
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6825734Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6949057Z ##[group]Run go vet ./...
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6949521Z ^[[36;1mgo vet ./...^[[0m
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6980520Z shell: /usr/bin/bash -e {0}
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6980899Z env:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6981273Z   GOTOOLCHAIN: local
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:49:46.6981624Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:05.7744854Z ##[group]Run go test -race -count=1 ./...
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:05.7745390Z ^[[36;1mgo test -race -count=1 ./...^[[0m
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:05.7767619Z shell: /usr/bin/bash -e {0}
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:05.7768006Z env:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:05.7768314Z   GOTOOLCHAIN: local
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:05.7768659Z ##[endgroup]
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:28.0777019Z ok  	envfarm/cmd/envfarm	1.026s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:28.1199649Z ok  	envfarm/internal/cgroup	1.065s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:28.4410972Z ok  	envfarm/internal/episode	1.318s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:28.4411498Z ok  	envfarm/internal/fakemodel	1.020s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:29.0929194Z ok  	envfarm/internal/report	1.014s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:29.1678032Z ok  	envfarm/internal/runtime	1.046s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:29.4953667Z ok  	envfarm/internal/sched	1.110s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:29.4954228Z ok  	envfarm/internal/snapshot	1.017s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:30.2204943Z ok  	envfarm/internal/tape	1.098s
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:30.2792325Z Post job cleanup.
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:30.3975638Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOMODCACHE
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:30.4047225Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOCACHE
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:30.4083157Z /home/runner/go/pkg/mod
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:30.4105552Z /home/runner/.cache/go-build
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:30.4109623Z [warning]Cache folder path is retrieved but doesn't exist on disk: /home/runner/go/pkg/mod
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:30.4344472Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/envfarm/envfarm --files-from manifest.txt --use-compress-program zstdmt
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.2065372Z Sent 42467328 of 50940729 (83.4%), 40.5 MBs/sec
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.4669956Z Sent 50940729 of 50940729 (100.0%), 38.5 MBs/sec
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.7222882Z Cache saved with the key: setup-go-Linux-x64-ubuntu26-go-1.26.11-729b1c3129a8570cba028e9639aad55e0c0cd6cd46a9258082c5f192768db725
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.7382529Z Post job cleanup.
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8293786Z [command]/usr/bin/git version
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8355642Z git version 2.56.1
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8394900Z Temporarily overriding HOME='/home/runner/work/_temp/d97f5f6f-42a6-47c9-bb84-5b608c457620' before making global git config changes
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8396268Z Adding repository directory to the temporary git global config as a safe directory
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8400648Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/envfarm/envfarm
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8447864Z Removing SSH command configuration
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8459010Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8510299Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8801924Z Removing HTTP extra header
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8807758Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.8866432Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.9104151Z Removing includeIf entries pointing to credentials config files
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.9124612Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.9151934Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unit (ubuntu-26.04)	UNKNOWN STEP	2026-11-30T14:50:32.9530197Z Cleaning up orphan processes
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	﻿2026-11-30T14:49:45.0779143Z Current runner version: '2.338.2'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0809989Z ##[group]Runner Image Provisioner
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0810989Z Hosted Compute Agent
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0811703Z Version: 20261111.635
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0812418Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0813223Z Build Date: 2026-11-11T01:49:01Z
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0814036Z Worker ID: {7c3357b3-f62c-4515-b90a-397319dc9a5e}
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0814756Z Region: westus3
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0815311Z Cloud: Azure
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0816277Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0818194Z ##[group]Operating System
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0819055Z Ubuntu
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0819602Z 26.04.1
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0820129Z LTS
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0820772Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0821386Z ##[group]Runner Image
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0822050Z Image: ubuntu-26.04-arm
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0822676Z Version: 20261122.195.1
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0824146Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26-arm64/20261122.195/images/ubuntu/Ubuntu2604-Arm64-Readme.md
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0826298Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26-arm64%2F20261122.195
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0827391Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0828584Z ##[group]GITHUB_TOKEN Permissions
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0831743Z Contents: read
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0832441Z Metadata: read
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0833128Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0836201Z Secret source: Actions
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0837218Z Cache mode: write
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.0838152Z Prepare workflow directory
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.1224244Z Prepare all required actions
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.1277753Z Getting action download info
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.4764678Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:45.5851848Z Download action repository 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.3405001Z Complete job name: unit (ubuntu-26.04-arm)
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4425562Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4427654Z with:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4428465Z   persist-credentials: false
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4429444Z   repository: dbabi/envfarm
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4433529Z   token: ***
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4434345Z   ssh-strict: true
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4435012Z   ssh-user: git
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4435627Z   clean: true
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4436747Z   sparse-checkout-cone-mode: true
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4437629Z   fetch-depth: 1
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4438442Z   fetch-tags: false
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4439186Z   show-progress: true
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4439856Z   lfs: false
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4440635Z   submodules: false
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4441385Z   set-safe-directory: true
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4442227Z   allow-unsafe-pr-checkout: false
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.4443663Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5326946Z Syncing repository: dbabi/envfarm
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5330131Z ##[group]Getting Git version info
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5331405Z Working directory is '/home/runner/work/envfarm/envfarm'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5332945Z [command]/usr/bin/git version
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5335323Z git version 2.56.1
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5354940Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5370495Z Temporarily overriding HOME='/home/runner/work/_temp/605ef907-36b2-45b8-af21-2c37ce49cbfa' before making global git config changes
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5372393Z Adding repository directory to the temporary git global config as a safe directory
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5374858Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/envfarm/envfarm
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5412367Z Deleting the contents of '/home/runner/work/envfarm/envfarm'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5416500Z ##[group]Determining repository object format
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5418097Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5419329Z ##[group]Initializing the repository
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5422308Z [command]/usr/bin/git init /home/runner/work/envfarm/envfarm
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5494245Z hint: Using 'master' as the name for the initial branch. This default branch name
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5496971Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5498560Z hint: to use in all of your new repositories, which will suppress this warning,
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5499760Z hint: call:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5500502Z hint:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5501262Z hint: 	git config --global init.defaultBranch <name>
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5502237Z hint:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5503164Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5504522Z hint: 'development'. The just-created branch can be renamed via this command:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5505608Z hint:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5506529Z hint: 	git branch -m <name>
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5507324Z hint:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5508238Z hint: Disable this message with "git config set advice.defaultBranchName false"
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5509782Z Initialized empty Git repository in /home/runner/work/envfarm/envfarm/.git/
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5527588Z [command]/usr/bin/git remote add origin https://github.com/dbabi/envfarm
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5557866Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5559270Z ##[group]Disabling automatic garbage collection
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5560272Z [command]/usr/bin/git config --local gc.auto 0
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5628858Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5630308Z ##[group]Setting up auth
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5631187Z Removing SSH command configuration
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5632210Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.5648567Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6012595Z Removing HTTP extra header
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6018123Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6072132Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6307831Z Removing includeIf entries pointing to credentials config files
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6311223Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6341733Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6584401Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6620798Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/envfarm/envfarm/.git.path /home/runner/work/_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6648430Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6676040Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6703952Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6731487Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6732885Z ##[group]Fetching the repository
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:46.6736333Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +220623bcd97130fdc959cbab709bedc5d30ef297:refs/remotes/origin/main
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2744232Z From https://github.com/dbabi/envfarm
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2746649Z  * [new ref]         220623bcd97130fdc959cbab709bedc5d30ef297 -> origin/main
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2753444Z [command]/usr/bin/git branch --list --remote origin/main
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2779568Z   origin/main
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2786179Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2810043Z 220623bcd97130fdc959cbab709bedc5d30ef297
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2814039Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2816032Z ##[group]Determining the checkout info
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2818331Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2819574Z [command]/usr/bin/git sparse-checkout disable
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2854759Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2881560Z ##[group]Checking out the ref
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.2883282Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3094789Z Switched to a new branch 'main'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3097192Z branch 'main' set up to track 'origin/main'.
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3101991Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3137899Z [command]/usr/bin/git log -1 --format=%H
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3160374Z 220623bcd97130fdc959cbab709bedc5d30ef297
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3169085Z ##[group]Removing auth
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3170546Z Removing SSH command configuration
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3172627Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3202223Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3437386Z Removing HTTP extra header
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3439379Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3466654Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3709305Z Removing includeIf entries pointing to credentials config files
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3711924Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3737232Z includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3739506Z includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3741370Z includeif.gitdir:/github/workspace/.git.path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3743120Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3747342Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3766922Z /home/runner/work/_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3777580Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/envfarm/envfarm/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-40f9be91\-8f73\-4dba\-8272\-073eff07eec5\.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3815629Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3846510Z /home/runner/work/_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3854580Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/envfarm/envfarm/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-40f9be91\-8f73\-4dba\-8272\-073eff07eec5\.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3891261Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3904100Z /github/runner_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3912153Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-40f9be91\-8f73\-4dba\-8272\-073eff07eec5\.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3948630Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3968932Z /github/runner_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.3976218Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-40f9be91\-8f73\-4dba\-8272\-073eff07eec5\.config
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4005903Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4253369Z Removing credentials config '/home/runner/work/_temp/git-credentials-40f9be91-8f73-4dba-8272-073eff07eec5.config'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4262782Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4582667Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4584105Z with:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4584874Z   go-version-file: go.mod
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4586108Z   cache-dependency-path: go.mod
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4587202Z   check-latest: false
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4593627Z   token: ***
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4594476Z   cache: true
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.4595226Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.5479621Z ##[group]Installed version
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.5480970Z Setup go version spec 1.26.11
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.5486922Z Found in cache @ /opt/hostedtoolcache/go/1.26.11/arm64
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.5488121Z Added go to the path
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.5489020Z Successfully set up Go version 1.26.11
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:47.5490692Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.1217269Z [command]/opt/hostedtoolcache/go/1.26.11/arm64/bin/go env GOMODCACHE
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.1251778Z [command]/opt/hostedtoolcache/go/1.26.11/arm64/bin/go env GOCACHE
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.1266653Z /home/runner/go/pkg/mod
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.1282511Z /home/runner/.cache/go-build
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3301947Z Cache is not found
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3324309Z go version go1.26.11 linux/arm64
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3324769Z 
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3325249Z ##[group]go env
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3381038Z AR='ar'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3381604Z CC='gcc'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3381949Z CGO_CFLAGS='-O2 -g'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3382507Z CGO_CPPFLAGS=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3382859Z CGO_CXXFLAGS='-O2 -g'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3383176Z CGO_ENABLED='1'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3383604Z CGO_FFLAGS='-O2 -g'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3383932Z CGO_LDFLAGS='-O2 -g'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3384286Z CXX='g++'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3384664Z GCCGO='gccgo'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3384961Z GO111MODULE=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3385346Z GOARCH='arm64'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3385657Z GOARM64='v8.0'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3386471Z GOAUTH='netrc'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3386779Z GOBIN=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3387124Z GOCACHE='/home/runner/.cache/go-build'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3387582Z GOCACHEPROG=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3387902Z GODEBUG=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3388204Z GOENV='/home/runner/.config/go/env'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3388690Z GOEXE=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3388948Z GOEXPERIMENT=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3389310Z GOFIPS140='off'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3389676Z GOFLAGS=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3390471Z GOGCCFLAGS='-fPIC -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1890782693=/tmp/go-build -gno-record-gcc-switches'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3391283Z GOHOSTARCH='arm64'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3391602Z GOHOSTOS='linux'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3391953Z GOINSECURE=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3392354Z GOMOD='/home/runner/work/envfarm/envfarm/go.mod'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3392808Z GOMODCACHE='/home/runner/go/pkg/mod'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3393208Z GONOPROXY=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3393475Z GONOSUMDB=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3393774Z GOOS='linux'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3394079Z GOPATH='/home/runner/go'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3394433Z GOPRIVATE=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3395022Z GOPROXY='https://proxy.golang.org,direct'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3395468Z GOROOT='/opt/hostedtoolcache/go/1.26.11/arm64'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3396165Z GOSUMDB='sum.golang.org'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3396629Z GOTELEMETRY='local'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3397030Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3397992Z GOTMPDIR=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3398304Z GOTOOLCHAIN='local'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3398779Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.11/arm64/pkg/tool/linux_arm64'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3399313Z GOVCS=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3399672Z GOVERSION='go1.26.11'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3400031Z GOWORK=''
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3400356Z PKG_CONFIG='pkg-config'
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3400610Z 
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3401090Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3516626Z ##[group]Run go vet ./...
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3517265Z ^[[36;1mgo vet ./...^[[0m
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3558353Z shell: /usr/bin/bash -e {0}
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3558928Z env:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3559207Z   GOTOOLCHAIN: local
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:49:48.3559550Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:04.0194406Z ##[group]Run go test -race -count=1 ./...
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:04.0194914Z ^[[36;1mgo test -race -count=1 ./...^[[0m
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:04.0218608Z shell: /usr/bin/bash -e {0}
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:04.0218898Z env:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:04.0219253Z   GOTOOLCHAIN: local
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:04.0219534Z ##[endgroup]
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:20.0240543Z ok  	envfarm/cmd/envfarm	1.024s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:20.1592084Z ok  	envfarm/internal/cgroup	1.061s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:20.4095215Z ok  	envfarm/internal/episode	1.309s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:20.4096116Z ok  	envfarm/internal/fakemodel	1.015s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:21.0369024Z ok  	envfarm/internal/report	1.012s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:21.2035420Z ok  	envfarm/internal/runtime	1.043s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:21.3249235Z ok  	envfarm/internal/sched	1.106s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:21.4258968Z ok  	envfarm/internal/snapshot	1.016s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:22.1378849Z ok  	envfarm/internal/tape	1.075s
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:22.1896391Z Post job cleanup.
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:22.2815099Z [command]/opt/hostedtoolcache/go/1.26.11/arm64/bin/go env GOMODCACHE
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:22.2850417Z [command]/opt/hostedtoolcache/go/1.26.11/arm64/bin/go env GOCACHE
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:22.2882670Z /home/runner/go/pkg/mod
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:22.2899168Z /home/runner/.cache/go-build
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:22.2903968Z [warning]Cache folder path is retrieved but doesn't exist on disk: /home/runner/go/pkg/mod
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:22.3056964Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/envfarm/envfarm --files-from manifest.txt --use-compress-program zstdmt
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:23.8698763Z Sent 43909120 of 48338063 (90.8%), 41.9 MBs/sec
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.4849227Z Sent 48338063 of 48338063 (100.0%), 28.5 MBs/sec
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.7574670Z Cache saved with the key: setup-go-Linux-arm64-ubuntu26-arm64-go-1.26.11-729b1c3129a8570cba028e9639aad55e0c0cd6cd46a9258082c5f192768db725
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.7728640Z Post job cleanup.
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8440668Z [command]/usr/bin/git version
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8474326Z git version 2.56.1
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8504560Z Temporarily overriding HOME='/home/runner/work/_temp/cc2caac5-2e69-46ce-823b-b1cc5e29cd2c' before making global git config changes
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8505610Z Adding repository directory to the temporary git global config as a safe directory
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8509486Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/envfarm/envfarm
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8537688Z Removing SSH command configuration
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8542804Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8573061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8829512Z Removing HTTP extra header
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8836906Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.8867956Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.9116041Z Removing includeIf entries pointing to credentials config files
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.9120617Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.9152386Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+unit (ubuntu-26.04-arm)	UNKNOWN STEP	2026-11-30T14:50:24.9560752Z Cleaning up orphan processes
+test	UNKNOWN STEP	﻿2026-11-30T14:51:34.0606458Z Current runner version: '2.338.2'
+test	UNKNOWN STEP	2026-11-30T14:51:34.0644184Z ##[group]Runner Image Provisioner
+test	UNKNOWN STEP	2026-11-30T14:51:34.0645591Z Hosted Compute Agent
+test	UNKNOWN STEP	2026-11-30T14:51:34.0646683Z Version: 20261111.635
+test	UNKNOWN STEP	2026-11-30T14:51:34.0647884Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test	UNKNOWN STEP	2026-11-30T14:51:34.0649170Z Build Date: 2026-11-11T01:49:01Z
+test	UNKNOWN STEP	2026-11-30T14:51:34.0651220Z Worker ID: {d0a9bca7-5c12-4c16-8ed6-5dad9fb65f6b}
+test	UNKNOWN STEP	2026-11-30T14:51:34.0652527Z Region: eastus
+test	UNKNOWN STEP	2026-11-30T14:51:34.0653619Z Cloud: Azure
+test	UNKNOWN STEP	2026-11-30T14:51:34.0654584Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-30T14:51:34.0657606Z ##[group]Operating System
+test	UNKNOWN STEP	2026-11-30T14:51:34.0658675Z Ubuntu
+test	UNKNOWN STEP	2026-11-30T14:51:34.0659553Z 26.04.1
+test	UNKNOWN STEP	2026-11-30T14:51:34.0660452Z LTS
+test	UNKNOWN STEP	2026-11-30T14:51:34.0661566Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-30T14:51:34.0662614Z ##[group]Runner Image
+test	UNKNOWN STEP	2026-11-30T14:51:34.0663692Z Image: ubuntu-26.04
+test	UNKNOWN STEP	2026-11-30T14:51:34.0664880Z Version: 20261122.9.1
+test	UNKNOWN STEP	2026-11-30T14:51:34.0667146Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+test	UNKNOWN STEP	2026-11-30T14:51:34.0670132Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+test	UNKNOWN STEP	2026-11-30T14:51:34.0672322Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-30T14:51:34.0674403Z ##[group]GITHUB_TOKEN Permissions
+test	UNKNOWN STEP	2026-11-30T14:51:34.0677519Z Contents: read
+test	UNKNOWN STEP	2026-11-30T14:51:34.0678483Z Metadata: read
+test	UNKNOWN STEP	2026-11-30T14:51:34.0679538Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-30T14:51:34.0683494Z Secret source: Actions
+test	UNKNOWN STEP	2026-11-30T14:51:34.0685263Z Cache mode: write
+test	UNKNOWN STEP	2026-11-30T14:51:34.0687059Z Prepare workflow directory
+test	UNKNOWN STEP	2026-11-30T14:51:34.1183343Z Prepare all required actions
+test	UNKNOWN STEP	2026-11-30T14:51:34.1342484Z Complete job name: test
+test	UNKNOWN STEP	2026-11-30T14:51:34.2579320Z ##[group]Run test "$UNIT" = success && test "$RUNTIMES" = success
+test	UNKNOWN STEP	2026-11-30T14:51:34.2580518Z ^[[36;1mtest "$UNIT" = success && test "$RUNTIMES" = success^[[0m
+test	UNKNOWN STEP	2026-11-30T14:51:34.3047014Z shell: /usr/bin/bash -e {0}
+test	UNKNOWN STEP	2026-11-30T14:51:34.3048360Z env:
+test	UNKNOWN STEP	2026-11-30T14:51:34.3049076Z   UNIT: success
+test	UNKNOWN STEP	2026-11-30T14:51:34.3049762Z   RUNTIMES: success
+test	UNKNOWN STEP	2026-11-30T14:51:34.3050472Z ##[endgroup]
+test	UNKNOWN STEP	2026-11-30T14:51:34.3409089Z Cleaning up orphan processes

@@ -106,8 +106,17 @@ construction. The scheduler tests then passed 300 runs in a row under `-race` (r
   the 0.25 CPU the host cgroup allows (results/probe/runsc.txt, `spin`). envfarm only trusts the host counters.
 
 ## 12. Ports and names
-Every listener is on 127.0.0.1 or a Unix socket, in 18160-18169: the stand-in model on 18161 (record/live only), the
-probe's host listener on 18162, Lima's ssh on 18160. Sandboxes live under /var/lib/envfarm/sandboxes and
+Every listener is on 127.0.0.1 or a Unix socket, and TCP ports stay in 18160-18169:
+
+| port | use |
+|---|---|
+| 18160 | Lima's ssh forward |
+| 18161 | the stand-in model, in record and live mode |
+| 18162 | the probe's host listener |
+| 18163 | reserved for the coordinator (issue #6), only if its Unix socket can't be forwarded |
+| 18164-18169 | free |
+
+New listeners use Unix sockets. Sandboxes live under /var/lib/envfarm/sandboxes and
 /sys/fs/cgroup/envfarm (episode ids are `<run id>-<seed>-<attempt>`; `envfarm probe` uses `probe<hex><name>`), the
 VM is named envfarm, and temp files start with envfarm.
 

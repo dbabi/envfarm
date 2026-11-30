@@ -10,7 +10,9 @@ they would want it, and how to try it.
 
 ## Rules
 
-1. **Describe what it does, not how we plan it.** Planned work goes in "Not yet" or STATUS.md, marked as planned.
+1. **Describe what it does, not how we plan it.** Planned work goes in "Not yet", STATUS.md or docs/ROADMAP.md,
+   marked as planned. docs/ROADMAP.md is planned work by design, so this rule doesn't apply to it; rule 2 still
+   applies to every measured number on it.
 2. **Numbers are measured.** Every number links to the file under `results/` that holds the command and its output.
 3. **Plain words.** One idea per sentence, active voice, about 20 words or fewer. No hype, superlatives or emoji.
    State each limit once, plainly.

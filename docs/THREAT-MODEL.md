@@ -34,21 +34,25 @@ host side of the tape socket (the agentbox keys-broker pattern), never in the sa
 ## Known limits
 
 - **Seccomp is a denylist,** not an allowlist. Anything not listed is allowed (issue [#3](https://github.com/dbabi/envfarm/issues/3)).
-- **No user namespace** with runc or crun: uid 10000 in the sandbox is uid 10000 on the host (issue [#3](https://github.com/dbabi/envfarm/issues/3)).
+- **No user namespace** with runc or crun: uid 10000 in the sandbox is uid 10000 on the host (issue [#30](https://github.com/dbabi/envfarm/issues/30)).
 - **The runtime's own processes are outside the sandbox cgroup.** Each runc-named process holds about 26 MiB, each
   crun one about 2.4 MiB ([results/shim/](../results/shim/)). 200 runc sandboxes at once ran the 6 GiB VM out of
-  memory. The scheduler doesn't count this overhead yet (issue [#2](https://github.com/dbabi/envfarm/issues/2)).
+  memory. The scheduler doesn't count this overhead yet (issues [#2](https://github.com/dbabi/envfarm/issues/2), [#22](https://github.com/dbabi/envfarm/issues/22)).
 - **The grader still executes the policy's stats.py.** Code planted there runs inside the grader and could print a
   forged score line and exit (issue [#4](https://github.com/dbabi/envfarm/issues/4)).
 - **gVisor and processes:** the sentry didn't refuse guest forks at RLIMIT_NPROC. A guest fork bomb is stopped by
-  memory.max instead.
+  memory.max instead (issue [#31](https://github.com/dbabi/envfarm/issues/31)).
 - **CPU time inflates when the host steals the VM's vCPUs.** Under heavy host load one gVisor episode was charged
-  25.5 of its 30 CPU-seconds (issue [#10](https://github.com/dbabi/envfarm/issues/10)); past the budget, the outcome
-  would depend on the host.
+  25.5 CPU-seconds for policy and grader together, against budgets of 30 and 15 (issue
+  [#10](https://github.com/dbabi/envfarm/issues/10)); past a budget, the outcome would depend on the host.
 - **The budget counts the runtime's in-sandbox processes.** gVisor's sentry and gofer live in the sandbox cgroup, so
-  the same episode costs more CPU and memory there; one near its budget can pass on runc and be stopped on gVisor.
+  the same episode costs more CPU and memory there; one near its budget can pass on runc and be stopped on gVisor
+  (issues [#18](https://github.com/dbabi/envfarm/issues/18), [#25](https://github.com/dbabi/envfarm/issues/25)).
 - **A budget-stopped record leaves a short tape.** Replaying that seed can end differently, in `tape-miss` for
-  example.
+  example (issue [#9](https://github.com/dbabi/envfarm/issues/9)).
+- **Concurrent identical requests can swap on replay.** The tape numbers identical requests in the order they
+  arrive, so two parallel identical calls that got different answers can come back the other way round (issue
+  [#21](https://github.com/dbabi/envfarm/issues/21)).
 - **The tape replays what the host recorded.** A tape is trusted input. Anyone who can write the tape directory
   decides what the episode sees.
 - **The snapshot digest doesn't frame symlink targets,** so two crafted trees could share a digest (issue [#9](https://github.com/dbabi/envfarm/issues/9)).
