@@ -26,14 +26,15 @@ seed and the result digest is identical, because the episode's only network is a
   episode gets an overlayfs copy-on-write fork with a size-capped writable layer. The snapshot itself never changes.
 - **Runs each episode on runc, crun or gVisor.** The runtime is an interface (fork, exec, close), so a microVM
   backend can plug in later.
-- **Gives the episode no network.** Each sandbox has an empty network namespace. Its only network path is a Unix socket
-  where envfarm records calls to one fixed upstream, or replays them from a tape without contacting anything.
+- **Gives the episode no network.** Each sandbox has an empty network namespace. The only network path the probes
+  found is a Unix socket where envfarm records calls to one fixed upstream, or replays them from a tape without
+  contacting anything. The probes try TCP; every other socket family is [#15](https://github.com/dbabi/envfarm/issues/15).
 - **Budgets in CPU time, not wall time.** On a loaded host wall time stretches, so wall-clock timeouts fire at
   different points on different runs. CPU time stretches much less, and the budget sits far above what an episode
   uses, so the outcome doesn't change with load.
 - **Scores with a grader the policy never sees.** The grader runs after the policy has exited, in the same sandbox,
-  with hidden tests mounted only for it. Files the policy plants can't change the grade; code it writes into the
-  graded file still runs (#4).
+  with hidden tests mounted only for it. Three file-planting attacks, run on the Mac against a copy of the grader,
+  didn't change the grade; code the policy writes into the graded file still runs (#4).
 
 ## Works today
 
@@ -61,15 +62,18 @@ seed and the result digest is identical, because the episode's only network is a
   [shim/](results/shim/runtime-process-rss.txt), [#2](https://github.com/dbabi/envfarm/issues/2)).
 - A real model or agent behind the tape.
 
+The plan for all of this is [docs/ROADMAP.md](docs/ROADMAP.md): five milestones and 32 issues.
+
 ## Results
 
 Sample task `fixtest`: fix an off-by-one in `median()` in a small Python repo. The scripted policy runs the
 visible tests, asks the model for a patch, applies it, and repeats for up to 4 steps. The grader runs 3 visible and
-6 hidden tests. Budget per episode: 64 MiB, 0.25 CPU, 32 processes, 16 MiB of disk, and 30 CPU-seconds for the
+6 hidden tests. Budget per episode: 64 MiB, 0.25 CPU, 32 processes, a 16 MiB writable layer (each Exec also gets a
+fresh /tmp of 32 MiB and /dev/shm of 16 MiB, bounded by the 64 MiB), and 30 CPU-seconds for the
 policy plus 15 for the grader. All runs replay the same 200 tapes with 16 episodes at a time (16 × 0.25 CPU = the
 VM's 4 cores). Each row is the median of 3 runs:
 
-| runtime | episodes/min | episode wall p50 | CPU per episode | peak memory per episode | fork p50 |
+| runtime | episodes/min | episode wall p50 | CPU per episode | peak memory per episode | fork p50 (mounts and cgroup) |
 |---|---|---|---|---|---|
 | runc | 228 | 3.2 s | 0.57 s | 16.6 MiB | 1.2 ms |
 | crun | 330 | 2.8 s | 0.52 s | 16.5 MiB | 1.4 ms |
@@ -80,7 +84,7 @@ The episodes score 0.814 on average, and 87 of 200 are fully solved. The rows co
 while other workloads kept the Mac's load average between 58 and 67 ([host-load.txt](results/host-load.txt)); at a
 load near 22, earlier in the same pass, crun replayed the same 200 episodes at 705 per minute and runc at 485.
 For the same runc replay, wall time ranged from 25 s to 54 s (2.2x) and mean CPU per episode from 0.37 s to
-0.70 s (1.9x). Under that load the busiest episode, on gVisor, used 25.5 CPU-seconds for policy and grader together
+0.70 s (1.9x). Under that load the busiest episode, on gVisor, was charged 25.5 CPU-seconds for policy and grader together
 (budgets: 30 and 15), against 2.67 s for the median gVisor repeat: in a VM, time the host takes the vCPU away is still charged
 to the guest's task ([#10](https://github.com/dbabi/envfarm/issues/10)).
 
@@ -139,7 +143,7 @@ When you are done, `hack/vm.sh stop`. **`hack/vm.sh delete` deletes the VM and i
       ▼ per episode
   fork ─────── overlayfs: snapshot (lower, read-only) + tmpfs upper (disk cap)
   cgroup ───── envfarm/<id>: memory.max, cpu.max, pids.max; counters for the result
-  tape ─────── Unix socket (0700, sandbox uid) → recorder (one fixed upstream) or replayer (tape only)
+  tape ─────── Unix socket (0600, sandbox uid; root's 0710 dir) → recorder (one upstream) or replayer
       │
       ├─ exec policy  (runc | crun | runsc; empty netns; socket at /run/envfarm)
       │    CPU-time kill at cpu_budget, wall-clock backstop
@@ -158,7 +162,8 @@ snapshot, seed and outcome, because how far it got depends on the host. Two limi
   11 MiB more memory per episode here). An episode near its budget can end `ok` on runc and be stopped on gVisor.
 - A record that a budget stopped saves a tape that ends where the kill landed, so replaying that seed can end
   differently (for example in `tape-miss`). In results/ no episode was stopped, but under heavy host load one
-  came within about 15% of the CPU budget ([#10](https://github.com/dbabi/envfarm/issues/10)).
+  came close to its CPU budgets; how its 25.5 CPU-seconds split between policy and grader isn't recorded
+  ([#10](https://github.com/dbabi/envfarm/issues/10), [#18](https://github.com/dbabi/envfarm/issues/18)).
 
 ## Similar projects
 
