@@ -3,6 +3,7 @@ package runtime
 import (
 	"bytes"
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -124,5 +125,18 @@ func TestOCIBadRootfsIsInfra(t *testing.T) {
 	// No /bin/sh in the rootfs: the container never starts, which is the runtime's failure, not the episode's.
 	if _, err := sb.Exec(context.Background(), sh("true", &bytes.Buffer{})); err == nil {
 		t.Fatal("container that never started reported as an exit")
+	}
+}
+
+// TestOCIRefusesCommaColonPaths: a snapshot path with ',' or ':' would split the overlay options, so Fork refuses it
+// before mounting. Needs no root: the check runs before any privileged syscall.
+func TestOCIRefusesCommaColonPaths(t *testing.T) {
+	o := &OCI{name: "runc", Binary: "runc", CgroupParent: "envfarm",
+		StateDir: filepath.Join(t.TempDir(), "state"), WorkDir: filepath.Join(t.TempDir(), "sandboxes")}
+	lim := Limits{MemoryBytes: 64 << 20, MilliCPU: 500, Pids: 32}
+	for _, bad := range []string{"/snap,x", "/snap:x"} {
+		if _, err := o.Fork(context.Background(), snapshot.Snapshot{ID: "s", RootFS: bad}, "t", lim); err == nil || !errors.Is(err, ErrInfra) {
+			t.Fatalf("snapshot %q: want an infra error, got %v", bad, err)
+		}
 	}
 }

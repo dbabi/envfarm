@@ -216,3 +216,18 @@ greedily onto a track freed at each start), while every span stays exact relativ
 unit test asserts the top-level spans cover at least 90% of an episode under the fake runtime, where an episode is
 microseconds and fixed bookkeeping (usage reads, tape, outcome) is a few percent; on the VM's millisecond execs the
 same bookkeeping is under 1%, so the spans cover the episode (results/startup/cold.md).
+
+## 21. A failed isolation layer still reaches nothing on the host
+uid 10000 is the sandbox's uid, so a host process a policy somehow starts as 10000 must reach none of envfarm's
+files. envfarm's base directory (/var/lib/envfarm) is made 0700 root-owned, which covers the snapshot, every
+sandbox's layer and the runtime state in one stroke: all sit under base, so blocking traversal into base blocks them
+all. The cgroup parent (/sys/fs/cgroup/envfarm) and the socket parent (/run/envfarm/s) are 0700 root-owned too.
+ensureDirs sets this on each Fork rather than once: it is a few cheap syscalls, and the chmod also tightens a
+directory an older, looser run left behind; keeping it off the OCI struct leaves the struct copyable (a test copies
+it). Each episode's socket directory stays 0710 with the sandbox's gid, because the directory is bind-mounted into
+the sandbox and the sandbox's own process reaches the socket through that mount, not the host path; the 0700 parent
+only blocks a host process. gVisor's gofer still reaches the socket under the 0700 parent because it runs as root.
+The overlay is mounted nosuid, so a setuid file in a snapshot can't escalate. A snapshot or work path containing ','
+or ':' is refused: the overlay mount options are a comma-separated list of key=path and ':' separates lowerdirs, so
+such a path could inject an option. Measured: during a live run of 16 episodes, uid 10000 is refused every target and
+root reaches each (results/host/reach.txt); replays still match the record on 200 of 200 (results/determinism.txt).

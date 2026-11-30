@@ -389,11 +389,22 @@ func interrupted(ctx context.Context, err error) error {
 	return err
 }
 
-// socketDir makes the episode's socket directory under a parent only root can list. The directory stays root's:
-// mode 0710 with the sandbox's gid as its group, so the sandbox can reach the socket but can't create files on the
-// host's /run (outside its disk cap) or swap the socket for a symlink before root sets its owner.
+// socketDir makes the episode's socket directory under a parent only root can enter. The parent is 0700 root-owned,
+// so a host process running as a sandbox's uid can reach no episode's socket. The directory itself stays root's: mode
+// 0710 with the sandbox's gid as its group, so the sandbox can reach the socket (the directory is bind-mounted into
+// it) but can't create files on the host's /run (outside its disk cap) or swap the socket for a symlink before root
+// sets its owner.
 func (rn *Runner) socketDir(id string) (string, error) {
-	if err := os.MkdirAll(rn.SockDir, 0o711); err != nil {
+	if err := os.MkdirAll(rn.SockDir, 0o700); err != nil {
+		return "", fmt.Errorf("%w: %v", runtime.ErrInfra, err)
+	}
+	if os.Geteuid() == 0 {
+		if err := os.Lchown(rn.SockDir, 0, 0); err != nil {
+			return "", fmt.Errorf("%w: %v", runtime.ErrInfra, err)
+		}
+	}
+	// Tighten a parent left looser by an older run, and undo MkdirAll's umask.
+	if err := os.Chmod(rn.SockDir, 0o700); err != nil {
 		return "", fmt.Errorf("%w: %v", runtime.ErrInfra, err)
 	}
 	dir := filepath.Join(rn.SockDir, id)

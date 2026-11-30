@@ -68,6 +68,12 @@ jobs:
           while IFS= read -r row; do
             grep -qxF "$row" ci-record.txt || { echo "runsc ok episode diverged from the record: $row"; exit 1; }
           done < <(jq -c 'select(.outcome=="ok")|[.seed,.outcome,.passed,.total,.steps,.trajectory_digest]' ci-runsc/episodes.jsonl)
+      # During a live run, a host process as uid 10000 must reach none of envfarm's dirs, sockets or another
+      # sandbox's files; as root (the control) each read and connect succeeds.
+      - name: host reach probe
+        run: |
+          sudo env ENVFARM_BIN=bin/envfarm hack/host-reach.sh
+          cat results/host/reach.txt
   # the ruleset requires a check named test; this one passes only if every unit leg and the runtime job passed
   test:
     needs: [unit, runtimes]

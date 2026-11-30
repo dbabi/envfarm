@@ -1,9 +1,9 @@
 #!/bin/sh
 # Reruns the measurements under results/ inside the envfarm VM, keeping each command and its output.
 #   limactl shell envfarm -- sudo hack/bench.sh [STEP...]
-# Steps: vm replay runtimes live density reps probe shim startup (the default runs these, in this order), and record. With
+# Steps: vm replay runtimes live density reps probe shim host startup (the default runs these, in this order), and record. With
 # names, only the named steps run. The committed results came from all of them:
-#   sudo hack/bench.sh record vm replay runtimes live density reps probe shim startup
+#   sudo hack/bench.sh record vm replay runtimes live density reps probe shim host startup
 # WARNING: `record` deletes tasks/fixtest/tapes and records 200 new tapes from the sampling stand-in model, so the
 # other steps' results change. It runs only when named.
 # Needs bin/envfarm-linux-arm64 (make build) and the snapshot from hack/build-snapshot.sh.
@@ -48,7 +48,7 @@ compare() {
 }
 
 record=$R/record-runc/episodes.jsonl
-steps=${*:-vm replay runtimes live density reps probe shim startup}
+steps=${*:-vm replay runtimes live density reps probe shim host startup}
 for step in $steps; do
 	case $step in
 	vm)
@@ -137,6 +137,10 @@ for step in $steps; do
 				"$B" probe -runtime "$rt"
 			} > "results/probe/$rt.txt" 2>&1
 		done
+		;;
+	host)
+		# From the host, as uid 10000, reach nothing of envfarm's during a live run; as root, reach it all.
+		hack/host-reach.sh
 		;;
 	startup)
 		# Cold-start timing: the per-phase spans of a 16-slot and an all-at-once crun replay, as Perfetto traces

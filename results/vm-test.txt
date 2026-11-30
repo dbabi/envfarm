@@ -4,11 +4,13 @@ set -o pipefail; limactl shell envfarm -- sudo sh -c 'cd internal/runtime && ENV
 === RUN   TestOCIForkExecClose/runc
 === RUN   TestOCIForkExecClose/crun
 === RUN   TestOCIForkExecClose/runsc
---- PASS: TestOCIForkExecClose (1.59s)
+--- PASS: TestOCIForkExecClose (2.12s)
 === RUN   TestOCIMissingBinaryIsInfra
---- PASS: TestOCIMissingBinaryIsInfra (0.04s)
+--- PASS: TestOCIMissingBinaryIsInfra (0.07s)
 === RUN   TestOCIBadRootfsIsInfra
---- PASS: TestOCIBadRootfsIsInfra (0.06s)
+--- PASS: TestOCIBadRootfsIsInfra (0.08s)
+=== RUN   TestOCIRefusesCommaColonPaths
+--- PASS: TestOCIRefusesCommaColonPaths (0.00s)
 === RUN   TestSpecIsLockedDown
 --- PASS: TestSpecIsLockedDown (0.00s)
 === RUN   TestSeccompDeniesEscapePrimitives
