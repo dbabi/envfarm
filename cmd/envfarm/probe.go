@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"envfarm/internal/runlock"
 	"envfarm/internal/runtime"
 	"envfarm/internal/snapshot"
 )
@@ -63,13 +64,19 @@ func cmdProbe(ctx context.Context, args []string) error {
 	}
 
 	// Isolation: A holds a secret and runs a marker process while B looks.
-	id := fmt.Sprintf("probe%x", time.Now().UnixNano()&0xffff)
-	a, err := rt.Fork(ctx, snap, id+"a", lim)
+	token := runlock.Token("p")
+	lock, err := sweepThenLock(rt, token)
+	if err != nil {
+		return err
+	}
+	defer lock.Release()
+	id := token
+	a, err := rt.Fork(ctx, snap, id+"-a", lim)
 	if err != nil {
 		return err
 	}
 	defer a.Close()
-	b, err := rt.Fork(ctx, snap, id+"b", lim)
+	b, err := rt.Fork(ctx, snap, id+"-b", lim)
 	if err != nil {
 		return err
 	}
@@ -98,7 +105,7 @@ func cmdProbe(ctx context.Context, args []string) error {
 
 	// Budgets: one fresh sandbox per probe.
 	for _, mode := range []string{"forkbomb", "memhog", "spin", "diskfill"} {
-		sb, err := rt.Fork(ctx, snap, id+mode, lim)
+		sb, err := rt.Fork(ctx, snap, id+"-"+mode, lim)
 		if err != nil {
 			return err
 		}
@@ -115,7 +122,7 @@ func cmdProbe(ctx context.Context, args []string) error {
 	}
 
 	// Socket families: every family but AF_UNIX, AF_INET and AF_INET6 must be refused at socket().
-	fsb, err := rt.Fork(ctx, snap, id+"families", lim)
+	fsb, err := rt.Fork(ctx, snap, id+"-families", lim)
 	if err != nil {
 		return err
 	}
@@ -131,7 +138,7 @@ func cmdProbe(ctx context.Context, args []string) error {
 	// on the record.
 	var hs [2]any
 	for i := range hs {
-		hsb, err := rt.Fork(ctx, snap, fmt.Sprintf("%shoststate%d", id, i), lim)
+		hsb, err := rt.Fork(ctx, snap, fmt.Sprintf("%s-hoststate%d", id, i), lim)
 		if err != nil {
 			return err
 		}
@@ -146,7 +153,7 @@ func cmdProbe(ctx context.Context, args []string) error {
 	report["host_state"] = map[string]any{"run1": hs[0], "run2": hs[1], "same": diffHostState(hs[0], hs[1])}
 
 	// Timeout: a process that would sleep 60 s gets 1 s.
-	sb, err := rt.Fork(ctx, snap, id+"timeout", lim)
+	sb, err := rt.Fork(ctx, snap, id+"-timeout", lim)
 	if err != nil {
 		return err
 	}

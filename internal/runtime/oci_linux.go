@@ -209,9 +209,14 @@ wait:
 const runtimeCmdTimeout = 5 * time.Second
 
 func (sb *ociSandbox) runtimeCmd(timeout time.Duration, args ...string) error {
+	return sb.o.runtimeCmd(timeout, args...)
+}
+
+// runtimeCmd runs one `<binary> --root <state> <args...>` with a timeout. Used by Exec's kill/delete and by Sweep.
+func (o *OCI) runtimeCmd(timeout time.Duration, args ...string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
-	return exec.CommandContext(ctx, sb.o.Binary, append(append([]string{}, sb.o.Flags...), append([]string{"--root", sb.o.StateDir}, args...)...)...).Run()
+	return exec.CommandContext(ctx, o.Binary, append(append([]string{}, o.Flags...), append([]string{"--root", o.StateDir}, args...)...)...).Run()
 }
 
 // stop kills a running Exec and waits for it, with every step bounded. The cgroup goes first because it works even

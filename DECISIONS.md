@@ -139,7 +139,9 @@ for an x86 KVM host (issue [#7](https://github.com/dbabi/envfarm/issues/7)).
 Killing a run with SIGTERM used to skip the deferred Close calls and left overlay mounts, tmpfs layers and cgroups
 behind. Both signals now cancel the run's context, so each running episode closes its sandbox before exit; every
 step of that is bounded (about 30 s worst case with a wedged runtime). A second signal exits at once. SIGKILL, a
-second signal or a crashed VM still leaves debris; a startup sweep is issue [#5](https://github.com/dbabi/envfarm/issues/5).
+second signal or a crashed VM still leaves debris. `envfarm sweep` (and every `run`/`probe` at start) removes it:
+each run and probe holds an flock on /run/envfarm/runs/<token>.lock for its life, and the sweep cleans only
+sandboxes whose token's lock is free, so it never touches a live run (decision 19).
 
 ## 16. Seccomp refuses socket families outside AF_UNIX, AF_INET and AF_INET6
 The profile is default-allow, and `socket()` had no rule: an episode could open AF_VSOCK (the vz VM has a vsock
@@ -190,3 +192,16 @@ no workflow or setting to fix: `ci.yml` registered at 2026-11-30T14:48:31Z, and 
 happened in those same minutes, before GitHub Actions began creating runs for this repo. Every event since has
 triggered CI on its own. `push` runs fire only for `main` (`on.push.branches: [main]`), so pushing a feature branch
 makes no push run by design; the `pull_request` trigger gates PRs. Evidence: results/ci/triggers.txt.
+
+## 19. Run identity and the sweep
+Run and probe tokens are a short prefix plus 64 random bits (crypto/rand), so two never collide and a sandbox
+directory name carries its token before the first '-'. Each run and probe holds an flock on
+/run/envfarm/runs/<token>.lock, open for its life; the lock frees however the process dies, which a lockfile's mere
+existence would not catch. `envfarm sweep` (called by every run and probe at start, and runnable alone) cleans the
+sandboxes, cgroups, runtime state and socket directories of any token whose lock is free: cgroup.kill and rmdir, the
+runtime's delete --force, a detach-unmount of merged and layer, and removal of the directories. It never touches a
+token a run still holds. It keys leftovers by the token prefix rather than a separate manifest: the lock already
+gives the alive/dead answer, so a manifest would add nothing. Measured on runc, crun and runsc: after a SIGKILL
+mid-run, leftovers drop from 16 sandboxes (32 mounts, 16 cgroups, 16 sockets) to 0, and a sweep during a live run
+skips its 16 locked sandboxes and that run still ends 200 of 200 (results/sweep/kill9.txt).
+
