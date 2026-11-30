@@ -17,6 +17,10 @@ Early alpha, v0. Updated 2026-11-30.
   directories are 0700 root-owned, so a host process running as a sandbox's uid (10000) is refused the snapshot,
   another sandbox's layer, every episode's socket, the sandbox cgroups and the runtime state; as root each succeeds
   (`results/host/reach.txt`). The overlay is mounted nosuid, and a snapshot or work path with `,` or `:` is refused.
+- **A sandbox can't flood or bloat the host.** The tape server caps concurrent connections (extra ones wait, none
+  refused) and counts refused requests toward the tape limit, so a flood ends in tape-full. `tape.Load` refuses an
+  oversized tape, the layer tmpfs caps inodes (ENOSPC at ~32k empty files on runc and crun, `results/probe/`), the
+  workspace digest caps paths and depth, and recording refuses to overwrite a tape without `-force`.
 - **Isolation and budgets** on runc, crun and runsc (`results/probe/`): loopback-only network, 1 visible pid, no
   cross-sandbox files, an unchanged snapshot, unshare and setuid EPERM. Memory OOM-kills at 64 MiB, CPU is held to
   0.25, disk gets ENOSPC at 16 MiB, and the timeout kills at 1.0 s. A fork bomb gets EAGAIN after 31 forks, at the

@@ -110,6 +110,7 @@ func cmdRun(ctx context.Context, args []string) error {
 	latency := fs.Duration("model-latency", 0, "added latency of the stand-in model")
 	base := fs.String("base", "/var/lib/envfarm", "runtime state and sandboxes")
 	out := fs.String("out", "", "output directory for episodes.jsonl and summary.{json,md}")
+	force := fs.Bool("force", false, "overwrite existing tapes when recording")
 	fs.Parse(args)
 
 	task, err := episode.LoadTask(*taskDir)
@@ -139,7 +140,7 @@ func cmdRun(ctx context.Context, args []string) error {
 		return err
 	}
 	rn := &episode.Runner{Runtime: rt, Task: task, Snapshot: snap, Mode: episode.Mode(*mode), TapeDir: *tapes,
-		SockDir: sweepSockDir, RunID: token}
+		SockDir: sweepSockDir, RunID: token, Force: *force}
 	if rn.Mode != episode.Replay {
 		model, err := fakemodel.Load(filepath.Join(task.Dir, "model.json"))
 		if err != nil {

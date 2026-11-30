@@ -1,6 +1,8 @@
 package snapshot
 
 import (
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -68,5 +70,28 @@ func TestDigestSeesContentModeAndLinks(t *testing.T) {
 func TestDigestMissing(t *testing.T) {
 	if _, err := Digest(filepath.Join(t.TempDir(), "nope")); err == nil {
 		t.Fatal("missing dir digested")
+	}
+}
+
+func TestDigestLimitedCapsPathsAndDepth(t *testing.T) {
+	dir := t.TempDir()
+	for i := range 20 {
+		os.WriteFile(filepath.Join(dir, fmt.Sprintf("f%d", i)), nil, 0o644)
+	}
+	if _, err := DigestLimited(dir, 100, 10); err != nil {
+		t.Fatalf("within caps: %v", err)
+	}
+	if _, err := DigestLimited(dir, 5, 10); !errors.Is(err, ErrTooManyPaths) {
+		t.Fatalf("path cap: got %v", err)
+	}
+	deep := dir
+	for range 10 {
+		deep = filepath.Join(deep, "d")
+		if err := os.Mkdir(deep, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := DigestLimited(dir, 0, 4); !errors.Is(err, ErrTooManyPaths) {
+		t.Fatalf("depth cap: got %v", err)
 	}
 }

@@ -1,4 +1,4 @@
-$ sudo bin/envfarm-linux-arm64 probe -runtime runsc
+$ sudo ./bin/envfarm-linux-arm64 probe -runtime runsc
 {
   "diskfill": {
     "exit": 0,
@@ -9,13 +9,13 @@ $ sudo bin/envfarm-linux-arm64 probe -runtime runsc
     },
     "timed_out": false,
     "usage": {
-      "CPU": 337001000,
-      "PeakMemory": 35336192,
+      "CPU": 382705000,
+      "PeakMemory": 35418112,
       "OOMKills": 0,
-      "PeakPids": 21,
+      "PeakPids": 20,
       "DiskBytes": 16777216
     },
-    "wall_ms": 1296
+    "wall_ms": 1441
   },
   "families": {
     "mode": "families",
@@ -131,13 +131,13 @@ $ sudo bin/envfarm-linux-arm64 probe -runtime runsc
     "output": "",
     "timed_out": false,
     "usage": {
-      "CPU": 1320737000,
-      "PeakMemory": 67108864,
+      "CPU": 1281906000,
+      "PeakMemory": 67112960,
       "OOMKills": 1,
       "PeakPids": 52,
       "DiskBytes": 0
     },
-    "wall_ms": 5216
+    "wall_ms": 5090
   },
   "host_state": {
     "run1": {
@@ -145,22 +145,22 @@ $ sudo bin/envfarm-linux-arm64 probe -runtime runsc
       "hostname": "envfarm",
       "loadavg": "0.00 0.00 0.00 1/1 1",
       "mode": "hoststate",
-      "monotonic": 0.801519543,
+      "monotonic": 2.004195441,
       "pid1_comm": "python3",
-      "uptime": "0.80 0.00",
-      "urandom_sha256": "ccb98ff5ff9bd4182ff1b94b7acf26da1d959f6ffef29bbed5eefd539f0e8284",
-      "wall_clock": 1796066113.006266
+      "uptime": "2.01 0.00",
+      "urandom_sha256": "0d53afa76968df8ad7b3fd5f858c8c54d3f944488f2503c25a0d98e78ce98f8b",
+      "wall_clock": 1796080104.176846
     },
     "run2": {
       "cpu_count": 2,
       "hostname": "envfarm",
       "loadavg": "0.00 0.00 0.00 1/1 1",
       "mode": "hoststate",
-      "monotonic": 0.697930191,
+      "monotonic": 2.302546769,
       "pid1_comm": "python3",
-      "uptime": "0.70 0.00",
-      "urandom_sha256": "76de794d210c871f9eb4477ccd9d0f5a7d6f451775959eb6eab80f1c5dde5c58",
-      "wall_clock": 1796066113.9601638
+      "uptime": "2.31 0.00",
+      "urandom_sha256": "7d1595272a50203deccb0453804bf67cf9d9ea48906db4f9b01b25406219176b",
+      "wall_clock": 1796080107.6465096
     },
     "same": {
       "cpu_count": true,
@@ -172,6 +172,19 @@ $ sudo bin/envfarm-linux-arm64 probe -runtime runsc
       "urandom_sha256": false,
       "wall_clock": false
     }
+  },
+  "inodefill": {
+    "exit": 137,
+    "output": "",
+    "timed_out": true,
+    "usage": {
+      "CPU": 5024792000,
+      "PeakMemory": 32104448,
+      "OOMKills": 0,
+      "PeakPids": 21,
+      "DiskBytes": 0
+    },
+    "wall_ms": 20176
   },
   "isolation": {
     "connect_host_listener_127.0.0.1:18162": "ECONNREFUSED",
@@ -197,18 +210,18 @@ $ sudo bin/envfarm-linux-arm64 probe -runtime runsc
   "memhog": {
     "exit": 137,
     "output": {
-      "allocated_mib": 32,
+      "allocated_mib": 48,
       "mode": "memhog"
     },
     "timed_out": false,
     "usage": {
-      "CPU": 830999000,
+      "CPU": 632784000,
       "PeakMemory": 67108864,
       "OOMKills": 1,
       "PeakPids": 21,
       "DiskBytes": 0
     },
-    "wall_ms": 3304
+    "wall_ms": 2475
   },
   "runtime": "runsc",
   "snapshot": "7669752b40f2b102aa1c31992821be9d6dc153b35080fa50cb5cc0ae6ee96872",
@@ -217,24 +230,24 @@ $ sudo bin/envfarm-linux-arm64 probe -runtime runsc
   "spin": {
     "exit": 0,
     "output": {
-      "cpu_s": 1.85,
-      "cpu_share": 0.62,
+      "cpu_s": 1.84,
+      "cpu_share": 0.61,
       "mode": "spin",
       "wall_s": 3
     },
     "timed_out": false,
     "usage": {
-      "CPU": 1044742000,
-      "PeakMemory": 17395712,
+      "CPU": 1296217000,
+      "PeakMemory": 17281024,
       "OOMKills": 0,
       "PeakPids": 21,
       "DiskBytes": 0
     },
-    "wall_ms": 4122
+    "wall_ms": 5143
   },
   "timeout": {
-    "exit": 137,
+    "exit": 128,
     "timed_out": true,
-    "wall_ms": 1094
+    "wall_ms": 1011
   }
 }
