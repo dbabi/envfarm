@@ -1,0 +1,40 @@
+runtimes	Run go test -c -o bin/runtime.test ./internal/runtime	﻿2026-11-30T21:35:58.8467258Z ##[group]Run go test -c -o bin/runtime.test ./internal/runtime
+runtimes	Run go test -c -o bin/runtime.test ./internal/runtime	2026-11-30T21:35:58.8468054Z ^[[36;1mgo test -c -o bin/runtime.test ./internal/runtime^[[0m
+runtimes	Run go test -c -o bin/runtime.test ./internal/runtime	2026-11-30T21:35:58.8491225Z shell: /usr/bin/bash -e {0}
+runtimes	Run go test -c -o bin/runtime.test ./internal/runtime	2026-11-30T21:35:58.8491586Z env:
+runtimes	Run go test -c -o bin/runtime.test ./internal/runtime	2026-11-30T21:35:58.8491874Z   GOTOOLCHAIN: local
+runtimes	Run go test -c -o bin/runtime.test ./internal/runtime	2026-11-30T21:35:58.8492211Z ##[endgroup]
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8557701Z --- PASS: TestOCIForkExecClose (1.63s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8558170Z     --- PASS: TestOCIForkExecClose/runc (0.49s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8558675Z     --- PASS: TestOCIForkExecClose/crun (0.43s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8559107Z     --- PASS: TestOCIForkExecClose/runsc (0.65s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8559955Z --- PASS: TestOCIMissingBinaryIsInfra (1.31s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8560698Z --- PASS: TestOCIBadRootfsIsInfra (0.09s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8561465Z --- PASS: TestSpecIsLockedDown (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8562756Z --- PASS: TestSeccompDeniesEscapePrimitives (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8563593Z --- PASS: TestSeccompSocketFamilies (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8564353Z --- PASS: TestEnvOverrides (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8565341Z --- PASS: TestNew (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8566016Z --- PASS: TestCapped (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8566692Z --- PASS: TestTailKeepsTheEnd (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8567370Z --- PASS: TestInfraErrorsAreMarked (0.00s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8568172Z --- PASS: TestFakeForkIsolatesCopies (0.03s)
+runtimes	runtime tests as root (runc, crun, runsc)	2026-11-30T21:36:06.8568527Z PASS
+runtimes	replay 40 seeds; runc and crun match the record, runsc does not diverge	﻿2026-11-30T21:36:06.8623542Z ##[group]Run go build -o bin/envfarm ./cmd/envfarm
+runtimes	replay 40 seeds; runc and crun match the record, runsc does not diverge	2026-11-30T21:36:06.8625161Z ^[[36;1mfields='[.seed,.outcome,.passed,.total,.steps,.trajectory_digest]'^[[0m
+runtimes	replay 40 seeds; runc and crun match the record, runsc does not diverge	2026-11-30T21:36:06.8630673Z ^[[36;1m# Every runsc episode is ok or oom: a tape-miss, policy-error, cpu-budget or timeout would mean the^[[0m
+runtimes	replay 40 seeds; runc and crun match the record, runsc does not diverge	2026-11-30T21:36:06.8633725Z ^[[36;1m  grep -qxF "$row" ci-record.txt || { echo "runsc ok episode diverged from the record: $row"; exit 1; }^[[0m
+runtimes	replay 40 seeds; runc and crun match the record, runsc does not diverge	2026-11-30T21:36:06.8634521Z ^[[36;1mdone < <(jq -c 'select(.outcome=="ok")|[.seed,.outcome,.passed,.total,.steps,.trajectory_digest]' ci-runsc/episodes.jsonl)^[[0m
+lint	Run go vet ./...	﻿2026-11-30T21:35:34.8101029Z ##[group]Run go vet ./...
+lint	Run go vet ./...	2026-11-30T21:35:34.8101699Z ^[[36;1mgo vet ./...^[[0m
+lint	Run go vet ./...	2026-11-30T21:35:34.8126750Z shell: /usr/bin/bash -e {0}
+lint	Run go vet ./...	2026-11-30T21:35:34.8127270Z env:
+lint	Run go vet ./...	2026-11-30T21:35:34.8127619Z   GOTOOLCHAIN: local
+lint	Run go vet ./...	2026-11-30T21:35:34.8127988Z ##[endgroup]
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	﻿2026-11-30T21:35:49.0287733Z ##[group]Run GOOS=darwin GOARCH=arm64 go vet ./...
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T21:35:49.0288256Z ^[[36;1mGOOS=darwin GOARCH=arm64 go vet ./...^[[0m
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T21:35:49.0310643Z shell: /usr/bin/bash -e {0}
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T21:35:49.0311018Z env:
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T21:35:49.0311382Z   GOTOOLCHAIN: local
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T21:35:49.0311707Z ##[endgroup]
+lint	Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...	﻿2026-11-30T21:36:02.2521556Z ##[group]Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...

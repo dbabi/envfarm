@@ -1,0 +1,40 @@
+unit (ubuntu-26.04)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T20:44:21.5966781Z You are in 'detached HEAD' state. You can look around, make experimental
+unit (ubuntu-26.04)	Run go vet ./...	﻿2026-11-30T20:44:23.1977551Z ##[group]Run go vet ./...
+unit (ubuntu-26.04)	Run go vet ./...	2026-11-30T20:44:23.1977954Z ^[[36;1mgo vet ./...^[[0m
+unit (ubuntu-26.04)	Run go vet ./...	2026-11-30T20:44:23.2017652Z shell: /usr/bin/bash -e {0}
+unit (ubuntu-26.04)	Run go vet ./...	2026-11-30T20:44:23.2017991Z env:
+unit (ubuntu-26.04)	Run go vet ./...	2026-11-30T20:44:23.2018234Z   GOTOOLCHAIN: local
+unit (ubuntu-26.04)	Run go vet ./...	2026-11-30T20:44:23.2018476Z ##[endgroup]
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	﻿2026-11-30T20:44:24.2106619Z ##[group]Run go test -race -count=1 ./...
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:24.2107022Z ^[[36;1mgo test -race -count=1 ./...^[[0m
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:24.2141613Z shell: /usr/bin/bash -e {0}
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:24.2141883Z env:
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:24.2142078Z   GOTOOLCHAIN: local
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:24.2142610Z ##[endgroup]
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:25.9021633Z ok  	envfarm/cmd/envfarm	1.044s
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:25.9440995Z ok  	envfarm/internal/cgroup	1.082s
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:26.2900393Z ok  	envfarm/internal/episode	1.332s
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:26.2901450Z ok  	envfarm/internal/fakemodel	1.017s
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:26.9190910Z ok  	envfarm/internal/report	1.016s
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:27.1939937Z ok  	envfarm/internal/runtime	1.048s
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:27.4952034Z ok  	envfarm/internal/sched	1.112s
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:27.5116842Z ok  	envfarm/internal/snapshot	1.022s
+unit (ubuntu-26.04)	Run go test -race -count=1 ./...	2026-11-30T20:44:28.3692719Z ok  	envfarm/internal/tape	1.103s
+lint	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-30T20:44:22.4828602Z You are in 'detached HEAD' state. You can look around, make experimental
+lint	Run go vet ./...	﻿2026-11-30T20:44:28.9821221Z ##[group]Run go vet ./...
+lint	Run go vet ./...	2026-11-30T20:44:28.9821521Z ^[[36;1mgo vet ./...^[[0m
+lint	Run go vet ./...	2026-11-30T20:44:28.9856148Z shell: /usr/bin/bash -e {0}
+lint	Run go vet ./...	2026-11-30T20:44:28.9856406Z env:
+lint	Run go vet ./...	2026-11-30T20:44:28.9856601Z   GOTOOLCHAIN: local
+lint	Run go vet ./...	2026-11-30T20:44:28.9856821Z ##[endgroup]
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	﻿2026-11-30T20:44:49.0730815Z ##[group]Run GOOS=darwin GOARCH=arm64 go vet ./...
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T20:44:49.0731221Z ^[[36;1mGOOS=darwin GOARCH=arm64 go vet ./...^[[0m
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T20:44:49.0764732Z shell: /usr/bin/bash -e {0}
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T20:44:49.0764996Z env:
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T20:44:49.0765182Z   GOTOOLCHAIN: local
+lint	Run GOOS=darwin GOARCH=arm64 go vet ./...	2026-11-30T20:44:49.0765393Z ##[endgroup]
+lint	Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...	﻿2026-11-30T20:45:04.2511998Z ##[group]Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+lint	Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...	2026-11-30T20:45:04.2512515Z ^[[36;1mgo run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...^[[0m
+lint	Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...	2026-11-30T20:45:04.2547034Z shell: /usr/bin/bash -e {0}
+lint	Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...	2026-11-30T20:45:04.2547308Z env:
+lint	Run go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...	2026-11-30T20:45:04.2547506Z   GOTOOLCHAIN: local
