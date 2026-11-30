@@ -1,0 +1,1 @@
+$ sudo ./bin/envfarm-linux-arm64 run -n 200 -tapes tasks/fixtest/tapes -out results/runs/sweep-runc-4 -runtime runc -mode replay -slots 4 -capacity-mem 256 -capacity-cpu 1000

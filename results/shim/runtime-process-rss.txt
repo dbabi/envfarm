@@ -1,0 +1,4 @@
+$ ps -eo rss=,comm=   every 250 ms during: ./bin/envfarm-linux-arm64 run -n 32 -tapes tasks/fixtest/tapes -runtime RT -mode replay
+runc: 30 runtime processes at the busiest sample, 786 MiB RSS in total, 26.2 MiB per process
+crun: 21 runtime processes at the busiest sample, 49 MiB RSS in total, 2.4 MiB per process
+runsc: 32 runtime processes at the busiest sample, 191 MiB RSS in total, 6.0 MiB per process

@@ -1,0 +1,5 @@
+snapshot /var/lib/envfarm/snapshots/fixtest/rootfs (digest 7669752b40f2, 57 ms)
+50/200 done
+100/200 done
+150/200 done
+200/200 done

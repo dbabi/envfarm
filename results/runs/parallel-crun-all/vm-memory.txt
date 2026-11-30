@@ -1,0 +1,4 @@
+$ while :; do free -m | awk '/^Mem:/ {print $3}'; sleep 1; done   (VM memory used in MiB, once a second during the run)
+samples: 17
+peak used MiB: 3013
+VM total MiB: 5901

@@ -1,0 +1,28 @@
+GOOS=linux GOARCH=arm64 go test -c -o bin/runtime.test ./internal/runtime
+set -o pipefail; limactl shell envfarm -- sudo sh -c 'cd internal/runtime && ENVFARM_SNAPSHOT=/var/lib/envfarm/snapshots/fixtest/rootfs ../../bin/runtime.test -test.count=1 -test.v' | grep -E '^(=== RUN|--- |PASS|FAIL|ok)|_test.go'
+=== RUN   TestOCIForkExecClose
+=== RUN   TestOCIForkExecClose/runc
+=== RUN   TestOCIForkExecClose/crun
+=== RUN   TestOCIForkExecClose/runsc
+--- PASS: TestOCIForkExecClose (1.54s)
+=== RUN   TestOCIMissingBinaryIsInfra
+--- PASS: TestOCIMissingBinaryIsInfra (0.06s)
+=== RUN   TestOCIBadRootfsIsInfra
+--- PASS: TestOCIBadRootfsIsInfra (0.08s)
+=== RUN   TestSpecIsLockedDown
+--- PASS: TestSpecIsLockedDown (0.00s)
+=== RUN   TestSeccompDeniesEscapePrimitives
+--- PASS: TestSeccompDeniesEscapePrimitives (0.00s)
+=== RUN   TestEnvOverrides
+--- PASS: TestEnvOverrides (0.00s)
+=== RUN   TestNew
+--- PASS: TestNew (0.00s)
+=== RUN   TestCapped
+--- PASS: TestCapped (0.00s)
+=== RUN   TestTailKeepsTheEnd
+--- PASS: TestTailKeepsTheEnd (0.00s)
+=== RUN   TestInfraErrorsAreMarked
+--- PASS: TestInfraErrorsAreMarked (0.00s)
+=== RUN   TestFakeForkIsolatesCopies
+--- PASS: TestFakeForkIsolatesCopies (0.03s)
+PASS

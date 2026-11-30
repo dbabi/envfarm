@@ -1,0 +1,1 @@
+$ sudo ./bin/envfarm-linux-arm64 run -n 200 -tapes tasks/fixtest/tapes -out results/runs/rep-runsc-3 -runtime runsc -mode replay

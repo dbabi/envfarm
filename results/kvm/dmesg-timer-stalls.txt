@@ -1,0 +1,3 @@
+$ sudo dmesg | grep -E "hrtimer|period too short"   (VM, during replay-runsc-kvm-1)
+[  559.069303] hrtimer: interrupt took 239003959 ns
+[  564.933319] cfs_period_timer[cpu3]: period too short, scaling up (new cfs_period_us = 200000, cfs_quota_us = 50000)

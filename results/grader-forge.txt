@@ -1,0 +1,18 @@
+Grader forge check, made by hack/grader-forge.sh on the Mac with a CPython 3.12 that uses the Linux user-site
+layout, close to the snapshot's Alpine Python 3.12.16. The graders' paths point at a copy under /tmp/envfarm-forge.
+
+1. Honest: the shipped buggy stats.py
+   before the review: {"passed": 5, "total": 9}
+   now:               {"passed": 5, "total": 9}
+
+2. Shadow modules: the policy adds a one-test test_visible.py and test_hidden.py to the repo
+   before the review: {"passed": 2, "total": 2}
+   now:               {"passed": 5, "total": 9}
+
+3. User site: the policy writes a .pth into its home's user site that prints a perfect score and exits
+   before the review: {"passed": 9, "total": 9}
+   now:               {"passed": 5, "total": 9}
+
+4. Bytecode: the policy leaves a fixed stats.py's bytecode in /work/repo/__pycache__ and the buggy source in place
+   before the review: {"passed": 9, "total": 9}
+   now:               {"passed": 5, "total": 9}

@@ -1,0 +1,22 @@
+# Lima VM for envfarm: the Linux host that runs runc, crun and gVisor (runsc).
+# Sized to share the Mac with other VMs: at most 4 vCPUs and 6 GiB.
+base:
+  - template:_images/ubuntu-26.04
+vmType: vz
+nestedVirtualization: true
+cpus: 4
+memory: 6GiB
+disk: 30GiB
+ssh:
+  # Lima's ssh forward on 127.0.0.1; envfarm keeps its listeners in 18160-18169.
+  localPort: 18160
+mounts:
+  - location: "@ENVFARM_DIR@"
+    writable: true
+containerd:
+  system: false
+  user: false
+portForwards:
+  - guestIPMustBeZero: false
+    ignore: true
+    guestPortRange: [1, 65535]

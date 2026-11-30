@@ -1,0 +1,2 @@
+$ go test -race -count=300 ./internal/sched/
+ok  	envfarm/internal/sched	31.412s

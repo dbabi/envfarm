@@ -1,0 +1,40 @@
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/replay-runc-1/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/replay-runc-2/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/replay-crun/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/replay-runsc/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/parallel-crun-all/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/sweep-runc-4/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/sweep-runc-8/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/sweep-runc-16/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/sweep-runc-32/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/sweep-runc-64/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/sweep-runc-128/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-runc-1/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-crun-1/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-runsc-1/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-runc-2/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-crun-2/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-runsc-2/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-runc-3/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-crun-3/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}
+$ ./bin/envfarm-linux-arm64 compare results/runs/record-runc/episodes.jsonl results/runs/rep-runsc-3/episodes.jsonl
+{"common":200,"same":200,"different":null,"only_a":0,"only_b":0}

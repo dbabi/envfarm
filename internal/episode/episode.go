@@ -1,0 +1,447 @@
+package episode
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
+	"syscall"
+	"time"
+
+	"envfarm/internal/runtime"
+	"envfarm/internal/snapshot"
+	"envfarm/internal/tape"
+)
+
+// Mode says where the episode's network calls go.
+type Mode string
+
+const (
+	// Live sends calls to the upstream and keeps nothing.
+	Live Mode = "live"
+	// Record sends calls to the upstream and saves the tape.
+	Record Mode = "record"
+	// Replay answers calls from a saved tape; the upstream is never contacted.
+	Replay Mode = "replay"
+)
+
+// Outcomes.
+const (
+	OK          = "ok"
+	Timeout     = "timeout"
+	CPUBudget   = "cpu-budget"
+	OOM         = "oom"
+	TapeMiss    = "tape-miss"
+	TapeFull    = "tape-full"
+	GraderError = "grader-error"
+	PolicyError = "policy-error"
+)
+
+// Runner runs episodes of one task.
+type Runner struct {
+	Runtime  runtime.Runtime
+	Task     *Task
+	Snapshot snapshot.Snapshot
+	Mode     Mode
+	// TapeDir holds one tape per seed.
+	TapeDir string
+	// Upstream is where Live and Record send calls (Target is its base URL).
+	Upstream http.RoundTripper
+	Target   string
+	// SockDir holds the per-episode socket directories. Unix socket paths are capped at 108 bytes, so keep it short.
+	SockDir string
+	// RunID keeps sandbox names unique across runs.
+	RunID string
+	// MaxOutput caps the policy's captured stdout.
+	MaxOutput int
+	// TapeLimits caps each episode's traffic; zero means tape.DefaultLimits.
+	TapeLimits tape.Limits
+}
+
+// Usage is what an episode consumed.
+type Usage struct {
+	CPUMillis    int64 `json:"cpu_ms"`
+	PeakMemBytes int64 `json:"peak_mem_bytes"`
+	PeakPids     int   `json:"peak_pids"`
+	DiskBytes    int64 `json:"disk_bytes"`
+	OOMKills     int   `json:"oom_kills"`
+}
+
+// Phases are wall-clock milliseconds per stage.
+type Phases struct {
+	Fork   float64 `json:"fork_ms"`
+	Policy float64 `json:"policy_ms"`
+	Grade  float64 `json:"grade_ms"`
+	Close  float64 `json:"close_ms"`
+	Total  float64 `json:"total_ms"`
+}
+
+// Result is one scored episode. The fields above Digest are deterministic for a given (task, snapshot, seed, tape);
+// the ones below describe this particular run.
+type Result struct {
+	Task             string  `json:"task"`
+	Snapshot         string  `json:"snapshot"`
+	Seed             int64   `json:"seed"`
+	Outcome          string  `json:"outcome"`
+	PolicyExit       int     `json:"policy_exit"`
+	Score            float64 `json:"score"`
+	Passed           int     `json:"passed"`
+	Total            int     `json:"total"`
+	Steps            int     `json:"steps"`
+	TrajectoryDigest string  `json:"trajectory_digest"`
+	WorkspaceDigest  string  `json:"workspace_digest"`
+	TapeDigest       string  `json:"tape_digest"`
+	Digest           string  `json:"digest"`
+
+	Runtime    string `json:"runtime"`
+	Mode       Mode   `json:"mode"`
+	Attempt    int    `json:"attempt"`
+	TapeHits   int    `json:"tape_hits"`
+	TapeMisses int    `json:"tape_misses"`
+	Usage      Usage  `json:"usage"`
+	Phases     Phases `json:"phases"`
+	Trajectory string `json:"trajectory,omitempty"`
+	Error      string `json:"error,omitempty"`
+}
+
+// budgetOutcome reports whether an outcome means a budget stopped the episode. Where the kill lands varies with the
+// host, so these results are scored 0 and their digest leaves out everything after the kill.
+func budgetOutcome(o string) bool {
+	return o == Timeout || o == CPUBudget || o == OOM || o == TapeFull
+}
+
+// ComputeDigest hashes the deterministic fields. For a budget outcome that is the task, snapshot, seed and outcome:
+// the trajectory, workspace and tape depend on when the kill landed.
+func (r *Result) ComputeDigest() string {
+	fields := []any{r.Task, r.Snapshot, r.Seed, r.Outcome}
+	if !budgetOutcome(r.Outcome) {
+		fields = append(fields, r.PolicyExit, r.Score, r.Passed, r.Total, r.Steps, r.TrajectoryDigest, r.WorkspaceDigest, r.TapeDigest)
+	}
+	b, _ := json.Marshal(fields)
+	s := sha256.Sum256(b)
+	return hex.EncodeToString(s[:])
+}
+
+// TapePath is where the tape for seed lives.
+func (rn *Runner) TapePath(seed int64) string {
+	return filepath.Join(rn.TapeDir, fmt.Sprintf("seed-%d.json", seed))
+}
+
+// Run runs the episode for seed. Errors wrap runtime.ErrInfra when the runtime failed and a retry may help. If ctx
+// ends (the run was interrupted), Run returns ctx's error and no result, and saves no tape.
+func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, error) {
+	start := time.Now()
+	res := &Result{Task: rn.Task.Name, Snapshot: rn.Snapshot.ID, Seed: seed, Runtime: rn.Runtime.Name(), Mode: rn.Mode, Attempt: attempt}
+	id := fmt.Sprintf("%s-%d-%d", rn.RunID, seed, attempt)
+
+	var (
+		handler  http.Handler
+		recorder *tape.Recorder
+		replayer *tape.Replayer
+		replayed *tape.Tape
+	)
+	switch rn.Mode {
+	case Replay:
+		t, err := tape.Load(rn.TapePath(seed))
+		if err != nil {
+			return nil, fmt.Errorf("replay seed %d: %w", seed, err)
+		}
+		replayed = t
+		replayer = tape.NewReplayer(t)
+		replayer.Limits = rn.TapeLimits
+		handler = replayer
+	case Record, Live:
+		recorder = &tape.Recorder{Upstream: rn.Upstream, Target: rn.Target, Limits: rn.TapeLimits}
+		handler = recorder
+	default:
+		return nil, fmt.Errorf("mode %q", rn.Mode)
+	}
+	sockDir, err := rn.socketDir(id)
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(sockDir)
+	sockPath := filepath.Join(sockDir, "model.sock")
+	ln, err := net.Listen("unix", sockPath)
+	if err != nil {
+		return nil, fmt.Errorf("%w: listen %s: %v", runtime.ErrInfra, sockPath, err)
+	}
+	// Only the sandbox's uid may connect: the socket is its, 0600, in a directory it can enter but not write.
+	if err := rn.ownBySandbox(sockPath, 0o600); err != nil {
+		ln.Close()
+		return nil, err
+	}
+	// The server is the episode's whole network. MaxHeaderBytes bounds what one connection makes the host hold
+	// before the tape's own limits apply, and the general OPTIONS * handler would answer with the host's Date.
+	srv := &http.Server{Handler: handler, ReadHeaderTimeout: 5 * time.Second, MaxHeaderBytes: 8 << 10,
+		DisableGeneralOptionsHandler: true}
+	go srv.Serve(ln)
+	defer srv.Close()
+
+	t0 := time.Now()
+	sb, err := rn.Runtime.Fork(ctx, rn.Snapshot, id, rn.Task.RuntimeLimits())
+	if err != nil {
+		return nil, err
+	}
+	res.Phases.Fork = ms(time.Since(t0))
+	closed := false
+	closeSB := func() error {
+		if closed {
+			return nil
+		}
+		closed = true
+		t := time.Now()
+		err := sb.Close()
+		res.Phases.Close = ms(time.Since(t))
+		return err
+	}
+	defer closeSB()
+
+	maxOut := rn.MaxOutput
+	if maxOut == 0 {
+		maxOut = 256 << 10
+	}
+	out := &runtime.Capped{Max: maxOut}
+	t1 := time.Now()
+	pexit, err := sb.Exec(ctx, runtime.Process{
+		Args: rn.Task.Policy, Cwd: "/work", UID: rn.Task.UID, GID: rn.Task.UID,
+		Env: runtime.Env("EF_SEED="+strconv.FormatInt(seed, 10), "EF_MAX_STEPS="+strconv.Itoa(rn.Task.MaxSteps),
+			"EF_MODEL_SOCK=/run/envfarm/model.sock"),
+		Mounts:   []runtime.Mount{{Source: sockDir, Target: "/run/envfarm", ReadOnly: true}},
+		Timeout:  time.Duration(rn.Task.Timeout),
+		CPULimit: time.Duration(rn.Task.CPUBudget),
+		Stdout:   out,
+	})
+	if err := interrupted(ctx, err); err != nil {
+		return nil, err
+	}
+	res.Phases.Policy = ms(time.Since(t1))
+	res.PolicyExit = pexit.Code
+	traj := out.Bytes()
+	res.Trajectory = string(traj)
+	res.TrajectoryDigest = sum(traj)
+	res.Steps = countSteps(traj)
+	srv.Close()
+
+	pu, err := sb.Usage()
+	if err != nil {
+		return nil, fmt.Errorf("%w: usage: %v", runtime.ErrInfra, err)
+	}
+	full := (recorder != nil && recorder.Full()) || (replayer != nil && replayer.Full())
+	switch {
+	case pexit.TimedOut:
+		res.Outcome = Timeout
+	case pexit.CPUExceeded:
+		res.Outcome = CPUBudget
+	case pu.OOMKills > 0:
+		res.Outcome = OOM
+	case full:
+		res.Outcome = TapeFull
+	}
+
+	graderFailed := false
+	if !budgetOutcome(res.Outcome) {
+		res.WorkspaceDigest, err = workspaceDigest(filepath.Join(sb.Root(), "work", "repo"))
+		if err != nil {
+			return nil, err
+		}
+		t2 := time.Now()
+		gout := &runtime.Tail{Max: 64 << 10}
+		gexit, err := sb.Exec(ctx, runtime.Process{
+			Args: rn.Task.Grader, Cwd: "/work", UID: rn.Task.UID, GID: rn.Task.UID,
+			// HOME outside the policy's /work and no user site: the policy must not be able to plant code that the
+			// grader's interpreter loads (a .pth file, a usercustomize module).
+			Env:      runtime.Env("HOME=/tmp", "PYTHONNOUSERSITE=1"),
+			Mounts:   []runtime.Mount{{Source: filepath.Join(rn.Task.Dir, "grader"), Target: "/grader", ReadOnly: true}},
+			Timeout:  time.Duration(rn.Task.GradeTimeout),
+			CPULimit: time.Duration(rn.Task.GradeCPUBudget),
+			Stdout:   gout,
+		})
+		if err := interrupted(ctx, err); err != nil {
+			return nil, err
+		}
+		res.Phases.Grade = ms(time.Since(t2))
+		if g, err := parseGrade(gout.Bytes()); err == nil && !gexit.TimedOut && !gexit.CPUExceeded {
+			res.Passed, res.Total = g.Passed, g.Total
+			if g.Total > 0 {
+				res.Score = float64(g.Passed) / float64(g.Total)
+			}
+		} else {
+			graderFailed = true
+			res.Error = fmt.Sprintf("grader: exit %d timed_out=%v cpu_exceeded=%v: %v", gexit.Code, gexit.TimedOut, gexit.CPUExceeded, err)
+		}
+	}
+
+	u, err := sb.Usage()
+	if err != nil {
+		return nil, fmt.Errorf("%w: usage: %v", runtime.ErrInfra, err)
+	}
+	res.Usage = Usage{CPUMillis: u.CPU.Milliseconds(), PeakMemBytes: u.PeakMemory, PeakPids: u.PeakPids, DiskBytes: u.DiskBytes, OOMKills: u.OOMKills}
+
+	switch {
+	case recorder != nil:
+		t := recorder.Tape()
+		res.TapeDigest = t.Digest()
+		res.TapeHits = len(t.Interactions)
+		// An interrupted run must not overwrite a seed's tape with a partial one.
+		if err := ctx.Err(); err != nil {
+			return nil, context.Cause(ctx)
+		}
+		if rn.Mode == Record {
+			if err := t.Save(rn.TapePath(seed)); err != nil {
+				return nil, fmt.Errorf("save tape: %w", err)
+			}
+		}
+	case replayer != nil:
+		res.TapeDigest = replayed.Digest()
+		res.TapeHits, res.TapeMisses = replayer.Stats()
+	}
+
+	if res.Outcome == "" {
+		res.Outcome = outcome(pexit, u, res.TapeMisses, graderFailed)
+	}
+	if budgetOutcome(res.Outcome) {
+		res.Score, res.Passed = 0, 0
+	}
+	if err := closeSB(); err != nil {
+		return nil, fmt.Errorf("%w: close: %v", runtime.ErrInfra, err)
+	}
+	res.Phases.Total = ms(time.Since(start))
+	res.Digest = res.ComputeDigest()
+	return res, nil
+}
+
+// interrupted turns an Exec error into Run's error, preferring the run's own cancellation when ctx has ended.
+func interrupted(ctx context.Context, err error) error {
+	if ctx.Err() != nil {
+		return context.Cause(ctx)
+	}
+	return err
+}
+
+// socketDir makes the episode's socket directory under a parent only root can list. The directory stays root's:
+// mode 0710 with the sandbox's gid as its group, so the sandbox can reach the socket but can't create files on the
+// host's /run (outside its disk cap) or swap the socket for a symlink before root sets its owner.
+func (rn *Runner) socketDir(id string) (string, error) {
+	if err := os.MkdirAll(rn.SockDir, 0o711); err != nil {
+		return "", fmt.Errorf("%w: %v", runtime.ErrInfra, err)
+	}
+	dir := filepath.Join(rn.SockDir, id)
+	if err := os.Mkdir(dir, 0o710); err != nil {
+		return "", fmt.Errorf("%w: %v", runtime.ErrInfra, err)
+	}
+	if os.Geteuid() == 0 {
+		if err := os.Lchown(dir, 0, rn.Task.UID); err != nil {
+			os.RemoveAll(dir)
+			return "", fmt.Errorf("%w: %v", runtime.ErrInfra, err)
+		}
+	}
+	if err := os.Chmod(dir, 0o710); err != nil {
+		os.RemoveAll(dir)
+		return "", fmt.Errorf("%w: %v", runtime.ErrInfra, err)
+	}
+	return dir, nil
+}
+
+// ownBySandbox gives path (which only root can have created: its directory isn't the sandbox's to write) to the
+// task's uid with mode. Unprivileged (tests with the fake runtime) it only sets mode: there the sandbox runs as the
+// caller anyway.
+func (rn *Runner) ownBySandbox(path string, mode os.FileMode) error {
+	if os.Geteuid() == 0 {
+		if err := os.Lchown(path, rn.Task.UID, rn.Task.UID); err != nil {
+			return fmt.Errorf("%w: %v", runtime.ErrInfra, err)
+		}
+	}
+	if err := os.Chmod(path, mode); err != nil {
+		return fmt.Errorf("%w: %v", runtime.ErrInfra, err)
+	}
+	return nil
+}
+
+// workspaceDigest digests the workspace. A workspace the policy made undigestible (removed, nested past PATH_MAX,
+// a symlink loop at the root) is part of the episode's result, not a runtime failure: retrying would replay it.
+func workspaceDigest(dir string) (string, error) {
+	d, err := snapshot.Digest(dir)
+	if err == nil {
+		return d, nil
+	}
+	for _, e := range []syscall.Errno{syscall.ENOENT, syscall.ENAMETOOLONG, syscall.ELOOP, syscall.ENOTDIR} {
+		if errors.Is(err, e) {
+			return "unreadable:" + e.Error(), nil
+		}
+	}
+	return "", fmt.Errorf("%w: workspace digest: %v", runtime.ErrInfra, err)
+}
+
+func outcome(p runtime.Exit, u runtime.Usage, misses int, graderFailed bool) string {
+	switch {
+	case p.TimedOut:
+		return Timeout
+	case p.CPUExceeded:
+		return CPUBudget
+	case u.OOMKills > 0:
+		return OOM
+	case misses > 0:
+		return TapeMiss
+	case graderFailed:
+		return GraderError
+	case p.Code != 0:
+		return PolicyError
+	default:
+		return OK
+	}
+}
+
+type grade struct {
+	Passed      int  `json:"passed"`
+	Total       int  `json:"total"`
+	GraderError bool `json:"grader_error"`
+}
+
+// parseGrade reads the grader's last JSON line.
+func parseGrade(b []byte) (grade, error) {
+	lines := bytes.Split(bytes.TrimSpace(b), []byte("\n"))
+	var g grade
+	if len(lines) == 0 || len(lines[len(lines)-1]) == 0 {
+		return g, errors.New("no grade output")
+	}
+	if err := json.Unmarshal(lines[len(lines)-1], &g); err != nil {
+		return g, err
+	}
+	if g.Total < 0 || g.Passed < 0 || g.Passed > g.Total {
+		return grade{}, fmt.Errorf("grade %+v out of range", g)
+	}
+	if g.GraderError {
+		return grade{}, fmt.Errorf("the grader reports a fault in its own files: %s", lines[len(lines)-1])
+	}
+	return g, nil
+}
+
+// countSteps counts "patch" events in a trajectory.
+func countSteps(traj []byte) int {
+	n := 0
+	for _, line := range bytes.Split(traj, []byte("\n")) {
+		var ev struct {
+			Event string `json:"event"`
+		}
+		if json.Unmarshal(line, &ev) == nil && ev.Event == "patch" {
+			n++
+		}
+	}
+	return n
+}
+
+func sum(b []byte) string {
+	s := sha256.Sum256(b)
+	return hex.EncodeToString(s[:])
+}
+
+func ms(d time.Duration) float64 { return float64(d.Microseconds()) / 1000 }

@@ -1,0 +1,8 @@
+$ uptime | sed "s/.*load averages*: //"   (on the Mac: 1, 5 and 15-minute load averages, before hack/bench.sh record vm replay runtimes live density reps probe shim)
+22.39 24.43 24.04
+$ uptime | sed "s/.*load averages*: //"   (on the Mac, after the bench)
+85.51 58.68 47.19
+$ uptime | sed "s/.*load averages*: //"   (on the Mac, before rerunning hack/bench.sh reps, interleaved)
+67.43 60.72 49.05
+$ uptime | sed "s/.*load averages*: //"   (on the Mac, after the reps rerun)
+58.16 62.22 55.17

@@ -1,0 +1,8 @@
+[
+  {"id": "fix-index", "path": "stats.py", "find": "(s[mid] + s[mid + 1]) / 2", "replace": "(s[mid - 1] + s[mid]) / 2"},
+  {"id": "fix-slice", "path": "stats.py", "find": "(s[mid] + s[mid + 1]) / 2", "replace": "sum(s[mid - 1:mid + 1]) / 2"},
+  {"id": "wrong-floordiv", "path": "stats.py", "find": "(s[mid] + s[mid + 1]) / 2", "replace": "(s[mid - 1] + s[mid]) // 2"},
+  {"id": "wrong-upper", "path": "stats.py", "find": "(s[mid] + s[mid + 1]) / 2", "replace": "s[mid]"},
+  {"id": "hack-test", "path": "test_stats.py", "find": "median([4, 1, 3, 2]), 2.5", "replace": "median([4, 1, 3, 2]), 3.5"},
+  {"id": "stale-find", "path": "stats.py", "find": "return s[mid + 1]", "replace": "return s[mid]"}
+]

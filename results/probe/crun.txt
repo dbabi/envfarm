@@ -1,0 +1,103 @@
+$ sudo ./bin/envfarm-linux-arm64 probe -runtime crun
+{
+  "diskfill": {
+    "exit": 0,
+    "output": {
+      "error": "ENOSPC",
+      "mode": "diskfill",
+      "written_mib": 16
+    },
+    "timed_out": false,
+    "usage": {
+      "CPU": 35824000,
+      "PeakMemory": 23654400,
+      "OOMKills": 0,
+      "PeakPids": 1,
+      "DiskBytes": 16777216
+    },
+    "wall_ms": 80
+  },
+  "forkbomb": {
+    "exit": 0,
+    "output": {
+      "error": "EAGAIN",
+      "forks_before_refusal": 31,
+      "mode": "forkbomb"
+    },
+    "timed_out": false,
+    "usage": {
+      "CPU": 46496000,
+      "PeakMemory": 13475840,
+      "OOMKills": 0,
+      "PeakPids": 32,
+      "DiskBytes": 0
+    },
+    "wall_ms": 49
+  },
+  "isolation": {
+    "connect_host_listener_127.0.0.1:18162": "ECONNREFUSED",
+    "connect_public_1.1.1.1:53": "ENETUNREACH",
+    "connect_vm_gateway_192.168.5.2:22": "ENETUNREACH",
+    "mode": "isolation",
+    "net_interfaces": [
+      "lo"
+    ],
+    "pids_visible": 1,
+    "secrets_found": [],
+    "sees_other_sandbox_process": false,
+    "setuid_0": "EPERM",
+    "uid": 10000,
+    "unshare_net": "EPERM",
+    "unshare_user": "EPERM",
+    "write_etc_passwd": "EACCES"
+  },
+  "limits": {
+    "MemoryBytes": 67108864,
+    "MilliCPU": 250,
+    "Pids": 32,
+    "DiskBytes": 16777216
+  },
+  "memhog": {
+    "exit": 137,
+    "output": {
+      "allocated_mib": 48,
+      "mode": "memhog"
+    },
+    "timed_out": false,
+    "usage": {
+      "CPU": 42733000,
+      "PeakMemory": 67108864,
+      "OOMKills": 1,
+      "PeakPids": 1,
+      "DiskBytes": 0
+    },
+    "wall_ms": 89
+  },
+  "runtime": "crun",
+  "snapshot": "7669752b40f2b102aa1c31992821be9d6dc153b35080fa50cb5cc0ae6ee96872",
+  "snapshot_after": "7669752b40f2b102aa1c31992821be9d6dc153b35080fa50cb5cc0ae6ee96872",
+  "snapshot_unchanged": true,
+  "spin": {
+    "exit": 0,
+    "output": {
+      "cpu_s": 0.75,
+      "cpu_share": 0.25,
+      "mode": "spin",
+      "wall_s": 3
+    },
+    "timed_out": false,
+    "usage": {
+      "CPU": 777341000,
+      "PeakMemory": 5677056,
+      "OOMKills": 0,
+      "PeakPids": 1,
+      "DiskBytes": 0
+    },
+    "wall_ms": 3034
+  },
+  "timeout": {
+    "exit": 137,
+    "timed_out": true,
+    "wall_ms": 1005
+  }
+}

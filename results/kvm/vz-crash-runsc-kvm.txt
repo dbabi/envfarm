@@ -1,0 +1,6 @@
+$ grep -n "VirtualMachineStateError" -B2 -A2 ~/.lima/envfarm/ha.stderr.log   (Lima hostagent log on the Mac)   (timestamps shown without their UTC offset)
+738-{"level":"debug","msg":"Stopping udp proxy (read udp 91.189.91.113:123: i/o timeout)","time":"2026-11-29T19:22:57"}
+739-{"level":"debug","msg":"Time sync: drift -41ms within threshold","time":"2026-11-29T19:23:07"}
+740:{"level":"debug","msg":"[VZ] - vm state change: `VirtualMachineStateError`","time":"2026-11-29T19:23:08"}
+741-{"error":"rpc error: code = Unavailable desc = error reading from server: EOF","level":"warning","msg":"guest agent events closed unexpectedly","time":"2026-11-29T19:23:09"}
+742-{"error":"rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: Error Domain=VZErrorDomain Code=3 Description=\\\"Invalid virtual machine state. The virtual machine is no longer live.\\\" UserInfo={\\n    NSLocalizedFailure = \\\"Invalid virtual machine state.\\\";\\n    NSLocalizedFailureReason = \\\"The virtual machine is no longer live.\\\";\\n}\"",

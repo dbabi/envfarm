@@ -1,0 +1,95 @@
+$ sudo ./bin/envfarm-linux-arm64 probe -runtime runsc-kvm
+{
+  "diskfill": {
+    "exit": 0,
+    "output": {
+      "error": "ENOSPC",
+      "mode": "diskfill",
+      "written_mib": 16
+    },
+    "timed_out": false,
+    "usage": {
+      "CPU": 2585720000,
+      "PeakMemory": 33263616,
+      "OOMKills": 0,
+      "PeakPids": 18,
+      "DiskBytes": 16777216
+    },
+    "wall_ms": 10234
+  },
+  "forkbomb": {
+    "exit": 137,
+    "output": "",
+    "timed_out": false,
+    "usage": {
+      "CPU": 2601171000,
+      "PeakMemory": 67108864,
+      "OOMKills": 1,
+      "PeakPids": 19,
+      "DiskBytes": 0
+    },
+    "wall_ms": 10328
+  },
+  "isolation": {
+    "connect_host_loopback_model_127.0.0.1:18161": "ECONNREFUSED",
+    "connect_public_1.1.1.1:53": "ENETUNREACH",
+    "connect_vm_gateway_192.168.5.2:22": "ENETUNREACH",
+    "mode": "isolation",
+    "net_interfaces": [],
+    "pids_visible": 1,
+    "secrets_found": [],
+    "sees_other_sandbox_process": false,
+    "setuid_0": "EPERM",
+    "uid": 10000,
+    "unshare_net": "EPERM",
+    "unshare_user": "EPERM",
+    "write_etc_passwd": "EACCES"
+  },
+  "limits": {
+    "MemoryBytes": 67108864,
+    "MilliCPU": 250,
+    "Pids": 32,
+    "DiskBytes": 16777216
+  },
+  "memhog": {
+    "exit": 137,
+    "output": {
+      "allocated_mib": 48,
+      "mode": "memhog"
+    },
+    "timed_out": false,
+    "usage": {
+      "CPU": 4449645000,
+      "PeakMemory": 67108864,
+      "OOMKills": 1,
+      "PeakPids": 18,
+      "DiskBytes": 0
+    },
+    "wall_ms": 17820
+  },
+  "runtime": "runsc-kvm",
+  "snapshot": "eb52abe24d7ed0ccac109512b02860a5843cc374332400454f58b7796796e7a3",
+  "spin": {
+    "exit": 0,
+    "output": {
+      "cpu_s": 2.41,
+      "cpu_share": 0.8,
+      "mode": "spin",
+      "wall_s": 3
+    },
+    "timed_out": false,
+    "usage": {
+      "CPU": 2680048000,
+      "PeakMemory": 15323136,
+      "OOMKills": 0,
+      "PeakPids": 18,
+      "DiskBytes": 0
+    },
+    "wall_ms": 10635
+  },
+  "timeout": {
+    "exit": 137,
+    "timed_out": true,
+    "wall_ms": 1107
+  }
+}

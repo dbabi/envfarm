@@ -1,0 +1,1 @@
+$ sudo ./bin/envfarm-linux-arm64 run -n 40 -tapes tasks/fixtest/tapes -out results/runs/kvm-runsc-kvm-slots1 -runtime runsc-kvm -mode replay -slots 1

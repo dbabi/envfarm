@@ -1,0 +1,84 @@
+# Unit tests on arm64 and amd64, lint, and the real-runtime tests as root on the arm64 runner (the snapshot build
+# pins an aarch64 Alpine image). It first runs when the repo is pushed.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: {os: [ubuntu-26.04, ubuntu-26.04-arm]}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: {go-version-file: go.mod, cache-dependency-path: go.mod} # no go.sum: the module has no dependencies
+      - run: go vet ./...
+      # -count=1, so a cached pass is not a run
+      - run: go test -race -count=1 ./...
+  runtimes:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: {go-version-file: go.mod, cache-dependency-path: go.mod} # no go.sum: the module has no dependencies
+      - run: sudo apt-get update && sudo apt-get install -y runc crun
+      - run: sudo hack/build-snapshot.sh
+      - run: go test -c -o bin/runtime.test ./internal/runtime
+      # a skip here means the runtime tests didn't run, which fails the step
+      - name: runtime tests as root (runc, crun)
+        run: |
+          cd internal/runtime
+          sudo ENVFARM_SNAPSHOT=/var/lib/envfarm/snapshots/fixtest/rootfs ENVFARM_RUNTIMES="runc crun" \
+            ../../bin/runtime.test -test.count=1 -test.v > ../../runtime-root.log 2>&1 || { cat ../../runtime-root.log; exit 1; }
+          cat ../../runtime-root.log
+          if grep -- '--- SKIP' ../../runtime-root.log; then echo 'runtime tests skipped' >&2; exit 1; fi
+      # Replays the committed tapes twice, on runc and on crun: every episode must end ok (a tape miss would end it
+      # tape-miss) and the two runs must give the same digest for every seed.
+      - name: replay 40 seeds on runc and crun, compare
+        run: |
+          go build -o bin/envfarm ./cmd/envfarm
+          sudo bin/envfarm run -runtime runc -mode replay -n 40 -out ci-runc
+          sudo bin/envfarm run -runtime crun -mode replay -n 40 -out ci-crun
+          test "$(grep -c '"outcome":"ok"' ci-runc/episodes.jsonl)" = 40
+          bin/envfarm compare ci-runc/episodes.jsonl ci-crun/episodes.jsonl
+          # the snapshot built here has its own digest, so check the scored fields against the committed record
+          fields='[.seed,.outcome,.passed,.total,.steps,.trajectory_digest]'
+          head -n 40 results/runs/record-runc/episodes.jsonl | jq -c "$fields" > ci-record.txt
+          jq -c "$fields" ci-runc/episodes.jsonl > ci-runc.txt
+          diff ci-record.txt ci-runc.txt
+  # the ruleset requires a check named test; this one passes only if every unit leg and the runtime job passed
+  test:
+    needs: [unit, runtimes]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - run: test "$UNIT" = success && test "$RUNTIMES" = success
+        env: {UNIT: '${{ needs.unit.result }}', RUNTIMES: '${{ needs.runtimes.result }}'}
+  lint:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: {go-version-file: go.mod, cache-dependency-path: .github/workflows/ci.yml} # the tool versions live here
+      - run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: gofmt
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+      - run: go vet ./...
+      # the Mac builds envfarm too (oci_other.go): a Runtime change made only for Linux must not break it
+      - run: GOOS=darwin GOARCH=arm64 go vet ./...
+      - run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - run: shellcheck hack/*.sh
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...

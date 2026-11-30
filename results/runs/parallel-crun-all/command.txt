@@ -1,0 +1,1 @@
+$ sudo ./bin/envfarm-linux-arm64 run -n 200 -tapes tasks/fixtest/tapes -out results/runs/parallel-crun-all -runtime crun -mode replay -slots 200 -capacity-mem 12800 -capacity-cpu 50000

@@ -1,0 +1,25 @@
+{
+  "name": "fixtest",
+  "policy": [
+    "python3",
+    "/opt/envfarm/policy.py"
+  ],
+  "grader": [
+    "python3",
+    "-I",
+    "-B",
+    "/grader/grade.py"
+  ],
+  "max_steps": 4,
+  "cpu_budget": "30s",
+  "grade_cpu_budget": "15s",
+  "timeout": "300s",
+  "grade_timeout": "120s",
+  "uid": 10000,
+  "limits": {
+    "memory_mib": 64,
+    "milli_cpu": 250,
+    "pids": 32,
+    "disk_mib": 16
+  }
+}
