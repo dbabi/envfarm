@@ -286,3 +286,28 @@ credentials through agent-gateway (#33); v1 keeps one credential on the host sid
 grader's design changed after a five-lens review (ARCHITECTURE §8): the runner writes its header on its own
 descriptor before any policy code runs, the checker treats every runner byte as hostile, and no in-process grading
 mode stays in the binary. The same review found a record-mode retry bug from #45 (#57).
+
+## 25. The plan review reshaped the milestones before they landed
+Five lenses reviewed the v1 plan: whether a stranger can install, use and trust v1, whether each gate is checkable,
+order and effort, evidence and style, and scope. 60 findings held up ([REVIEWS.md](docs/design/REVIEWS.md)). What
+changed, and why:
+- **Release order.** A gate that times the download can't wait for the release, and v0.1.0 goes to outside users.
+  So signing (#55) moved into milestone 4, each release is first a signed pre-release whose download the gate times,
+  and the tarball carries everything the quickstart runs as root.
+- **A stranger's own task.** A task now gets its own snapshot (a `docker export` of its image) and a `workspace`
+  field; the stand-in speaks chat completions; an in-sandbox forwarder lets an unmodified SDK reach the tape; tape caps
+  move into task.json (#51, #52). Without these, no outside task could run, and the kill test would fail by design.
+- **A narrower promise.** The grade is unforgeable only for a checker that compares values a runner printed; a test
+  suite run in the policy's sandbox can still be forged, and the task guide says so. Only gVisor keeps a hostile
+  episode off the host kernel; runc and crun rely on the allowlist and user namespaces.
+- **The credential's limits come first.** The method and path allowlist (#32) moved into milestone 4, before the
+  first real key; the key goes only on allowlisted requests, and a response that echoes it is refused.
+- **Scope.** The startup work (#20, #23, #25, #26) moved to v2: v1 promises install and trust, not speed, and the
+  kill test decides whether any returns. vCPU steal (#10) moved into milestone 3, before #9's regeneration, which also
+  carries the tape and result format versions. Milestone 6 became density and scale, with streamed, resumable results
+  and a 10,000-episode soak (#61).
+- **The kill test has an issue** (#60, milestone 5): within 3 weeks of v0.1.0, and milestone 6 waits for its verdict.
+- **Gates are pass conditions,** each with numbers and an evidence path. A missed clause keeps its milestone open
+  until a later run passes, or until the owner changes the clause here, with the measured number.
+- **Needs you grew to ten:** the admin bypass on `main` (the ruleset lets admins skip the checks), loading the Mac on
+  purpose, reports in the owner's name, and publishing the escape probe.

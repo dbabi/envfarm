@@ -16,10 +16,10 @@ for doc in README.md STATUS.md DECISIONS.md SECURITY.md AGENTS.md docs/*.md docs
 		fi
 	done
 	# backticked results/ paths, from the repo root (the backticks are literal: nothing should expand). The plan's
-	# gates name the files planned work will produce, so it is exempt.
-	[ "$doc" = docs/design/PLAN.md ] && continue
+	# milestone gates name the files planned work will produce, so only its lines before "## Milestones" count.
 	# shellcheck disable=SC2016
-	for path in $(grep -o '`results/[^`]*`' "$doc" | tr -d '`' | grep -v -E '[*{<]' || true); do
+	for path in $(if [ "$doc" = docs/design/PLAN.md ]; then sed '/^## Milestones/,$d' "$doc"; else cat "$doc"; fi |
+		grep -o '`results/[^`]*`' | tr -d '`' | grep -v -E '[*{<]' || true); do
 		path=${path%%:*}
 		if [ ! -e "$path" ]; then
 			echo "$doc: missing evidence: $path"

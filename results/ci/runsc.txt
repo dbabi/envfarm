@@ -9,10 +9,11 @@ hack/install-gvisor.sh and runs, on runc, crun AND runsc:
      documented limit, issues #18 and #25); that is why the runsc check accepts oom but still rejects a tape-miss
      or a changed trajectory.
 
-Observed across two runs on PR #39 (both green):
+Observed across two runs on PR #39:
 - run 46509338350: runsc 40 of 40 ok.
-- run 46510055280: runsc ok=39 oom=1 (peak mem 64.0 MiB, at the cap), under a more loaded runner. runc and crun
-  were 40 of 40 ok in both. The one oom episode did not diverge.
+- run 46510055280 failed the exact runsc check of the time: ok=39 oom=1 (peak mem 64.0 MiB, at the cap), under a
+  more loaded runner. runc and crun were 40 of 40 ok in both, and the one oom episode did not diverge. The check
+  now accepts oom on runsc, and the PR's later runs passed.
 
 The root runtime tests passed on runsc in both runs (TestOCIForkExecClose/runsc PASS, no --- SKIP). See
 results/ci/run-46509338350-runtimes.log; GitHub deletes the full Actions log after 90 days.

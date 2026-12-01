@@ -17,7 +17,7 @@ Early alpha, v0. Updated 2026-12-01.
   directories are 0700 root-owned, so a host process running as a sandbox's uid (10000) is refused the snapshot,
   another sandbox's layer, every episode's socket, the sandbox cgroups and the runtime state; as root each succeeds
   (`results/host/reach.txt`). The overlay is mounted nosuid, and a snapshot or work path with `,` or `:` is refused.
-- **Bounds on what a sandbox can make the host hold, in unit tests.** The tape server caps concurrent connections
+- **Bounds on what a sandbox can make the host hold, in unit tests.** The tape server caps exchanges in flight at 16
   (extra ones wait, none refused) and counts refused requests toward the tape limit. `tape.Load` refuses an oversized
   tape, the workspace digest caps paths and depth, and recording refuses to overwrite a tape without `-force`. The
   layer tmpfs caps inodes: ENOSPC after 32759 empty files on runc and crun (`results/probe/`). The in-sandbox flood
@@ -45,8 +45,8 @@ The plan to v1 is [docs/design/PLAN.md](docs/design/PLAN.md): seven gated milest
 [milestone](https://github.com/dbabi/envfarm/milestones) whose description starts with its gate.
 [docs/design/ARCHITECTURE.md](docs/design/ARCHITECTURE.md) holds the design and the evidence for each decision.
 
-1. Finish milestone 1, Gates and true claims: the in-sandbox flood evidence and the family and flood probes in CI
-   ([#46](https://github.com/dbabi/envfarm/issues/46)), and the record-retry fix
+1. Finish milestone 1, Gates and true claims: a cap on open tape connections, the in-sandbox flood evidence, and
+   the family and flood probes in CI ([#46](https://github.com/dbabi/envfarm/issues/46)); the record-retry fix
    ([#57](https://github.com/dbabi/envfarm/issues/57)).
 2. Milestone 2, Grades a policy can't forge: the runner beside the policy and the checker in a fresh sandbox
    ([#4](https://github.com/dbabi/envfarm/issues/4), part 2). Its design was reviewed through five lenses

@@ -180,10 +180,10 @@ Below, `envfarm` is `sudo bin/envfarm` on a Linux host. On the Mac it is
 |---|---|
 | A grade the policy can't forge | A runner beside the policy and a checker in a fresh sandbox (milestone 2). |
 | Correct outcomes | Each runtime's memory counted in admission, budget headroom per Exec, framed digests (milestone 3). |
-| Install on any Linux host | Release tarballs for both architectures, `envfarm doctor`, a task guide, and a real model server behind the tape (milestone 4). |
+| Install on a Linux host | Signed release tarballs for both architectures, `envfarm doctor`, a task guide, a task's own snapshot, and a real model server behind the tape (milestone 4). |
 | Containment for untrusted code | A seccomp allowlist, a user namespace per sandbox, a process cap on gVisor, a tape allowlist (milestone 5). |
-| Fast startup | No runtime process outliving an episode, faster forks at 200 at once, and a warm pool (milestone 6). |
-| Signed releases | Checksums and a minisign signature, verified by the install step (milestone 7). |
+| Density and scale | No runtime process outliving an episode, the density ceiling, results streamed as episodes end, and a 10,000-episode soak (milestone 6). |
+| A first release | A benchmark on bare metal next to `docker run`, an outside review, and v1.0.0 (milestone 7). |
 
 ## Architecture
 
@@ -219,7 +219,7 @@ envfarm runs untrusted policies. The table shows which of its rules are built:
 |---|---|
 | 1. A sandbox has no network but the tape. | Built and probed on runc, crun and gVisor ([probe/](results/probe/): the `isolation` probe in each runtime's file, and `families-*.txt`). |
 | 2. A sandbox has no privileges: no capabilities, no_new_privs, and uid 10000. | Built. `unshare` and `setuid(0)` get EPERM ([probe/](results/probe/)). envfarm doesn't check that uid 10000 has no account on the host. |
-| 3. A sandbox can't hold more of the host than its budget. | Partly built: cgroup caps and a capped writable layer ([probe/](results/probe/)), and tape caps in unit tests. The flood evidence is [#46](https://github.com/dbabi/envfarm/issues/46). |
+| 3. A sandbox can't hold more of the host than its budget. | Partly built: cgroup caps and a capped writable layer ([probe/](results/probe/)), and tape caps in unit tests ([bounds-tests.txt](results/host/bounds-tests.txt)). A cap on open tape connections and the flood evidence are [#46](https://github.com/dbabi/envfarm/issues/46). |
 | 4. If a layer fails, a host process with the sandbox's uid is still refused envfarm's state, sockets, cgroups and other sandboxes' layers. | Built, probed during a crun run ([host/reach.txt](results/host/reach.txt)). The checkout, with the hidden tests and the tapes, isn't probed. |
 | 5. The policy can't forge its grade. | Partly built. Planted files are ignored, but code in the graded file still forges ([grader-forge.txt](results/grader-forge.txt)). The fix is milestone 2. |
 | 6. Syscalls are allowlisted, and each sandbox has its own host uid range. | Designed (milestone 5). |
@@ -251,12 +251,14 @@ the GitHub [milestones](https://github.com/dbabi/envfarm/milestones) track them.
    milestone 1's gate passes.
 3. **Correct outcomes and one baseline: planned.** Runtime memory in admission, budget headroom, an agent-shaped
    task, framed digests, then one regeneration of `results/`.
-4. **Install and use on any Linux host: planned.** x86_64, release tarballs, `envfarm doctor`, a task guide, and a
-   real model server behind the tape.
-5. **Containment for untrusted policies: planned.** A seccomp allowlist, user namespaces, gVisor's process cap, and
-   attacks on the tape socket.
-6. **Fast startup and density: planned.** Faster forks at 200 at once, the density ceiling, and a warm pool.
-7. **Benchmark and first release: planned.** Bare-metal numbers, an outside review, and the first signed release.
+4. **Install and use on a Linux host: planned.** x86_64, signed release tarballs, `envfarm doctor`, a task guide
+   with a task's own snapshot, and a real model server behind the tape. `v0.1.0` ships at its end, for trusted
+   policies only.
+5. **Containment for untrusted policies: planned.** A seccomp allowlist, user namespaces and gVisor's process cap.
+   Three outside users try `v0.1.0` meanwhile, and their verdict decides what comes next.
+6. **Density and scale: planned.** No runtime process outliving an episode, the density ceiling, streamed results,
+   and a 10,000-episode soak.
+7. **Benchmark and first release: planned.** Bare-metal numbers, an outside review, and the signed `v1.0.0`.
 
 ## Contributing
 

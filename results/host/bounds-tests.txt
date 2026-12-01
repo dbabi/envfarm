@@ -1,0 +1,17 @@
+$ go test -count=1 -v -run 'TestManyConcurrentRequestsAreHeldNotRefused|TestFloodOfBadRequestsEndsTapeFull|TestLoadRefusesOversizedTape|TestDigestLimitedCapsPathsAndDepth|TestRecordRefusesToOverwriteWithoutForce' ./internal/tape ./internal/snapshot ./internal/episode   (on the Mac, at d6c90f6)
+=== RUN   TestLoadRefusesOversizedTape
+--- PASS: TestLoadRefusesOversizedTape (0.15s)
+=== RUN   TestFloodOfBadRequestsEndsTapeFull
+--- PASS: TestFloodOfBadRequestsEndsTapeFull (0.01s)
+=== RUN   TestManyConcurrentRequestsAreHeldNotRefused
+--- PASS: TestManyConcurrentRequestsAreHeldNotRefused (0.01s)
+PASS
+ok  	envfarm/internal/tape	1.000s
+=== RUN   TestDigestLimitedCapsPathsAndDepth
+--- PASS: TestDigestLimitedCapsPathsAndDepth (0.01s)
+PASS
+ok  	envfarm/internal/snapshot	0.771s
+=== RUN   TestRecordRefusesToOverwriteWithoutForce
+--- PASS: TestRecordRefusesToOverwriteWithoutForce (0.04s)
+PASS
+ok  	envfarm/internal/episode	1.014s

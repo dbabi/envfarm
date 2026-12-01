@@ -36,6 +36,28 @@ What held, and the change:
 Left to part 2's pull request: whether a checker stopped by its budget is a budget outcome or a runtime failure. The
 reviewers split on it.
 
+## 2026-12-01: the v1 plan, its milestones and its issues
+
+**Scope:** PLAN.md as first drafted, the seven GitHub milestones and their gates, and the issues behind them.
+**Method:** five lenses (v1 completeness for a stranger, gate checkability, order and effort, evidence and style, and
+scope), each reading the repository, the GitHub state and agentbox's plan. A skeptic then tried to refute each blocker
+and major finding. **Result:** 60 findings held, 51 minor ones passed unverified, and 10 were refuted.
+[DECISIONS.md](../../DECISIONS.md) 25 lists what changed and why.
+
+The findings that changed the most:
+- **The release order was circular.** The quickstart gates timed a download that the plan published only after the
+  gate, the tarball held only the binary, and v0.1.0 would have shipped unsigned. Now each release is first a signed
+  pre-release, and the tarball carries what the quickstart runs.
+- **No stranger's task could run:** no way to give a task its own repository and packages, a stand-in that spoke only
+  fixtest's API, and no way for an unmodified SDK to reach the Unix socket. #51 and #52 now cover all three.
+- **The trust promise went past the design.** The grade is unforgeable only for the runner and checker shape, and
+  runc and crun share the host kernel. PLAN's first paragraph now says both.
+- **The first real credential came before its allowlist.** #32 moved into milestone 4, before #52.
+- **About 20 gate clauses could pass or fail on noise, or always passed.** Each is now a pass condition with numbers.
+- **Evidence gaps,** each now committed: the ruleset (`results/ci/ruleset.txt`), CI on every push to `main`
+  (`results/ci/main-runs.txt`), the bounds tests (`results/host/bounds-tests.txt`) and the pace of recent work
+  (`results/plan/pace.txt`). `results/ci/runsc.txt` no longer calls a failed CI run green.
+
 ## 2026-12-01: these docs, fact-checked before merge
 
 **Scope:** ARCHITECTURE.md, PLAN.md, README.md, STATUS.md and DECISIONS.md 24. **Method:** five checkers, each on one

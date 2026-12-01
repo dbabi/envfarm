@@ -5,7 +5,8 @@ each part.
 **Date:** 2026-12-01.
 **Changelog:** 2026-12-01: first version. It gathers [DECISIONS.md](../../DECISIONS.md) 1 to 24,
 [THREAT-MODEL.md](../THREAT-MODEL.md) and the old roadmap into one design. It adds the install and release work a v1
-needs, the split grader as reviewed (§8), and what v1 leaves out (§16).
+needs, the split grader as reviewed (§8), and what v1 leaves out (§16). The same day, a five-lens review of the
+plan reshaped the milestones ([REVIEWS.md](REVIEWS.md)).
 **Base:** Linux 7.0 with 4 vCPU and 5901 MiB; runc 1.4.0, crun 1.21 and runsc release-20261123.2
 ([00-vm-probe.txt](../../results/00-vm-probe.txt)). It is a Lima VM running Ubuntu 26.04 on an Apple M5 Pro
 ([results/README.md](../../results/README.md)).
@@ -29,7 +30,7 @@ needs, the split grader as reviewed (§8), and what v1 leaves out (§16).
 3. **Budgets are CPU time, read from the host's counters.** Wall time stretches with host load, so it is only a
    backstop. A budget-stopped episode scores 0, and its digest covers only the task, snapshot, seed and outcome.
 4. **An episode never touches its own grade (v1, §8).** Scoring runs after the policy has exited, with files the
-   policy never had. v0 doesn't hold this yet: the grader loads the policy's code, so four attacks forge 9 of 9
+   policy never had. v0 doesn't hold this yet: the grader loads the policy's code, so five attacks get an unearned 9 of 9
    ([grader-forge.txt](../../results/grader-forge.txt)). In v1 the checker runs in a fresh sandbox that never saw the
    policy's files.
 5. **Snapshots never change.** Every episode forks one copy-on-write, and the snapshot is only a lower layer.
@@ -111,8 +112,8 @@ What they use today instead:
 | `envfarm trace RUN/episodes.jsonl` | Writes Chrome trace-event JSON for ui.perfetto.dev. |
 | `envfarm table RUN/summary.json ...` | Prints one Markdown row per run. |
 
-v1 adds `envfarm version` (#49), `envfarm doctor` (#50), `envfarm task check` (#51) and `-upstream` with
-`-upstream-header-file` (#52).
+v1 adds `envfarm version` (#49), `envfarm doctor` (#50), `envfarm task check` (#51), `envfarm forward` and
+`-upstream` with `-upstream-header-file` (#52), `-keep-failed` (#58) and `-resume` (#61).
 
 ### 2.3 Files and formats
 
@@ -183,7 +184,7 @@ real-runtime tests ([vm-test.txt](../../results/vm-test.txt)). Only AF_UNIX, AF_
 Limits: the runtime's own process lives outside the sandbox's cgroup. A runc process holds 26.2 MiB and a crun
 process 2.4 MiB ([shim/](../../results/shim/runtime-process-rss.txt); #2 and #22). gVisor costs 2.67 s of CPU per
 episode, against 0.57 s on runc. Each is the median of that runtime's three `rep-*` runs
-([results/README.md](../../results/README.md); #25).
+([results/README.md](../../results/README.md); #25, v2).
 
 ## 4. Snapshots and forks
 
@@ -227,7 +228,7 @@ gets EAGAIN after 31 forks on runc and crun ([probe/](../../results/probe/)).
 
 Limits: in a VM, time the host takes from a vCPU is charged to the guest. The Mac's load average was 58 to 67 around
 the repeats ([host-load.txt](../../results/host-load.txt)). In one of them, a gVisor episode (seed 137) was charged
-25.5 CPU-seconds ([rep-runsc-3](../../results/runs/rep-runsc-3/episodes.jsonl); #10, milestone 6). gVisor's sentry
+25.5 CPU-seconds ([rep-runsc-3](../../results/runs/rep-runsc-3/episodes.jsonl); #10, milestone 3). gVisor's sentry
 counts in the budget, so an episode near it can pass on runc and stop on gVisor (#18). The sentry doesn't refuse
 forks at the process limit; memory.max stopped the fork bomb instead ([probe/runsc.txt](../../results/probe/runsc.txt);
 #31).
@@ -317,8 +318,10 @@ scores 9. Each works because the grader loads the policy's code into its own pro
 6. **The forge suite attacks the new boundary too:** bare exits, writes to the protocol descriptor, a fake header,
    hostile lines and an output flood. `hack/grader-forge.sh` fails the run on any forge.
 
-Remaining risk: the runner sees the test inputs, though not the expectations. Milestone 2's gate measures the
-checker's fork and Exec cost, before and after.
+Remaining risk: the runner sees the test inputs, though not the expectations. The split protects a checker that
+compares the values a runner prints with expectations the runner never sees. A runner that reports the pass or fail
+of tests run in the policy's sandbox, such as pytest over the repository, can still be forged by the policy's code,
+and `docs/tasks.md` will say so (#51). Milestone 2's gate measures the checker's fork and Exec cost, before and after.
 
 ## 9. Scheduling and admission
 
@@ -405,14 +408,15 @@ envfarm runs untrusted policies: scripted ones today, model-driven agents next.
 | Host state makes replays differ | no host clock in the tape's responses; the host state an episode sees is recorded | [host-state-runc.txt](../../results/probe/host-state-runc.txt) and the crun and runsc files | built; agent behaviors in #21 |
 | Code in the VM writes the Mac's checkout | the checkout is mounted read-only | [host/vm-mounts.txt](../../results/host/vm-mounts.txt) | built |
 | A credential leaks into a sandbox | there is none today; v1 adds it on the host side of the tape only | | #52, milestone 4 |
-| Supply chain | gVisor pinned and checksum-verified; the Alpine minirootfs sha256-pinned; no Go dependencies; govulncheck in CI | [lint.txt](../../results/lint.txt) | built; signed releases in milestone 7 |
+| Supply chain | gVisor pinned and checksum-verified; the Alpine minirootfs sha256-pinned; no Go dependencies; govulncheck in CI | [lint.txt](../../results/lint.txt) | built; signed releases from milestone 4 |
 
 **Residuals**, each stated in its own section, with its milestone or v2 path:
 - runc and crun share the host kernel: milestone 5 adds a seccomp allowlist (#3) and user namespaces (#30); a microVM
   backend is v2 (#1).
 - The runtime's own process outside the sandbox's cgroup (§3, §9; #2, #22).
 - gVisor's missing process cap and vCPU steal (§5; #31, #10).
-- The forgeable grade (§8; #4, milestone 2).
+- The forgeable grade (§8; #4, milestone 2), and after it any grader that runs the policy's code under a test runner
+  (§8, #51).
 - The trusted tape (§6) and the snapshot digest's unframed symlink targets (§4; #9).
 
 **Test-setup limits** (what today's evidence can't show; not product residuals):
@@ -425,6 +429,7 @@ envfarm runs untrusted policies: scripted ones today, model-driven agents next.
 
 | Failure | What users see | Recovery |
 |---|---|---|
+| An episode fails and the reason isn't clear | the outcome; from milestone 4, each Exec's stderr tail in the result | rerun the seed with `-seed0 N -n 1 -keep-failed DIR` (#58) |
 | A runtime binary is missing | every episode fails as a runtime failure after 3 attempts; the run reports them as `failed` and exits 1 | install the runtime; v1's `envfarm doctor` names it (#50) |
 | A fork fails (mount, cgroup) or a container never starts | a runtime failure, retried at the back of the queue | automatic; a persistent fault ends as `failed` |
 | The host kills the runtime process | a runtime failure, retried | automatic |
@@ -437,38 +442,43 @@ envfarm runs untrusted policies: scripted ones today, model-driven agents next.
 | The policy makes its workspace undigestible | the workspace digest is `unreadable: ...`; a result | none needed |
 | A job can never fit the capacity | it fails at once instead of blocking the queue | raise `-capacity-mem` or `-capacity-cpu` |
 | Ctrl-C or SIGTERM | each running episode closes its sandbox; no result and no tape for it; a second signal exits at once | rerun |
-| SIGKILL, or the VM crashes | mounts, cgroups, runtime state and sockets are left behind | the next run's sweep, or `envfarm sweep` |
+| SIGKILL, or the VM crashes | mounts, cgroups, runtime state and sockets are left behind, and today the run's results are lost | the next run's sweep, or `envfarm sweep`; from milestone 6, finished episodes stay in `episodes.jsonl` and `-resume` skips them (#61) |
 | The host is heavily loaded | wall time stretches more than CPU time; an episode near a budget could change outcome | budgets sit far above use; #10 |
 | The snapshot is rebuilt | a new snapshot ID, so replays against old tapes give new digests | keep the built snapshot; #9 |
 
-## 15. Build order and gates (about 48 engineer-days for 1 engineer, about 10 weeks)
+## 15. Build order and gates (about 49 planned engineer-days; the owner's waits set the calendar)
 
-Each gate must pass before the next milestone starts, from this plan on (2026-12-01). The full gate texts, with the
-evidence path for each item, are in [PLAN.md](PLAN.md) and on the GitHub milestones.
+Each gate must pass before the next milestone starts, from this plan on (2026-12-01). A missed clause keeps its
+milestone open until a later run passes, or until the owner changes the clause in DECISIONS.md. The full gate texts,
+with the evidence path for each item, are in [PLAN.md](PLAN.md) and on the GitHub milestones.
 
 | # | Milestone | Build | Gate, in short | Effort | State |
 |---|---|---|---|---|---|
-| 1 | Gates and true claims | #12, #13, #14, #15, #16, #17 (done); #46, #48, #57 | CI gates every merge on three runtimes; the VM can't write the checkout; only three socket families open; host uid 10000 reaches nothing; a flood stays inside its caps; fuzzers clean; every link and `results/` path in the docs resolves | 1.5 days left | in progress |
-| 2 | Grades a policy can't forge | #4 (part 1 done) | the forge attacks score at most the honest 5 of 9, none ends in `grader-error`, the control scores 9 of 9; fixtest still replays 200 of 200 | 2 days left | next |
-| 3 | Correct outcomes and one baseline | #5 and #19 (done); #2, #18, #20, #21, #9 | 200 runc episodes at once all `ok`; a host OOM never scores an episode; headroom per budget recorded; the agent task's behaviors measured; digests framed; `results/` regenerated once | 8.5 days | 2 of 7 issues done |
-| 4 | Install and use on any Linux host | #29, #49, #50, #51, #52 | tarballs for both architectures; x86_64 replays match arm64; a clean machine reaches a first replay in under 5 minutes; a task from the guide alone replays 20 of 20; a real model server records with its credential outside every sandbox | 7.5 days | not started |
-| 5 | Containment for untrusted policies | #3, #30, #31, #32 | a traced seccomp allowlist on both architectures; a user namespace per sandbox; a process cap on gVisor, or the upstream issue linked; tape-socket attacks fail and an allowlist holds on replay | 8 days | not started |
-| 6 | Fast startup and density | #22, #23, #24, #25, #26, #10 | no runtime process outlives an episode; fork at 200 at once halved; the density ceiling measured; gVisor's CPU explained; a warm pool under 20 ms to the first line; steal changes no outcome | 13 days | not started |
-| 7 | Benchmark and first release | #53, #54, #55, #56 | the quickstart works from the signed release on clean machines; the benchmark measured on bare metal and arm64 against `docker run`; an outside review with no high finding open; checksums and signature verify | 8 days, plus the reviewer | not started |
+| 1 | Gates and true claims | #12, #13, #14, #15, #16, #17 (done); #46, #48, #57 | CI gates every merge on three runtimes, with no bypass; the VM can't write the checkout; only three socket families open; host uid 10000 is refused envfarm's state, sockets and cgroups; open tape connections are capped and a flood stays inside its caps; fuzzers clean; every link and `results/` path in the docs resolves | 2 days left | in progress |
+| 2 | Grades a policy can't forge | #4 (part 1 done) | the forge attacks, old and new, score at most the honest 5 of 9 and none ends in `grader-error`; the control scores 9 of 9; fixtest still replays 200 of 200 | 2 days left | next |
+| 3 | Correct outcomes and one baseline | #5 and #19 (done); #2, #18, #10, #21, #9 | 200 runc episodes at once all `ok`; a host OOM never scores an episode; headroom per budget recorded; host load changes no budget outcome; the agent task's behaviors measured; digests framed and versioned; `results/` regenerated once | 9.5 days | 2 of 7 issues done |
+| 4 | Install and use on a Linux host | #29, #49, #55, #50, #51, #52, #32, #58, #59 | signed tarballs for both architectures; x86_64 matches arm64 and refuses its other syscall entry points; a fresh machine reaches a first replay from the release candidate in under 5 minutes; a task with its own snapshot replays 20 of 20; an unmodified SDK works through the forwarder; a real model server records with its credential only on allowlisted requests and in no sandbox; failed episodes and failed seeds explain themselves | 15 days | not started |
+| 5 | Containment for untrusted policies | #3, #30, #31, #60 | a seccomp allowlist traced from several tasks on both architectures; a user namespace per sandbox; a process cap on gVisor, or the upstream issue linked; the kill test's verdict written | 7.5 days | not started |
+| 6 | Density and scale | #22, #24, #61 | no runtime process outlives an episode; the density ceiling measured with a breakdown that adds up; results streamed and resumable; a 10,000-episode soak leaks nothing | 5.5 days | not started |
+| 7 | Benchmark and first release | #53, #54, #56 | the signed release candidate's quickstart works on fresh machines; the release commit passes every suite; v0.1.0's tapes replay on v1.0.0; the benchmark measured on bare metal and arm64 next to `docker run`; an outside review with no critical or high finding open | 7 days, plus the reviewer | not started |
 
 ## 16. Out of scope for v1 (decided)
 
 Each item with an issue keeps it, labelled `v2`, with no milestone.
 - **A microVM backend,** Firecracker through warmpool (#1), and the runtime contract without a host-visible root that
   it needs (#34). v1 isolates with containers and gVisor; the microVM path depends on changes in a separate project.
-- **Many hosts,** a lease coordinator and 10,000 episodes (#6). v1 runs on one machine.
+- **Many hosts** and a lease coordinator (#6). v1 runs on one machine; its 10,000-episode soak is #61.
+- **Startup speed:** the start line (#20), fork latency at 200 at once (#23), gVisor's CPU (#25) and the warm pool
+  (#26). v1 promises install and trust, not speed; the kill test (#60) decides whether any returns before v1.0.0.
 - **KVM runs:** the KVM benchmark with Firecracker and two hosts (#7), and gVisor's KVM platform with its timer stalls
   (#28). On the dev Mac's nested KVM, gVisor on KVM crashed the VM ([kvm/](../../results/kvm/README.txt)). v1's gVisor
   platform is systrap; v1's bare-metal benchmark is #53.
-- **Restoring a started process from a checkpoint** (#27). v1's startup work is the warm pool (#26).
+- **Restoring a started process from a checkpoint** (#27). It builds on the warm pool (#26), also v2.
 - **Credentials minted per episode** through agent-gateway (#33). v1 keeps one credential on the host side of the
   tape, and scans every sandbox for it (#52).
 - **From the old roadmap's later list:** branching a live episode, several named upstreams, and a snapshot rebuilt
   from hosted copies of its packages.
 - **Also out:** a hosted service, a web UI, Windows or macOS hosts (a Mac runs envfarm in a Linux VM), GPUs in a
-  sandbox, and any egress but HTTP over the tape.
+  sandbox, and any egress but HTTP over the tape. So are running without root, running inside a container or a
+  Kubernetes pod (envfarm mounts overlays and writes cgroups on the host), and more than one task per run: a task set
+  is one run per task.
