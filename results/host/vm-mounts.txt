@@ -1,7 +1,8 @@
+# <checkout> stands for the checkout's path on the Mac, which the VM mounts at the same path (redacted 2026-12-01).
 $ findmnt -n -o TARGET,FSTYPE,OPTIONS -T <path>   (in the VM; virtiofs shows rw, the host enforces read-only)
-/Volumes/workplace/envfarm virtiofs rw,relatime
-/Volumes/workplace/envfarm/results virtiofs rw,relatime
-/Volumes/workplace/envfarm/tasks/fixtest/tapes virtiofs rw,relatime
+<checkout> virtiofs rw,relatime
+<checkout>/results virtiofs rw,relatime
+<checkout>/tasks/fixtest/tapes virtiofs rw,relatime
 
 $ sudo touch <path>/envfarm-rwtest   (as root in the VM)
 Makefile.d: write refused
@@ -13,5 +14,5 @@ tasks/fixtest/tapes: write ok
 
 $ sudo sh -c "echo x >> Makefile"   (append to a tracked file)
   sh: 1: cannot create Makefile: Permission denied
-$ sudo mount -o remount,rw /Volumes/workplace/envfarm && sudo touch Makefile.remount-test
+$ sudo mount -o remount,rw <checkout> && sudo touch Makefile.remount-test
   touch: cannot touch 'Makefile.remount-test': Permission denied

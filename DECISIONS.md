@@ -272,10 +272,10 @@ sandbox so none of these forge.
 ## 24. The plan to v1 follows agentbox's shape, and v1 means a stranger can install and trust it
 The design and the plan now live in `docs/design/ARCHITECTURE.md` and `docs/design/PLAN.md`, which replaces
 `docs/ROADMAP.md`. They follow agentbox: numbered sections; GitHub milestones titled `N. Title`, each described by a
-`Gate:` of conditions a run can check, with the evidence path for each; one issue per piece of work, each with a
+`Gate:` of conditions a run can check, most with the path of their evidence; one issue per piece of work, each with a
 done-when; a list of what needs the owner; and a kill test. The target moved from "works on the maintainer's VM" to a
-v1 a stranger installs from a signed release and trusts. That added milestone 4 (x86_64, release tarballs,
-`envfarm doctor`, a task guide, a real model server, #49 to #52) and the release work in milestone 7 (#53 to #56).
+v1 a stranger installs from a signed release and trusts. That added milestone 4 (x86_64 in #29; release tarballs,
+`envfarm doctor`, a task guide and a real model server in #49 to #52) and the release work in milestone 7 (#53 to #56).
 The five old milestones became seven, in this order: gates and true claims, grades a policy can't forge, correct
 outcomes and one baseline, install and use, containment, fast startup and density, benchmark and first release.
 Grading got its own milestone because a forgeable reward makes every later number conditional. Install comes before

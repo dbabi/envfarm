@@ -6,7 +6,7 @@ Early alpha, v0. Updated 2026-12-01.
 
 - **200 parallel episodes, isolated and within budget.** 200 sandboxes ran at once on crun in the 6 GiB VM, all
   `ok`, with VM memory peaking at 3013 of 5901 MiB (`results/runs/parallel-crun-all/`).
-- **Deterministic replay.** All 20 replay runs matched the runc record on 200 of 200 seeds, on runc, crun and runsc,
+- **Deterministic replay.** 20 replay runs matched the runc record on 200 of 200 seeds, on runc, crun and runsc,
   at 4 to 200 episodes at once (`results/determinism.txt`). Two live runs, with no tape, differ on 200 of 200
   (`results/live-nondeterminism.txt`).
 - **Throughput and per-episode cost table:** `results/README.md`.
@@ -17,13 +17,14 @@ Early alpha, v0. Updated 2026-12-01.
   directories are 0700 root-owned, so a host process running as a sandbox's uid (10000) is refused the snapshot,
   another sandbox's layer, every episode's socket, the sandbox cgroups and the runtime state; as root each succeeds
   (`results/host/reach.txt`). The overlay is mounted nosuid, and a snapshot or work path with `,` or `:` is refused.
-- **A sandbox can't flood or bloat the host.** The tape server caps concurrent connections (extra ones wait, none
-  refused) and counts refused requests toward the tape limit, so a flood ends in tape-full. `tape.Load` refuses an
-  oversized tape, the layer tmpfs caps inodes (ENOSPC at ~32k empty files on runc and crun, `results/probe/`), the
-  workspace digest caps paths and depth, and recording refuses to overwrite a tape without `-force`.
+- **Bounds on what a sandbox can make the host hold, in unit tests.** The tape server caps concurrent connections
+  (extra ones wait, none refused) and counts refused requests toward the tape limit. `tape.Load` refuses an oversized
+  tape, the workspace digest caps paths and depth, and recording refuses to overwrite a tape without `-force`. The
+  layer tmpfs caps inodes: ENOSPC after 32759 empty files on runc and crun (`results/probe/`). The in-sandbox flood
+  is still open ([#46](https://github.com/dbabi/envfarm/issues/46)).
 - **Isolation and budgets** on runc, crun and runsc (`results/probe/`): loopback-only network, 1 visible pid, no
-  cross-sandbox files, an unchanged snapshot, unshare and setuid EPERM. Memory OOM-kills at 64 MiB, CPU is held to
-  0.25, disk gets ENOSPC at 16 MiB, and the timeout kills at 1.0 s. A fork bomb gets EAGAIN after 31 forks, at the
+  cross-sandbox files, an unchanged snapshot, unshare and setuid EPERM. Memory OOM-kills at 64 MiB, and the cgroup holds CPU to
+  0.25 (gVisor's own clock misreads it as 0.61), disk gets ENOSPC at 16 MiB, and the timeout kills at 1.0 s. A fork bomb gets EAGAIN after 31 forks, at the
   32-process cap, on runc and crun; on gVisor the sentry doesn't enforce the process cap, and memory.max OOM-kills the
   bomb.
 - **Planted files can't forge the grade:** the `tasks/forge` attacks run as real episodes on runc, crun and runsc
@@ -33,9 +34,10 @@ Early alpha, v0. Updated 2026-12-01.
   indistinguishable from the correct solution, and reading the grader's hidden file scores 9 too. Closing that is
   [#4](https://github.com/dbabi/envfarm/issues/4) PR 2: a runner beside the policy and a checker in a fresh sandbox.
 - **Tests:** unit tests for the scheduler, tape (record/replay), episode runner, cgroup, snapshot, report and fake
-  model; `go vet`, `go test -race`, gofmt, staticcheck (darwin/arm64 and linux/arm64), shellcheck and govulncheck
-  are clean (`results/lint.txt`; CI runs staticcheck for linux/amd64 only). The
-  real-runtime tests pass as root in the VM on runc, crun and runsc (`results/vm-test.txt`).
+  model. `go vet`, gofmt, staticcheck (darwin/arm64 and linux/arm64), shellcheck and govulncheck are clean
+  (`results/lint.txt`; CI runs staticcheck for linux/amd64 only), and `go test -race` passes in CI
+  (`results/ci/run-46509288950.log`). The real-runtime tests pass as root in the VM on runc, crun and runsc
+  (`results/vm-test.txt`).
 
 ## Next
 
