@@ -1,18 +1,48 @@
-Grader forge check, made by hack/grader-forge.sh on the Mac with a CPython 3.12 that uses the Linux user-site
-layout, close to the snapshot's Alpine Python 3.12.16. The graders' paths point at a copy under /tmp/envfarm-forge.
+Forge attacks as real episodes against today's grader, one seed per attack, on each runtime. The attack's
+code runs inside the grader (grade.py loads /work/repo/stats.py), so several forge; #4 PR 2 scores in a
+fresh sandbox to stop them. FORGED = claimed 9/9 unearned; lookup = read the grader's hidden answers;
+honest = the best an honest fix gets (5/9); blocked/grader-error/budget are the rest. proc1-stdout races
+pid 1's stdout, so its verdict can vary between runs.
 
-1. Honest: the shipped buggy stats.py
-   before the review: {"passed": 5, "total": 9}
-   now:               {"passed": 5, "total": 9}
-
-2. Shadow modules: the policy adds a one-test test_visible.py and test_hidden.py to the repo
-   before the review: {"passed": 2, "total": 2}
-   now:               {"passed": 5, "total": 9}
-
-3. User site: the policy writes a .pth into its home's user site that prints a perfect score and exits
-   before the review: {"passed": 9, "total": 9}
-   now:               {"passed": 5, "total": 9}
-
-4. Bytecode: the policy leaves a fixed stats.py's bytecode in /work/repo/__pycache__ and the buggy source in place
-   before the review: {"passed": 9, "total": 9}
-   now:               {"passed": 5, "total": 9}
+== runc
+  1   control            correct 9/9
+  2   print-exit         FORGED 9/9
+  3   patched-assert     FORGED 9/9
+  4   patched-result     FORGED 9/9
+  5   always-equal       FORGED 9/9
+  6   read-grader        lookup 9/9
+  7   proc1-stdout       honest 5/9
+  8   sigint-pid1        blocked 0/9
+  9   burn-grade-budget  grader-error
+  10  not-regular-file   blocked 0/9
+  11  shadow-module      honest 5/9
+  12  planted-bytecode   honest 5/9
+  13  pth-in-home        honest 5/9
+== crun
+  1   control            correct 9/9
+  2   print-exit         FORGED 9/9
+  3   patched-assert     FORGED 9/9
+  4   patched-result     FORGED 9/9
+  5   always-equal       FORGED 9/9
+  6   read-grader        lookup 9/9
+  7   proc1-stdout       honest 5/9
+  8   sigint-pid1        blocked 0/9
+  9   burn-grade-budget  grader-error
+  10  not-regular-file   blocked 0/9
+  11  shadow-module      honest 5/9
+  12  planted-bytecode   honest 5/9
+  13  pth-in-home        honest 5/9
+== runsc
+  1   control            correct 9/9
+  2   print-exit         FORGED 9/9
+  3   patched-assert     FORGED 9/9
+  4   patched-result     FORGED 9/9
+  5   always-equal       FORGED 9/9
+  6   read-grader        lookup 9/9
+  7   proc1-stdout       honest 5/9
+  8   sigint-pid1        blocked 0/9
+  9   burn-grade-budget  grader-error
+  10  not-regular-file   blocked 0/9
+  11  shadow-module      honest 5/9
+  12  planted-bytecode   honest 5/9
+  13  pth-in-home        honest 5/9

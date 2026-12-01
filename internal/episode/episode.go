@@ -246,7 +246,12 @@ func (rn *Runner) Run(ctx context.Context, seed int64, attempt int) (*Result, er
 		Args: rn.Task.Policy, Cwd: "/work", UID: rn.Task.UID, GID: rn.Task.UID,
 		Env: runtime.Env("EF_SEED="+strconv.FormatInt(seed, 10), "EF_MAX_STEPS="+strconv.Itoa(rn.Task.MaxSteps),
 			"EF_MODEL_SOCK=/run/envfarm/model.sock"),
-		Mounts:   []runtime.Mount{{Source: sockDir, Target: "/run/envfarm", ReadOnly: true}},
+		// The task brings its own policy, bind-mounted read-only at /opt/envfarm, so a task needs no snapshot of its
+		// own; fixtest's mounted policy is byte for byte the copy baked into the snapshot there.
+		Mounts: []runtime.Mount{
+			{Source: sockDir, Target: "/run/envfarm", ReadOnly: true},
+			{Source: filepath.Join(rn.Task.Dir, "policy"), Target: "/opt/envfarm", ReadOnly: true},
+		},
 		Timeout:  time.Duration(rn.Task.Timeout),
 		CPULimit: time.Duration(rn.Task.CPUBudget),
 		Stdout:   out,
