@@ -1,6 +1,6 @@
 # Status
 
-Early alpha, v0. Updated 2026-11-30.
+Early alpha, v0. Updated 2026-12-01.
 
 ## Works (with evidence under results/)
 
@@ -39,19 +39,24 @@ Early alpha, v0. Updated 2026-11-30.
 
 ## Next
 
-The plan is [docs/ROADMAP.md](docs/ROADMAP.md): five milestones and 32 issues. The first milestone,
-[M1 Gates and true claims](https://github.com/dbabi/envfarm/milestone/1), comes first:
+The plan to v1 is [docs/design/PLAN.md](docs/design/PLAN.md): seven gated milestones, each a GitHub
+[milestone](https://github.com/dbabi/envfarm/milestones) whose description starts with its gate.
+[docs/design/ARCHITECTURE.md](docs/design/ARCHITECTURE.md) holds the design and the evidence for each decision.
 
-1. [#12](https://github.com/dbabi/envfarm/issues/12): make CI start on push and pull_request (only manual runs start it today), and fix the doc claims that
-   go past their evidence.
-2. [#13](https://github.com/dbabi/envfarm/issues/13): mount the checkout read-only in the VM before any attack code runs there.
-3. [#15](https://github.com/dbabi/envfarm/issues/15), [#4](https://github.com/dbabi/envfarm/issues/4), [#16](https://github.com/dbabi/envfarm/issues/16): probe every socket family, score in a sandbox that never sees the policy's
-   files, and shrink what a sandbox can reach on the host.
-4. [#14](https://github.com/dbabi/envfarm/issues/14), [#17](https://github.com/dbabi/envfarm/issues/17): run every runtime suite on gVisor in CI, and fuzz the parsers a sandbox can reach.
+1. Finish milestone 1, Gates and true claims: the in-sandbox flood evidence and the family and flood probes in CI
+   ([#46](https://github.com/dbabi/envfarm/issues/46)), and the record-retry fix
+   ([#57](https://github.com/dbabi/envfarm/issues/57)).
+2. Milestone 2, Grades a policy can't forge: the runner beside the policy and the checker in a fresh sandbox
+   ([#4](https://github.com/dbabi/envfarm/issues/4), part 2). Its design was reviewed through five lenses
+   ([ARCHITECTURE.md §8](docs/design/ARCHITECTURE.md#8-grading)).
 
 ## Blocked
 
-- **KVM runs** ([#7](https://github.com/dbabi/envfarm/issues/7)) need an x86 KVM host and three changes first: a
-  runtime option for `hack/bench.sh` (its steps fix their runtimes), an amd64 target in `make build`, and an x86_64
-  pin in `hack/build-snapshot.sh` (it accepts aarch64 only). On this Mac, `runsc-kvm` passes the probes, but a
-  16-concurrent replay crashed the VZ VM (`results/kvm/`).
+- **The x86_64 benchmark** ([#53](https://github.com/dbabi/envfarm/issues/53)) needs an x86_64 bare-metal machine, and
+  the clean-machine quickstart ([#50](https://github.com/dbabi/envfarm/issues/50)) needs a fresh machine of each
+  architecture (PLAN, Needs you, item 3).
+- **The outside review** ([#54](https://github.com/dbabi/envfarm/issues/54)) needs a reviewer, and signed releases
+  ([#55](https://github.com/dbabi/envfarm/issues/55)) need the owner's key (PLAN, Needs you, items 1 and 5).
+- **Out of scope for v1** and labelled `v2`: the KVM runs ([#7](https://github.com/dbabi/envfarm/issues/7)), a microVM
+  backend ([#1](https://github.com/dbabi/envfarm/issues/1)) and many hosts ([#6](https://github.com/dbabi/envfarm/issues/6)).
+  On this Mac, `runsc-kvm` passes the probes, but a 16-concurrent replay crashed the VZ VM (`results/kvm/`).

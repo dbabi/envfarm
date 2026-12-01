@@ -5,7 +5,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 bad=0
-for doc in README.md STATUS.md DECISIONS.md SECURITY.md AGENTS.md docs/*.md results/README.md mascot/README.md; do
+for doc in README.md STATUS.md DECISIONS.md SECURITY.md AGENTS.md docs/*.md docs/design/*.md results/README.md mascot/README.md; do
 	[ -f "$doc" ] || continue
 	dir=$(dirname "$doc")
 	# markdown links: ](target), relative only
@@ -15,9 +15,9 @@ for doc in README.md STATUS.md DECISIONS.md SECURITY.md AGENTS.md docs/*.md resu
 			bad=1
 		fi
 	done
-	# backticked results/ paths, from the repo root (the backticks are literal: nothing should expand). The roadmap
-	# names the files planned work will produce, so it is exempt.
-	[ "$doc" = docs/ROADMAP.md ] && continue
+	# backticked results/ paths, from the repo root (the backticks are literal: nothing should expand). The plan's
+	# gates name the files planned work will produce, so it is exempt.
+	[ "$doc" = docs/design/PLAN.md ] && continue
 	# shellcheck disable=SC2016
 	for path in $(grep -o '`results/[^`]*`' "$doc" | tr -d '`' | grep -v -E '[*{<]' || true); do
 		path=${path%%:*}

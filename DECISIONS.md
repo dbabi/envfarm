@@ -268,3 +268,21 @@ attacks (a shadow module, planted bytecode, a .pth in the home) are ignored and 
 the load-by-path, -I, -B hardening working; a budget-burning stats.py ends as grader-error, the current behaviour
 PR 2's new outcome rule will change. PR 2 moves scoring to a runner beside the policy and a checker in a fresh
 sandbox so none of these forge.
+
+## 24. The plan to v1 follows agentbox's shape, and v1 means a stranger can install and trust it
+The design and the plan now live in `docs/design/ARCHITECTURE.md` and `docs/design/PLAN.md`, which replaces
+`docs/ROADMAP.md`. They follow agentbox: numbered sections; GitHub milestones titled `N. Title`, each described by a
+`Gate:` of conditions a run can check, with the evidence path for each; one issue per piece of work, each with a
+done-when; a list of what needs the owner; and a kill test. The target moved from "works on the maintainer's VM" to a
+v1 a stranger installs from a signed release and trusts. That added milestone 4 (x86_64, release tarballs,
+`envfarm doctor`, a task guide, a real model server, #49 to #52) and the release work in milestone 7 (#53 to #56).
+The five old milestones became seven, in this order: gates and true claims, grades a policy can't forge, correct
+outcomes and one baseline, install and use, containment, fast startup and density, benchmark and first release.
+Grading got its own milestone because a forgeable reward makes every later number conditional. Install comes before
+containment and speed so that the kill test (three outside users by the end of milestone 4) runs before the larger
+investments. Out of scope for v1, each kept as an issue labelled `v2`: the microVM backend (#1, #34), many hosts (#6),
+the KVM and two-host runs (#7), gVisor's KVM platform (#28), restoring a started process (#27) and per-episode
+credentials through agent-gateway (#33); v1 keeps one credential on the host side of the tape (#52). The split
+grader's design changed after a five-lens review (ARCHITECTURE §8): the runner writes its header on its own
+descriptor before any policy code runs, the checker treats every runner byte as hostile, and no in-process grading
+mode stays in the binary. The same review found a record-mode retry bug from #45 (#57).
