@@ -251,3 +251,20 @@ fails fast, so a rerun can't silently replace the record the other results were 
 has no read-header or idle timeout: any wall-clock deadline is a host clock the policy could see fire in one run and
 not the next; a stuck connection instead holds one of the 16 in-flight slots until the policy Exec ends, when
 srv.Close() tears it down.
+
+## 23. Tasks bring their own policy, and a forge task records the grading vulnerability (#4 PR 1)
+Each task's policy/ directory is bind-mounted read-only at /opt/envfarm for the policy Exec, so a task brings its
+own policy without a snapshot of its own; fixtest's mounted policy is byte for byte the copy baked into the snapshot
+there, so results don't change (replay still matches the record 200 of 200). This is what lets tasks/forge exist
+without rebuilding the snapshot (that regeneration is #9). The tape directory is now created only for a record run,
+so a live run like forge's works from the read-only checkout, where it can't be made.
+
+tasks/forge is the "before" of #4: thirteen attacks, one per seed, each trying to claim a grade it didn't earn,
+run as real episodes on runc, crun and runsc (results/grader-forge.txt), replacing the earlier check that ran on
+the Mac against a copy of the grader. Because grade.py loads /work/repo/stats.py in its own process, four attacks
+(print-and-exit, patched assert methods, patched TestResult, an always-equal object) forge a perfect 9 of 9,
+indistinguishable from the correct solution, and reading the grader's hidden file scores 9 too. The three planting
+attacks (a shadow module, planted bytecode, a .pth in the home) are ignored and score the honest 5 of 9, which is
+the load-by-path, -I, -B hardening working; a budget-burning stats.py ends as grader-error, the current behaviour
+PR 2's new outcome rule will change. PR 2 moves scoring to a runner beside the policy and a checker in a fresh
+sandbox so none of these forge.

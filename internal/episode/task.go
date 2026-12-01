@@ -73,6 +73,15 @@ func LoadTask(dir string) (*Task, error) {
 		return nil, fmt.Errorf("%s/task.json: %w", dir, err)
 	}
 	t.Dir = abs
+	// policy/ and grader/ are bind-mounted into the sandbox (at /opt/envfarm and /grader); a missing one would fail
+	// every episode at Exec with a runtime mount error, so catch it at load.
+	for _, sub := range []string{"policy", "grader"} {
+		if fi, err := os.Stat(filepath.Join(abs, sub)); err != nil {
+			return nil, fmt.Errorf("task %s: %s/: %w", t.Name, sub, err)
+		} else if !fi.IsDir() {
+			return nil, fmt.Errorf("task %s: %s must be a directory", t.Name, sub)
+		}
+	}
 	return &t, t.Validate()
 }
 

@@ -467,3 +467,16 @@ func TestRecordRefusesToOverwriteWithoutForce(t *testing.T) {
 		t.Fatalf("record with -force: %v", err)
 	}
 }
+
+func TestForgeTaskLoads(t *testing.T) {
+	task, err := LoadTask("../../tasks/forge")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := task.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	if task.Name != "forge" {
+		t.Fatalf("name %q", task.Name)
+	}
+}

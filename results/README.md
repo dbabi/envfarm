@@ -47,8 +47,9 @@ sentry and gofer) but not the `runc run`/`crun run` process outside it (see shim
 ## Other evidence
 
 - `determinism.txt`: every replay compared with the runc record, seed by seed (`envfarm compare`).
-- `grader-forge.txt`: three ways a policy could forge its grade by planting files, each run against the grader as
-  it was before the review and as it is now (`hack/grader-forge.sh`, on the Mac).
+- `grader-forge.txt`: the `tasks/forge` attacks run as real episodes on runc, crun and runsc, one seed per attack,
+  recording what each gets from today's grader (`hack/grader-forge.sh` in the VM): four forge a perfect score, one
+  reads the hidden answers, the planting attacks are ignored, and the correct solution also scores 9 of 9.
 - `sched-stress.txt`: the scheduler tests, 300 runs under the race detector.
 - `snapshot-packages.txt`: the Alpine packages in the snapshot.
 - `host-load.txt`: the Mac's load averages before and after the bench.

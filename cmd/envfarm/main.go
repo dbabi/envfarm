@@ -136,8 +136,12 @@ func cmdRun(ctx context.Context, args []string) error {
 	if *tapes == "" {
 		*tapes = filepath.Join(task.Dir, "tapes")
 	}
-	if err := os.MkdirAll(*tapes, 0o755); err != nil {
-		return err
+	// Only recording creates the tape directory. Replay reads existing tapes and live keeps none, so neither needs a
+	// writable tapes path: the forge task runs live from a read-only checkout, where its tapes directory can't be made.
+	if episode.Mode(*mode) == episode.Record {
+		if err := os.MkdirAll(*tapes, 0o755); err != nil {
+			return err
+		}
 	}
 	rn := &episode.Runner{Runtime: rt, Task: task, Snapshot: snap, Mode: episode.Mode(*mode), TapeDir: *tapes,
 		SockDir: sweepSockDir, RunID: token, Force: *force}

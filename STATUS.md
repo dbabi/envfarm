@@ -26,9 +26,12 @@ Early alpha, v0. Updated 2026-11-30.
   0.25, disk gets ENOSPC at 16 MiB, and the timeout kills at 1.0 s. A fork bomb gets EAGAIN after 31 forks, at the
   32-process cap, on runc and crun; on gVisor the sentry doesn't enforce the process cap, and memory.max OOM-kills the
   bomb.
-- **Planted files can't forge the grade:** shadow test modules, a `.pth` in the policy's home and planted bytecode
-  each forge a perfect score against the grader as it was before the review, and score the honest 5 of 9 now
-  (`results/grader-forge.txt`). Code the policy writes into stats.py itself still runs in the grader (#4).
+- **Planted files can't forge the grade:** the `tasks/forge` attacks run as real episodes on runc, crun and runsc
+  (`results/grader-forge.txt`). Shadow modules, a `.pth` in the policy's home and planted bytecode are all ignored
+  (the honest 5 of 9). But code the policy writes into stats.py still runs in the grader's process, so four attacks
+  (print-and-exit, patched asserts, patched results, an always-equal object) still forge a perfect 9 of 9,
+  indistinguishable from the correct solution, and reading the grader's hidden file scores 9 too. Closing that is
+  [#4](https://github.com/dbabi/envfarm/issues/4) PR 2: a runner beside the policy and a checker in a fresh sandbox.
 - **Tests:** unit tests for the scheduler, tape (record/replay), episode runner, cgroup, snapshot, report and fake
   model; `go vet`, `go test -race`, gofmt, staticcheck (darwin/arm64 and linux/arm64), shellcheck and govulncheck
   are clean (`results/lint.txt`; CI runs staticcheck for linux/amd64 only). The
